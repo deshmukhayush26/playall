@@ -1,0 +1,686 @@
+"""Demand (utilisation) model for PlayAll venues and candidate locations, built to the Excel schema.
+
+Follows the workbook's Framework sheet (PlayAll_Data_Schema_Confidence_Revised (2).xlsx):
+  "Location factors never predict IRR directly. They predict utilization; price, costs and ramp-up
+   then convert utilization to IRR mechanically."
+  Step 4: two methods (best-match analogs and ridge / weighted scorecard), leave-one-out CV.
+  Steps 5-6: competition and cannibalisation as haircuts.   Step 8: revenue = slot-hours x
+  utilisation x price.   Step 13: leave-one-out error and rank correlation.
+
+Label  (revenue.py, from the playall.in scrape): utilisation = booked / available court-hours over the
+       30-day window, per venue. A second run uses one-off bookings only (standing weekly blocks removed).
+Extra rows: 222 Playo rivals with scraped booked / listed slots (pipelines/rivals.py). Their label is
+       measured differently (Playo channel, 4 dates), so both sources are converted to within-source
+       rank scores and the model learns only how location shifts a venue up or down its own source's
+       ranking. This is the "ratios" idea made explicit: only relative demand is used, never levels.
+
+Features: identical definitions for PlayAll venues, rivals and candidate sites (pipelines 1-4, car
+       isochrones). Schools and offices are not used: they exist only for the 32 PlayAll sites.
+
+Schema weights: the workbook gives importance tiers and confidence scores, not numbers. Each scored
+       variable gets  tier points (Critical 4, High 3, Medium 2, Low 1) x confidence / 5, signed by the
+       sheet's "Expected relationship", normalised to sum |w| = 1. The score predicts log-odds of
+       utilisation, so the negative competition and overlap terms act as proportional haircuts.
+
+Cross-validation: 32 folds, i.e. each PlayAll venue is predicted by a model that never saw it (rivals
+       stay in training). Also leave-one-city-out. A fitted model replaces the schema scorecard only if
+       it beats it out of sample.
+
+  .venv\\Scripts\\python.exe demand_model.py          (run revenue.py and `python -m pipelines rivals` first)
+
+Outputs (dated):
+  data/pilot/predictions/demand_model_cv_<date>.csv       every model x label: rho, 90% CI, MAE
+  data/pilot/predictions/revenue_ranking_<date>.csv       33 venues by booked ₹ + out-of-sample expected
+  data/pilot/predictions/demand_model.json                chosen model, weights, scaling (for the app)
+  data/features/demand_prediction.csv                     predicted utilisation for all 162 locations
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+from statistics import NormalDist
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).parent
+FEAT = ROOT / "data" / "features"
+PRED = ROOT / "data" / "pilot" / "predictions"
+
+TIER_POINTS = {"Critical": 4, "High": 3, "Medium": 2, "Low": 1}
+# (feature, Excel variable, importance, confidence avg., sign, role) — Master Data Schema sheet
+SCHEMA_VARS = [
+    ("f_population", "Catchment population", "High", 3.5, +1, "demand"),
+    ("f_households", "Household density", "High", 2.8, +1, "demand"),
+    ("f_young", "Young population share (14–30)", "High", 2.5, +1, "demand"),
+    ("f_working", "Working-age population", "Medium", 2.5, +1, "demand"),
+    ("f_unmet", "Competitor peak-slot availability (rival booking rate)", "High", 2.0, +1, "demand"),
+    ("f_comp_venues", "Competitor venue count", "High", 3.3, -1, "competition haircut"),
+    ("f_comp_capacity", "Competitor court/turf capacity per young resident", "High", 2.0, -1, "competition haircut"),
+    ("f_overlap", "Existing PlayAll catchment overlap", "High", 2.5, -1, "cannibalisation haircut"),
+    ("f_schools", "Schools and colleges (OSM, 10-min drive)", "Medium", 3.8, +1, "demand"),
+    ("f_offices", "Offices and co-working (OSM, 10-min drive)", "Medium", 2.8, +1, "demand"),
+]
+# Venue attributes, not location factors: the schema gives them no location weight (prior 0), so only
+# the fitted models use them. For new locations they are scenario inputs (see PREDICT_AS).
+VENUE_VARS = [
+    ("f_host_school", "Host: school or college campus"),
+    ("f_host_mall", "Host: mall"),
+    ("f_age", "Venue age (log months since first booking)"),
+]
+PREDICT_AS = {"host_type": "standalone", "venue_age_months": 24.0}   # scenario for candidate sites
+# In the schema but not in the utilisation score, and why
+SCHEMA_NOT_SCORED = {
+    "Drive-time accessibility (High, 4.0)": "defines the catchment (15-min car isochrone) rather than a scored term",
+    "Affluence proxy (High, 3.0)": "schema: 'positive to price ceiling; not necessarily utilization' → price index",
+    "Competitor peak-hour price (High, 3.0)": "price ceiling → price index",
+    "Public transport access (Medium, 4.0)": "not yet measured per isochrone",
+}
+FEATURES_PREV = [f for f, *_ in SCHEMA_VARS[:8]]                     # the 4 Dec 2026 model's 8 features
+FEATURES_NEW = [f for f, *_ in SCHEMA_VARS] + [f for f, _ in VENUE_VARS]
+FEATURES = list(FEATURES_PREV)          # the feature set in use; main() switches it per run
+
+
+def schema_weights() -> dict[str, float]:
+    raw = {f: s * TIER_POINTS[imp] * conf / 5 for f, _, imp, conf, s, _ in SCHEMA_VARS}
+    tot = sum(abs(v) for v in raw.values())
+    return {**{f: v / tot for f, v in raw.items()}, **{f: 0.0 for f, _ in VENUE_VARS}}
+
+
+SCHEMA_W = schema_weights()
+LABEL_OF = {f: v for f, v, *_ in SCHEMA_VARS} | dict(VENUE_VARS)
+
+
+def use_features(fs: list[str]) -> None:
+    global FEATURES
+    FEATURES = list(fs)
+RIVAL_PRIOR_SLOTS = 48        # shrink small rival samples toward their platform's pooled rate (slots / hours)
+RIVAL_WEIGHT = 0.5            # a rival row counts half a PlayAll row (noisier, Playo-only label)
+LAMBDAS = [0.3, 1, 3, 10, 30, 100]
+ANALOG_K = 4                  # Framework: "similarity-weighted closest 3–5 venues"
+SELF_M = 200
+MIN_STEADY_DAYS = 60          # a venue needs this many steady-state days in the last 12 months to be a label
+VERDICT_PTS = 15              # ≈ the out-of-sample error: smaller gaps are within the model's noise
+ND = NormalDist()
+
+
+# ── data ────────────────────────────────────────────────────────────────────
+def _polys(path: Path, tag=("car", 15)) -> dict:
+    from shapely.geometry import shape
+    out = {}
+    for f in json.loads(path.read_text(encoding="utf-8"))["features"]:
+        p = f["properties"]
+        if (p.get("profile"), p.get("minutes")) == tag:
+            out[p["loc_id"]] = shape(f["geometry"])
+    return out
+
+
+def _overlap(polys: dict, pts: pd.DataFrame, venues: pd.DataFrame) -> pd.Series:
+    """Number of existing PlayAll venues inside each location's 15-min area, excluding itself."""
+    from shapely import contains_xy
+    from pipelines.common import haversine_km
+    vx, vy = venues["lon"].to_numpy(), venues["lat"].to_numpy()
+    out = {}
+    for r in pts.itertuples():
+        g = polys.get(r.loc_id)
+        if g is None:
+            out[r.loc_id] = np.nan
+            continue
+        inside = contains_xy(g, vx, vy)
+        far = haversine_km(r.lat, r.lon, vy, vx) * 1000 > SELF_M
+        out[r.loc_id] = int((inside & far).sum())
+    return pd.Series(out)
+
+
+def _raw_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Raw catchment measures → the schema features (before standardising)."""
+    out = pd.DataFrame(index=df.index)
+    out["f_population"] = np.log1p(df["pop_car15"])
+    out["f_households"] = np.log1p(df["hh_density_car10"])
+    out["f_young"] = df["young_14_30_share_car15"]
+    out["f_working"] = df["working_25_59_car15"] / df["pop_car15"].replace(0, np.nan)
+    share = df["playo_booked_share_car15"]
+    city_fill = share.groupby(df["city"]).transform("mean")
+    out["f_unmet"] = share.fillna(city_fill).fillna(share.mean())
+    out["f_comp_venues"] = np.log1p(df["playo_venues_car15"] + df["osm_facilities_car15"])
+    young = df["young_14_30_car15"].clip(lower=1)
+    out["f_comp_capacity"] = np.log1p(df["playo_turf_eq_car15"] / young * 1e4)
+    out["f_overlap"] = np.log1p(df["overlap_venues_car15"])
+    out["f_schools"] = np.log1p(df["osm_schools_car10"])
+    out["f_offices"] = np.log1p(df["osm_offices_car10"])
+    host = df["host_type"].astype(object).fillna(PREDICT_AS["host_type"])
+    out["f_host_school"] = host.isin(["school", "college"]).astype(float)
+    out["f_host_mall"] = (host == "mall").astype(float)
+    out["f_age"] = np.log1p(df["venue_age_months"].fillna(PREDICT_AS["venue_age_months"]))
+    return out
+
+
+RIVAL_HOST_WORDS = [("mall", ("mall",)), ("school", ("school", "vidyalaya", "college", "university", "academy of"))]
+
+
+def _rival_host(name: str) -> str:
+    n = str(name).lower().replace("sports school", "")    # a sports academy, not a school campus
+    return next((h for h, words in RIVAL_HOST_WORDS if any(w in n for w in words)), "standalone")
+
+
+def load_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(registry: 162 locations with features; rivals: labelled rivals with features)."""
+    locs = pd.read_csv(FEAT / "locations.csv")
+    venues = locs[locs["kind"] == "existing"]
+    reg = (locs.merge(pd.read_csv(FEAT / "population.csv"), on="loc_id")
+               .merge(pd.read_csv(FEAT / "competition_model.csv"), on="loc_id")
+               .merge(pd.read_csv(FEAT / "affluence.csv")[["loc_id", "rwi_car15", "res_m3_per_cap_car15"]],
+                      on="loc_id", how="left"))
+    reg["overlap_venues_car15"] = reg["loc_id"].map(_overlap(_polys(FEAT / "isochrones.geojson"), reg, venues))
+    reg["source"] = "registry"
+    hist = FEAT / "venue_performance_hist.csv"
+    reg["host_type"] = np.nan
+    reg["venue_age_months"] = np.nan
+    if hist.exists():
+        h = pd.read_csv(hist).dropna(subset=["site_id"]).set_index("site_id")
+        reg["host_type"] = reg["loc_id"].map(h["host_type"])
+        reg["venue_age_months"] = reg["loc_id"].map(h["venue_age_months"])
+
+    rl = pd.read_csv(FEAT / "rival_locations.csv")
+    rf = pd.read_csv(FEAT / "rival_features.csv")
+    riv = rl.merge(rf, on="loc_id")
+    riv["overlap_venues_car15"] = riv["loc_id"].map(_overlap(_polys(FEAT / "rival_isochrones.geojson"), riv, venues))
+    riv["kind"] = "rival"
+    riv["source"] = "playo"
+    hl, hf = FEAT / "hudle_rival_locations.csv", FEAT / "hudle_rival_features.csv"
+    if hl.exists() and hf.exists():
+        h = pd.read_csv(hl).merge(pd.read_csv(hf), on="loc_id")
+        h["overlap_venues_car15"] = h["loc_id"].map(
+            _overlap(_polys(FEAT / "hudle_rival_isochrones.geojson"), h, venues))
+        h["slots_booked"], h["slots_listed"] = h["booked_hours"], h["bookable_hours"]   # label units: hours
+        h["kind"], h["source"] = "rival", "hudle"
+        riv = pd.concat([riv, h], ignore_index=True)
+    if "host_type" not in riv:
+        riv["host_type"] = np.nan
+    riv["host_type"] = riv["host_type"].fillna(riv["name"].map(_rival_host))
+    # Age is unknown for rivals (Hudle's created_at is the listing date, not the opening): neutral value.
+    riv["venue_age_months"] = reg.loc[reg["kind"] == "existing", "venue_age_months"].median()
+
+    pois = pd.read_csv(FEAT / "pois.csv")
+    reg = reg.merge(pois, on="loc_id", how="left")
+    riv = riv.merge(pois, on="loc_id", how="left")
+    for d in (reg, riv):
+        f = _raw_features(d)
+        for c in FEATURES_NEW:
+            d[c] = f[c]
+        sat = d["rwi_car15"], np.log(d["res_m3_per_cap_car15"])
+        d["_aff_rwi"], d["_aff_res"] = sat
+    return reg, riv
+
+
+def labels(reg: pd.DataFrame, riv: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    perf = pd.read_csv(FEAT / "venue_performance.csv")
+    perf = perf[perf["in_model_registry"].astype(bool)].set_index("site_id")
+    pa = reg[reg["kind"] == "existing"].copy()
+    for c in ["utilisation", "utilisation_oneoff", "booked_inr", "ratecard_inr", "court_hours_available",
+              "booked_inr_month", "yield", "booked_inr_per_court_hour", "rank_revenue", "venue"]:
+        pa[c] = pa["loc_id"].map(perf[c])
+    pa["w"] = 1.0
+    hist = FEAT / "venue_performance_hist.csv"
+    if hist.exists():
+        h = pd.read_csv(hist).dropna(subset=["site_id"]).set_index("site_id")
+        ok = h["days_12m_steady"].fillna(0) >= MIN_STEADY_DAYS
+        pa["util_hist"] = pa["loc_id"].map(h["utilisation_12m_steady"].where(ok))
+        pa["util_hist_oneoff"] = pa["loc_id"].map(h["utilisation_oneoff_8w"].where(ok))
+        pa["ratecard_hist"] = pa["loc_id"].map(h["ratecard_inr_month_12m_steady"])
+        pa["booked_hist"] = pa["loc_id"].map(h["booked_inr_month_12m_steady"])
+        pa["hist_flag"] = pa["loc_id"].map(h["flag"]).fillna("")
+
+    riv = riv.copy()
+    for src, g in riv.groupby("source"):          # each platform sees only its own bookings: pool within it
+        p0 = g["slots_booked"].sum() / g["slots_listed"].sum()
+        riv.loc[g.index, "share"] = (g["slots_booked"] + RIVAL_PRIOR_SLOTS * p0) / (g["slots_listed"] + RIVAL_PRIOR_SLOTS)
+        riv.loc[g.index, "w"] = RIVAL_WEIGHT * g["slots_listed"] / (g["slots_listed"] + RIVAL_PRIOR_SLOTS)
+    return pa, riv
+
+
+def rival_y(riv: pd.DataFrame) -> np.ndarray:
+    """Rival labels as normal scores of their rank *within their own platform* (Playo, Hudle)."""
+    y = pd.Series(np.nan, index=riv.index)
+    for _, g in riv.groupby("source"):
+        y[g.index] = rank_normal(g["share"].to_numpy())
+    return y.to_numpy()
+
+
+def rank_normal(x: np.ndarray) -> np.ndarray:
+    r = pd.Series(x).rank(method="average").to_numpy()
+    return np.array([ND.inv_cdf(v / (len(x) + 1)) for v in r])
+
+
+def logit(u: np.ndarray, eps: float = 0.01) -> np.ndarray:
+    u = np.clip(u, eps, 1 - eps)
+    return np.log(u / (1 - u))
+
+
+# ── models ──────────────────────────────────────────────────────────────────
+def _std(Xtr: np.ndarray, w: np.ndarray | None = None):
+    w = np.ones(len(Xtr)) if w is None else w
+    mu = np.average(Xtr, axis=0, weights=w)
+    sd = np.sqrt(np.average((Xtr - mu) ** 2, axis=0, weights=w)) + 1e-9
+    return mu, sd
+
+
+def _ridge(A: np.ndarray, y: np.ndarray, w: np.ndarray, lam: float, prior: np.ndarray | None = None):
+    """Weighted ridge on standardised A; shrinks toward `prior` (default 0). Returns (intercept, coef)."""
+    prior = np.zeros(A.shape[1]) if prior is None else prior
+    ym = np.average(y, weights=w)
+    Am = np.average(A, axis=0, weights=w)
+    Ac, yc = A - Am, y - ym - (A - Am) @ prior
+    W = w[:, None]
+    coef = prior + np.linalg.solve(Ac.T @ (W * Ac) + lam * np.eye(A.shape[1]), Ac.T @ (w * yc))
+    return ym - Am @ coef, coef
+
+
+def _pick_lambda(A, y, w, idx_eval, prior=None) -> float:
+    """Inner leave-one-out over the PlayAll training rows (idx_eval) to choose the ridge penalty."""
+    best, best_err = LAMBDAS[0], np.inf
+    for lam in LAMBDAS:
+        err = 0.0
+        for i in idx_eval:
+            m = np.ones(len(y), bool)
+            m[i] = False
+            b0, b = _ridge(A[m], y[m], w[m], lam, prior)
+            err += (y[i] - b0 - A[i] @ b) ** 2
+        if err < best_err:
+            best, best_err = lam, err
+    return best
+
+
+def _calibrate(score_tr: np.ndarray, u_tr: np.ndarray):
+    """Map a score to utilisation with a least-squares line on the training PlayAll venues."""
+    b, a = np.polyfit(score_tr, u_tr, 1) if np.std(score_tr) > 0 else (0.0, u_tr.mean())
+    return lambda s: np.clip(a + b * s, 0, 1)
+
+
+class Model:
+    name = ""
+
+    def fit(self, pa_tr: pd.DataFrame, riv: pd.DataFrame, target: str): ...
+
+    def predict(self, X: pd.DataFrame) -> np.ndarray: ...
+
+
+class OverallMean(Model):
+    name = "Baseline: average utilisation (for revenue: capacity only)"
+
+    def fit(self, pa_tr, riv, target):
+        self.m = pa_tr[target].mean()
+        return self
+
+    def predict(self, X):
+        return np.full(len(X), self.m)
+
+
+class CityMean(Model):
+    name = "Baseline: city average"
+
+    def fit(self, pa_tr, riv, target):
+        self.m, self.c = pa_tr[target].mean(), pa_tr.groupby("city")[target].mean()
+        return self
+
+    def predict(self, X):
+        return X["city"].map(self.c).fillna(self.m).to_numpy()
+
+
+class Scorecard(Model):
+    name = "Schema scorecard (weights from the Excel, no fitting)"
+
+    def fit(self, pa_tr, riv, target):
+        X = pa_tr[FEATURES].to_numpy(float)
+        self.mu, self.sd = _std(X)
+        self.w = np.array([SCHEMA_W[f] for f in FEATURES])
+        self.cal = _calibrate(self.score(pa_tr), pa_tr[target].to_numpy())
+        return self
+
+    def score(self, X):
+        return ((X[FEATURES].to_numpy(float) - self.mu) / self.sd) @ self.w
+
+    def predict(self, X):
+        return self.cal(self.score(X))
+
+
+class RidgePlayAll(Model):
+    name = "Ridge regression, 31 PlayAll venues"
+    prior = False
+
+    def fit(self, pa_tr, riv, target):
+        X = pa_tr[FEATURES].to_numpy(float)
+        self.mu, self.sd = _std(X)
+        A = (X - self.mu) / self.sd
+        y = logit(pa_tr[target].to_numpy())
+        w = np.ones(len(y))
+        pr = self._prior(A, y, w)
+        lam = _pick_lambda(A, y, w, range(len(y)), pr)
+        self.b0, self.b = _ridge(A, y, w, lam, pr)
+        self.lam = lam
+        self.cal = _calibrate(self.score(pa_tr), pa_tr[target].to_numpy())
+        return self
+
+    def _prior(self, A, y, w):
+        if not self.prior:
+            return None
+        s = A @ np.array([SCHEMA_W[f] for f in FEATURES])
+        c = np.polyfit(s, y, 1, w=w)[0] if np.std(s) > 0 else 0.0
+        return c * np.array([SCHEMA_W[f] for f in FEATURES])
+
+    def score(self, X):
+        return self.b0 + ((X[FEATURES].to_numpy(float) - self.mu) / self.sd) @ self.b
+
+    def predict(self, X):
+        return self.cal(self.score(X))
+
+
+class Analogs(Model):
+    name = f"Best-match analogs ({ANALOG_K} most similar PlayAll venues)"
+
+    def fit(self, pa_tr, riv, target):
+        X = pa_tr[FEATURES].to_numpy(float)
+        self.mu, self.sd = _std(X)
+        self.scale = np.sqrt(np.abs([SCHEMA_W[f] for f in FEATURES]))   # schema importance as distance weight
+        self.A = (X - self.mu) / self.sd * self.scale
+        self.y = pa_tr[target].to_numpy()
+        return self
+
+    def predict(self, X):
+        B = (X[FEATURES].to_numpy(float) - self.mu) / self.sd * self.scale
+        out = []
+        for r in B:
+            d = np.sqrt(((self.A - r) ** 2).sum(1))
+            idx = np.argsort(d)[:ANALOG_K]
+            wt = 1 / (d[idx] + 0.25)
+            out.append(float((wt * self.y[idx]).sum() / wt.sum()))
+        return np.array(out)
+
+
+class RidgePooled(RidgePlayAll):
+    name = "Ridge regression, PlayAll venues + rivals"
+
+    def fit(self, pa_tr, riv, target):
+        rows = pd.concat([pa_tr.assign(_src=0.0), riv.assign(_src=1.0)], ignore_index=True)
+        y = np.concatenate([rank_normal(pa_tr[target].to_numpy()), rival_y(riv)])
+        w = rows["w"].to_numpy(float)
+        X = rows[FEATURES].to_numpy(float)
+        self.mu, self.sd = _std(X, w)
+        A = (X - self.mu) / self.sd
+        pr = self._prior(A, y, w)
+        lam = _pick_lambda(A, y, w, range(len(pa_tr)), pr)
+        self.b0, self.b = _ridge(A, y, w, lam, pr)
+        self.lam = lam
+        self.cal = _calibrate(self.score(pa_tr), pa_tr[target].to_numpy())
+        return self
+
+
+class RidgePooledPrior(RidgePooled):
+    name = "Ridge, PlayAll + rivals, shrunk toward the schema weights"
+    prior = True
+
+
+class RidgePlayAllPrior(RidgePlayAll):
+    name = "Ridge, 31 PlayAll venues, shrunk toward the schema weights"
+    prior = True
+
+
+MODELS = [OverallMean, CityMean, Scorecard, Analogs, RidgePlayAll, RidgePlayAllPrior, RidgePooled, RidgePooledPrior]
+BASELINES = {OverallMean.name, CityMean.name}
+
+
+# ── evaluation ──────────────────────────────────────────────────────────────
+def spearman(a, b) -> float:
+    a, b = pd.Series(a).rank(), pd.Series(b).rank()
+    return float(np.corrcoef(a, b)[0, 1]) if a.std() > 0 and b.std() > 0 else np.nan
+
+
+def boot_ci(a, b, n=2000, seed=0) -> tuple[float, float]:
+    rng = np.random.default_rng(seed)
+    a, b = np.asarray(a), np.asarray(b)
+    vals = [spearman(a[i], b[i]) for i in (rng.integers(0, len(a), len(a)) for _ in range(n))]
+    vals = np.array(vals)[~np.isnan(vals)]
+    return (float(np.percentile(vals, 5)), float(np.percentile(vals, 95))) if len(vals) else (np.nan, np.nan)
+
+
+LABELS = {   # target column → (description, rate-card ₹ column, booked ₹ column)
+    "utilisation": ("forward 30 days (previous label)", "ratecard_inr", "booked_inr"),
+    "util_hist": ("historical: steady-state last 12 months", "ratecard_hist", "booked_hist"),
+    "util_hist_oneoff": ("historical: one-off bookings, last 8 weeks", "ratecard_hist", "booked_hist"),
+}
+
+
+def cross_validate(pa: pd.DataFrame, riv: pd.DataFrame, target: str, by: str = "venue",
+                   models: list | None = None) -> dict[str, np.ndarray]:
+    """Out-of-fold predictions for every PlayAll venue. by='venue' → 32 folds; by='city' → one per city."""
+    models = models or MODELS
+    groups = pa["loc_id"] if by == "venue" else pa["city"]
+    oof = {M.name: np.full(len(pa), np.nan) for M in models}
+    for g in groups.unique():
+        te = (groups == g).to_numpy()
+        tr = pa[~te]
+        for M in models:
+            oof[M.name][te] = M().fit(tr, riv, target).predict(pa[te])
+    return oof
+
+
+def evaluate(pa, oof: dict, target: str, folds: str, features: str = "", rivals: str = "") -> pd.DataFrame:
+    y = pa[target].to_numpy()
+    _, rc, bk = LABELS[target]
+    rows = []
+    for name, p in oof.items():
+        const = name == OverallMean.name          # one number for everyone: it cannot rank venues
+        lo, hi = (np.nan, np.nan) if const else boot_ci(p, y)
+        rev = pa[rc].to_numpy() * p
+        rows.append({"label": target, "features": features, "rivals": rivals, "n_venues": len(pa), "folds": folds,
+                     "model": name,
+                     "rho_utilisation": np.nan if const else spearman(p, y),
+                     "rho_ci90_low": lo, "rho_ci90_high": hi, "mae_util_pts": float(np.mean(np.abs(p - y)) * 100),
+                     "rho_revenue": spearman(rev, pa[bk])})
+    return pd.DataFrame(rows)
+
+
+FOLDS_MAIN = "32 folds (one per venue)"
+
+
+def choose(cv: pd.DataFrame, target: str) -> tuple[str, str, str]:
+    """(model, feature set, rival set): best fitted model on the 32-fold run for `target`, over feature
+    and rival sets, if it beats the schema scorecard and its 90% CI excludes 0; otherwise the scorecard."""
+    c = cv[(cv["folds"] == FOLDS_MAIN) & (cv["label"] == target)]
+    base = c[c["model"] == Scorecard.name]["rho_utilisation"].max()
+    fitted = c[~c["model"].isin([*BASELINES, Scorecard.name])]
+    fitted = fitted[(fitted["rho_utilisation"] > base) & (fitted["rho_ci90_low"] > 0)]
+    if len(fitted):
+        best = fitted.loc[fitted["rho_utilisation"].idxmax()]
+        return best["model"], best["features"], best["rivals"]
+    sc = c[c["model"] == Scorecard.name].sort_values("rho_utilisation").iloc[-1]
+    return Scorecard.name, sc["features"], sc["rivals"]
+
+
+# ── outputs ─────────────────────────────────────────────────────────────────
+def drivers(model: Model, X: pd.DataFrame) -> list[str]:
+    """Framework step 12: the top factors above / below the portfolio average, per location."""
+    if not hasattr(model, "sd"):
+        return [""] * len(X)
+    coef = model.w if isinstance(model, Scorecard) else getattr(model, "b", None)
+    if coef is None:
+        return [""] * len(X)
+    lab = LABEL_OF
+    z = (X[FEATURES].to_numpy(float) - model.mu) / model.sd
+    contrib = z * coef
+    out = []
+    for zi, c in zip(z, contrib):
+        order = np.argsort(c)
+        name = lambda i: f"{'high' if zi[i] > 0 else 'low'} {lab[FEATURES[i]].lower()}"
+        up = [f"↑ {name(i)}" for i in order[::-1][:2] if c[i] > 0.05]
+        dn = [f"↓ {name(i)}" for i in order[:2] if c[i] < -0.05]
+        out.append("; ".join(up + dn))
+    return out
+
+
+def price_index(reg: pd.DataFrame, pa: pd.DataFrame) -> pd.Series:
+    """₹ per available court-hour at a PlayAll rate card: PlayAll's city median (overall if none)."""
+    city = pa.groupby("city").apply(lambda g: g["ratecard_inr"].sum() / g["court_hours_available"].sum(),
+                                    include_groups=False)
+    overall = pa["ratecard_inr"].sum() / pa["court_hours_available"].sum()
+    return reg["city"].map(city).fillna(overall)
+
+
+FEATURE_SETS = {"previous 8 location features": FEATURES_PREV,
+                "new: 10 location + host type + age": FEATURES_NEW}
+PREVIOUS_RUN = {"rho": 0.39, "mae": 13.6, "model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
+                "label": "forward 30 days", "date": "2026-12-04"}
+
+
+def main() -> None:
+    reg, riv0 = load_tables()
+    pa_all, riv = labels(reg, riv0)
+    has_hist = "util_hist" in pa_all
+    targets = [t for t in LABELS if t in pa_all]
+    print(f"PlayAll venues: {len(pa_all)} · rivals: {len(riv)} · labels: {', '.join(targets)}")
+    if has_hist:
+        print(f"Historical label available for {pa_all['util_hist'].notna().sum()} venues "
+              f"(≥ {MIN_STEADY_DAYS} steady-state days in the last 12 months)")
+
+    rival_sets = {"Playo": ["playo"]}
+    if (riv["source"] == "hudle").any():
+        rival_sets["Playo + Hudle"] = ["playo", "hudle"]
+    print("Rivals: " + ", ".join(f"{k} {int((riv['source'] == k).sum())}" for k in riv["source"].unique()))
+    pooled = [RidgePooled, RidgePooledPrior]       # the only models that use rival rows
+    cvs, oofs = [], {}
+    for target in targets:
+        pa = pa_all.dropna(subset=[target]).reset_index(drop=True)
+        for fs_name, fs in FEATURE_SETS.items():
+            use_features(fs)
+            for i, (rs_name, srcs) in enumerate(rival_sets.items()):
+                rv = riv[riv["source"].isin(srcs)]
+                for by, label in (("venue", FOLDS_MAIN), ("city", "leave one city out")):
+                    oof = cross_validate(pa, rv, target, by, MODELS if i == 0 else pooled)
+                    cvs.append(evaluate(pa, oof, target, label, fs_name, rs_name))
+                    if by == "venue":
+                        oofs[(target, fs_name, rs_name)] = (pa, oof)
+    cv = pd.concat(cvs, ignore_index=True)
+    main_target = "util_hist" if has_hist else "utilisation"
+    chosen, chosen_fs, chosen_rs = choose(cv, main_target)
+    PRED.mkdir(parents=True, exist_ok=True)
+    stamp = f"{date.today():%Y-%m-%d}"
+    cv.round(3).to_csv(PRED / f"demand_model_cv_{stamp}.csv", index=False)
+
+    with pd.option_context("display.width", 230, "display.max_colwidth", 62):
+        for (t, fs, rs), g in cv[cv["folds"] == FOLDS_MAIN].groupby(["label", "features", "rivals"], sort=False):
+            print(f"\n32-fold CV · label = {LABELS[t][0]} · features = {fs} · rivals = {rs} · n = {g['n_venues'].iat[0]}")
+            print(g[["model", "rho_utilisation", "rho_ci90_low", "rho_ci90_high", "mae_util_pts", "rho_revenue"]]
+                  .round(2).to_string(index=False))
+        city = cv[(cv["folds"] == "leave one city out") & (cv["label"] == main_target)]
+        print(f"\nLeave-one-city-out · label = {LABELS[main_target][0]}")
+        print(city[["features", "rivals", "model", "rho_utilisation", "mae_util_pts"]].round(2).to_string(index=False))
+
+    # headline: best model per label x feature set vs the previous run
+    head = []
+    base_mae = cv[(cv["folds"] == FOLDS_MAIN) & (cv["model"] == OverallMean.name)].groupby("label")["mae_util_pts"].first()
+    for (t, fs, rs), g in cv.groupby(["label", "features", "rivals"], sort=False):
+        g32 = g[(g["folds"] == FOLDS_MAIN) & ~g["model"].isin(BASELINES)]
+        b = g32.loc[g32["rho_utilisation"].idxmax()]
+        city = g[(g["folds"] == "leave one city out") & (g["model"] == b["model"])]
+        head.append({"label": LABELS[t][0], "features": fs, "rivals": rs, "n": int(b["n_venues"]),
+                     "best model": b["model"],
+                     "rho": b["rho_utilisation"], "ci90": f"{b['rho_ci90_low']:+.2f} to {b['rho_ci90_high']:+.2f}",
+                     "MAE pts": b["mae_util_pts"],
+                     "baseline MAE": base_mae[t],
+                     "city-out rho": city["rho_utilisation"].iat[0] if len(city) else np.nan})
+    head = pd.DataFrame(head)
+    with pd.option_context("display.width", 250, "display.max_colwidth", 60):
+        print(f"\nSummary (previous run {PREVIOUS_RUN['date']}: rho {PREVIOUS_RUN['rho']}, MAE {PREVIOUS_RUN['mae']} pts, "
+              f"label {PREVIOUS_RUN['label']})")
+        print(head.round(2).to_string(index=False))
+    head.round(3).to_csv(PRED / f"demand_model_summary_{stamp}.csv", index=False)
+    print(f"\nChosen: {chosen} · {chosen_fs} · rivals {chosen_rs} · label {LABELS[main_target][0]}")
+
+    # Final fit and predictions
+    use_features(FEATURE_SETS[chosen_fs])
+    pa = pa_all.dropna(subset=[main_target]).reset_index(drop=True)
+    M = next(M for M in MODELS if M.name == chosen)
+    rv = riv[riv["source"].isin(rival_sets[chosen_rs])]
+    final = M().fit(pa, rv, main_target)
+    sc = Scorecard().fit(pa, rv, main_target)
+    pa_oof, oof_all = oofs[(main_target, chosen_fs, chosen_rs)]
+    oof_c = oof_all[chosen]
+    resid = pa_oof[main_target].to_numpy() - oof_c
+    lo_q, hi_q = np.percentile(resid, [10, 90])
+
+    pred_reg = reg.copy()
+    cand = pred_reg["kind"] != "existing"
+    pred_reg.loc[cand, "f_host_school"] = 0.0
+    pred_reg.loc[cand, "f_host_mall"] = 0.0
+    pred_reg.loc[cand, "f_age"] = np.log1p(PREDICT_AS["venue_age_months"])
+    out = pred_reg[["loc_id", "kind", "name", "city", "lat", "lon"]].copy()
+    out["pred_utilisation"] = final.predict(pred_reg).round(3)
+    out["pred_low_p10"] = np.clip(out["pred_utilisation"] + lo_q, 0, 1).round(3)
+    out["pred_high_p90"] = np.clip(out["pred_utilisation"] + hi_q, 0, 1).round(3)
+    out["schema_score"] = sc.score(pred_reg).round(3)
+    out["pctile_all"] = (out["pred_utilisation"].rank(pct=True) * 100).round(0)
+    out["pctile_city"] = (out.groupby("city")["pred_utilisation"].rank(pct=True) * 100).round(0)
+    out["ratecard_inr_per_court_hour"] = price_index(pred_reg, pa_all.dropna(subset=["utilisation"])).round(0)
+    out["pred_inr_per_court_hour"] = (out["pred_utilisation"] * out["ratecard_inr_per_court_hour"]).round(0)
+    out["drivers"] = drivers(final if hasattr(final, "sd") else sc, pred_reg)
+    out["scenario"] = np.where(cand, f"{PREDICT_AS['host_type']} venue, {PREDICT_AS['venue_age_months']:.0f} months old",
+                               "actual host type and age")
+    trained = set(pa["city"])
+    out["in_training_city"] = out["city"].isin(trained)
+    out["caution"] = np.where(out["in_training_city"], "",
+                              "no PlayAll venue in this city: extrapolation (age shares are district-level)")
+    out["model"] = f"{chosen} · {chosen_fs} · rivals {chosen_rs} · label {LABELS[main_target][0]}"
+    for f_ in FEATURES:
+        out[f_] = pred_reg[f_].round(4)
+    out.to_csv(FEAT / "demand_prediction.csv", index=False)
+
+    # Revenue ranking: historical when available, forward otherwise
+    perf = pd.read_csv(FEAT / "venue_performance.csv")
+    exp = pd.Series(oof_c, index=pa_oof["loc_id"])
+    rr = perf.copy()
+    if has_hist:
+        h = pd.read_csv(FEAT / "venue_performance_hist.csv").dropna(subset=["site_id"])
+        keep = ["site_id", "host_type", "launch_date", "venue_age_months", "booked_inr_month_12m_steady",
+                "ratecard_inr_month_12m_steady", "utilisation_12m_steady", "utilisation_prime_12m_steady",
+                "yield_12m_steady", "booked_inr_per_court_hour_12m_steady", "utilisation_oneoff_8w",
+                "standing_share_of_booked", "booked_inr_month_3m", "utilisation_3m", "flag"]
+        rr = rr.merge(h[keep], on="site_id", how="left")   # names differ slightly between scrapes; ids do not
+        rr["rank_revenue_hist"] = rr["booked_inr_month_12m_steady"].rank(ascending=False, method="min")
+        actual, rate_col = "utilisation_12m_steady", "ratecard_inr_month_12m_steady"
+    else:
+        actual, rate_col = "utilisation", "ratecard_inr_month"
+    rr["expected_utilisation_oos"] = rr["site_id"].map(exp).round(3)
+    rr["utilisation_vs_expected_pts"] = ((rr[actual] - rr["expected_utilisation_oos"]) * 100).round(1)
+    rr["expected_booked_inr_month"] = (rr[rate_col] * rr["expected_utilisation_oos"]).round(0)
+    rr["verdict"] = np.select(
+        [rr["court_hours_booked"] == 0, rr["expected_utilisation_oos"].isna(),
+         rr["utilisation_vs_expected_pts"] >= VERDICT_PTS, rr["utilisation_vs_expected_pts"] <= -VERDICT_PTS],
+        ["not trading yet", "no location model / no steady-state label", "well above its location",
+         "well below its location"], "within model error of its location")
+    sort = "rank_revenue_hist" if has_hist else "rank_revenue"
+    rr.sort_values(sort).to_csv(PRED / f"revenue_ranking_{stamp}.csv", index=False)
+
+    model_json = {
+        "date": stamp, "chosen": chosen, "feature_set": chosen_fs, "rivals": chosen_rs,
+        "rival_rows": {k: int((riv["source"] == k).sum()) for k in riv["source"].unique()},
+        "label": LABELS[main_target][0],
+        "previous_run": PREVIOUS_RUN,
+        "features": {f_: {"excel_variable": LABEL_OF[f_], "schema_weight": round(SCHEMA_W[f_], 4)} for f_ in FEATURES},
+        "schema_weight_rule": "tier points (Critical 4, High 3, Medium 2, Low 1) x confidence / 5, signed, sum |w| = 1; "
+                              "venue attributes (host type, age) 0",
+        "predict_candidates_as": PREDICT_AS,
+        "not_scored": SCHEMA_NOT_SCORED,
+        "scaling": {"mean": dict(zip(FEATURES, map(float, sc.mu))), "sd": dict(zip(FEATURES, map(float, sc.sd)))},
+        "fitted_coefficients": (dict(zip(FEATURES, map(float, final.b))) if hasattr(final, "b") else None),
+        "oos_residual_p10_p90": [float(lo_q), float(hi_q)],
+        "summary": head.round(3).to_dict(orient="records"),
+    }
+    (PRED / "demand_model.json").write_text(json.dumps(model_json, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\nWrote demand_model_cv_{stamp}.csv, demand_model_summary_{stamp}.csv, revenue_ranking_{stamp}.csv, "
+          f"demand_model.json, data/features/demand_prediction.csv")
+
+
+if __name__ == "__main__":
+    main()

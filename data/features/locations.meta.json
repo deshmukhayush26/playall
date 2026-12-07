@@ -1,0 +1,17 @@
+{
+  "generated_utc": "2026-11-28T08:06:06+00:00",
+  "rows": 162,
+  "columns": [
+    "loc_id",
+    "kind",
+    "name",
+    "city",
+    "state",
+    "tier",
+    "lat",
+    "lon",
+    "source"
+  ],
+  "pipeline": "0 locations",
+  "grids": []
+}

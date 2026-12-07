@@ -1,0 +1,8 @@
+.venv
+.env
+**/__pycache__
+data/raw
+playall_scrape_output
+hudle_scrape_output
+*.zip
+*.log

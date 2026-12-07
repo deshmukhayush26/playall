@@ -1,0 +1,45 @@
+{
+  "generated_utc": "2026-11-28T08:10:35+00:00",
+  "rows": 162,
+  "columns": [
+    "loc_id",
+    "playo_venues_car15",
+    "playo_turf_eq_car15",
+    "playo_slots_listed_car15",
+    "playo_booked_share_car15",
+    "osm_facilities_car15",
+    "osm_named_car15",
+    "playo_coverage_car15",
+    "venues_box_cricket_car15",
+    "venues_futsal_car15",
+    "venues_badminton_car15",
+    "venues_pickleball_car15",
+    "venues_basketball_car15",
+    "venues_table_tennis_car15",
+    "playo_venues_car10",
+    "playo_turf_eq_car10",
+    "playo_slots_listed_car10",
+    "playo_booked_share_car10",
+    "osm_facilities_car10",
+    "osm_named_car10",
+    "playo_coverage_car10",
+    "venues_box_cricket_car10",
+    "venues_futsal_car10",
+    "venues_badminton_car10",
+    "venues_pickleball_car10",
+    "venues_basketball_car10",
+    "venues_table_tennis_car10"
+  ],
+  "pipeline": "3 competitors",
+  "polygons": [
+    [
+      "car",
+      10
+    ],
+    [
+      "car",
+      15
+    ]
+  ],
+  "scrape_radius_km": 5.0
+}

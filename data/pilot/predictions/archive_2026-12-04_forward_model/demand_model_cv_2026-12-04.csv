@@ -1,0 +1,33 @@
+label,folds,model,rho_utilisation,rho_ci90_low,rho_ci90_high,mae_util_pts,rho_revenue
+utilisation,32 folds (one per venue),Baseline: average utilisation (for revenue: capacity only),,,,14.954,0.747
+utilisation,32 folds (one per venue),Baseline: city average,0.044,-0.258,0.335,16.195,0.61
+utilisation,32 folds (one per venue),"Schema scorecard (weights from the Excel, no fitting)",0.293,-0.023,0.555,13.908,0.787
+utilisation,32 folds (one per venue),Best-match analogs (4 most similar PlayAll venues),0.251,-0.053,0.519,14.494,0.753
+utilisation,32 folds (one per venue),"Ridge regression, 31 PlayAll venues",0.26,-0.058,0.541,15.096,0.712
+utilisation,32 folds (one per venue),"Ridge, 31 PlayAll venues, shrunk toward the schema weights",0.314,-0.008,0.585,13.954,0.768
+utilisation,32 folds (one per venue),"Ridge regression, 31 PlayAll venues + 222 rivals",0.315,-0.017,0.622,14.637,0.75
+utilisation,32 folds (one per venue),"Ridge, PlayAll + rivals, shrunk toward the schema weights",0.394,0.087,0.649,13.56,0.788
+utilisation,leave one city out,Baseline: average utilisation (for revenue: capacity only),,,,15.756,0.744
+utilisation,leave one city out,Baseline: city average,-0.53,-0.704,-0.29,15.756,0.744
+utilisation,leave one city out,"Schema scorecard (weights from the Excel, no fitting)",0.346,0.043,0.593,13.201,0.789
+utilisation,leave one city out,Best-match analogs (4 most similar PlayAll venues),0.354,0.042,0.61,13.174,0.777
+utilisation,leave one city out,"Ridge regression, 31 PlayAll venues",0.316,-0.026,0.591,13.643,0.789
+utilisation,leave one city out,"Ridge, 31 PlayAll venues, shrunk toward the schema weights",0.352,0.034,0.608,12.781,0.779
+utilisation,leave one city out,"Ridge regression, 31 PlayAll venues + 222 rivals",-0.053,-0.347,0.272,16.181,0.758
+utilisation,leave one city out,"Ridge, PlayAll + rivals, shrunk toward the schema weights",0.31,0.018,0.547,14.49,0.797
+utilisation_oneoff,32 folds (one per venue),Baseline: average utilisation (for revenue: capacity only),,,,3.711,0.749
+utilisation_oneoff,32 folds (one per venue),Baseline: city average,0.072,-0.244,0.382,4.215,0.619
+utilisation_oneoff,32 folds (one per venue),"Schema scorecard (weights from the Excel, no fitting)",0.198,-0.111,0.484,3.669,0.776
+utilisation_oneoff,32 folds (one per venue),Best-match analogs (4 most similar PlayAll venues),0.1,-0.229,0.385,4.064,0.691
+utilisation_oneoff,32 folds (one per venue),"Ridge regression, 31 PlayAll venues",0.23,-0.093,0.527,3.759,0.706
+utilisation_oneoff,32 folds (one per venue),"Ridge, 31 PlayAll venues, shrunk toward the schema weights",0.279,-0.04,0.569,3.567,0.765
+utilisation_oneoff,32 folds (one per venue),"Ridge regression, 31 PlayAll venues + 222 rivals",0.287,-0.038,0.587,3.624,0.793
+utilisation_oneoff,32 folds (one per venue),"Ridge, PlayAll + rivals, shrunk toward the schema weights",0.251,-0.081,0.552,3.586,0.81
+utilisation_oneoff,leave one city out,Baseline: average utilisation (for revenue: capacity only),,,,4.015,0.744
+utilisation_oneoff,leave one city out,Baseline: city average,-0.485,-0.679,-0.232,4.015,0.744
+utilisation_oneoff,leave one city out,"Schema scorecard (weights from the Excel, no fitting)",0.077,-0.237,0.369,3.7,0.777
+utilisation_oneoff,leave one city out,Best-match analogs (4 most similar PlayAll venues),0.188,-0.09,0.44,3.934,0.721
+utilisation_oneoff,leave one city out,"Ridge regression, 31 PlayAll venues",0.187,-0.131,0.492,3.551,0.786
+utilisation_oneoff,leave one city out,"Ridge, 31 PlayAll venues, shrunk toward the schema weights",0.311,-0.017,0.596,3.388,0.785
+utilisation_oneoff,leave one city out,"Ridge regression, 31 PlayAll venues + 222 rivals",-0.114,-0.388,0.182,3.944,0.775
+utilisation_oneoff,leave one city out,"Ridge, PlayAll + rivals, shrunk toward the schema weights",-0.038,-0.328,0.25,3.889,0.784

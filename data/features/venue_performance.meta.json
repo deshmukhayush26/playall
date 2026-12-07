@@ -1,0 +1,10 @@
+{
+  "generated_utc": "2026-12-04T07:22:19+00:00",
+  "source": "price_points_all.csv",
+  "rows": 33,
+  "window": "2026-12-03 to 2027-01-01",
+  "price_unit": "price of the slot (30-min or 60-min)",
+  "shared_grounds": "one physical court-slot counted once; raw sum in booked_inr_raw",
+  "standing_block": "booked on every same weekday in the window (>= 4 occurrences)",
+  "day1": "partly elapsed at scrape time; kept (flag day1_partial in the slot table)"
+}

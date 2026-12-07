@@ -1,0 +1,49 @@
+{
+  "generated_utc": "2026-11-28T08:13:56+00:00",
+  "rows": 162,
+  "columns": [
+    "loc_id",
+    "rwi_car15",
+    "rwi_error_car15",
+    "res_m3_per_cap_car15",
+    "rwi_car10",
+    "rwi_error_car10",
+    "res_m3_per_cap_car10",
+    "price_points",
+    "price_nearest_km",
+    "property_inr_per_sqft",
+    "property_price_z",
+    "affluence_src",
+    "affluence_index_car10",
+    "affluence_city_pct_car10",
+    "affluence_index_car15",
+    "affluence_city_pct_car15"
+  ],
+  "pipeline": "4 affluence",
+  "sources": {
+    "rwi": "Meta Relative Wealth Index 2021 via HDX (CC BY-NC 4.0)",
+    "ghsl": "JRC GHS-BUILT-V R2023A, epoch 2025, 30 arc-sec (CC BY 4.0)",
+    "population": "WorldPop 2026 100 m (CC BY 4.0)"
+  },
+  "composite": "national: 0.5\u00b7z(rwi) + 0.5\u00b7z(log residential m\u00b3 per resident), percentile; within city: property prices where the whole city has them, else the composite",
+  "prices": "team Housing.com sale prices (candidate_sites.csv)",
+  "validation": {
+    "n_locations_with_prices": 49,
+    "rwi_car15": {
+      "spearman_all": -0.28,
+      "spearman_within_city_mean": -0.31
+    },
+    "res_m3_per_cap_car15": {
+      "spearman_all": -0.32,
+      "spearman_within_city_mean": -0.49
+    },
+    "affluence_index_car15": {
+      "spearman_all": -0.32,
+      "spearman_within_city_mean": -0.36
+    },
+    "property_price_z": {
+      "spearman_all": 0.57,
+      "spearman_within_city_mean": NaN
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "generated_utc": "2026-11-28T08:07:41+00:00",
+  "rows": 162,
+  "columns": [
+    "loc_id",
+    "kind",
+    "name",
+    "city",
+    "car_5min_km2",
+    "car_10min_km2",
+    "car_15min_km2",
+    "walk_15min_km2",
+    "car_15min_equiv_kmh",
+    "snap_flag",
+    "team_car_15min_km2",
+    "nearest_playall",
+    "nearest_playall_min",
+    "playall_within_10min",
+    "playall_within_15min"
+  ],
+  "pipeline": "1 drive_time",
+  "engine": "https://valhalla1.openstreetmap.de",
+  "profiles": {
+    "car": [
+      "auto",
+      [
+        5,
+        10,
+        15
+      ]
+    ],
+    "walk": [
+      "pedestrian",
+      [
+        15
+      ]
+    ]
+  },
+  "snap_min_road_class": "residential",
+  "generalize_m": 50,
+  "traffic": "free-flow",
+  "matrix_radius_km": 30.0
+}

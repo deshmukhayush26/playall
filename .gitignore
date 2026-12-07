@@ -1,0 +1,16 @@
+# Secrets and local environment
+.env
+.venv/
+__pycache__/
+
+# Large or bulky data the dashboard doesn't need (sections ① and ② run without them)
+data/raw/
+data/cache/
+playall_scrape_output/
+hudle_scrape_output/
+
+*.zip
+*.log
+
+# Not project data (course marks file that landed in scraped_data)
+data/pilot/scraped_data/DE250_Grades*.xlsx

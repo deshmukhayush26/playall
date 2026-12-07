@@ -1,0 +1,37 @@
+{
+  "generated_utc": "2026-11-28T05:57:21+00:00",
+  "rows": 32,
+  "columns": [
+    "loc_id",
+    "name",
+    "city",
+    "open_land_score",
+    "road_access_score",
+    "surroundings_score",
+    "parking_score",
+    "overall_score",
+    "open_land_evidence",
+    "road_access_evidence",
+    "surroundings_evidence",
+    "parking_evidence",
+    "overall_evidence",
+    "land_use_guess",
+    "red_flags",
+    "confidence",
+    "visit_priority",
+    "model_version",
+    "rubric_version",
+    "imagery"
+  ],
+  "pipeline": "5b site_vision",
+  "model_requested": "gemini-flash-lite-latest",
+  "rubric": {
+    "open_land": "Unbuilt or open land at/near the centre that could hold courts or a turf (~600 m\u00b2 each)",
+    "road_access": "Access by car: road class and distance to the nearest road and to a main road",
+    "surroundings": "Demand context: dense residential/mixed use scores high; industrial, highway-only, farmland or water scores low",
+    "parking": "Room for parking: open land near the site, mapped parking, or wide roads",
+    "overall": "Overall suitability of this spot for a multi-sport venue, from what is visible"
+  },
+  "rubric_version": "v1.1 (2026-11-28)",
+  "sent": "thumbnail + measured facts + city; no venue names"
+}

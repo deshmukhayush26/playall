@@ -1,0 +1,154 @@
+"""On-demand statistics for any point: the "click a button" view of pipelines 1–4.
+
+    python -m pipelines lookup --lat 28.5355 --lon 77.3910 [--name "Sector 18"] [--city Noida]
+
+Calls the free Valhalla server for the drive-time areas and the drive time to PlayAll venues,
+and reads everything else from local files (WorldPop and affluence rasters, the competitor table).
+Needs the downloads from `python -m pipelines population` and `affluence` (about 1.3 GB, once).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from functools import lru_cache
+
+import numpy as np
+import pandas as pd
+
+from .common import FEATURES, haversine_km, log, read_feature
+from . import affluence as af
+from . import competitors as cp
+from . import drive_time as dt
+from . import population as pop
+
+LOOKUP_POLYGONS = [("car", 5), ("car", 10), ("car", 15), ("walk", 15)]
+
+
+@lru_cache(maxsize=1)
+def _sources():
+    """Open rasters and tables once per process (the dashboard keeps the process alive)."""
+    A = af.Affluence(af.fetch(), pop.fetch())
+    comp = pd.read_csv(FEATURES / "competitors.csv") if (FEATURES / "competitors.csv").exists() else pd.DataFrame()
+    aff = pd.read_csv(FEATURES / "affluence.csv") if (FEATURES / "affluence.csv").exists() else pd.DataFrame()
+    locs = read_feature("locations")
+    return A, comp, aff, locs
+
+
+def lookup(lat: float, lon: float, name: str = "Custom point", city: str | None = None) -> dict:
+    from shapely.geometry import mapping, shape
+    from shapely.validation import make_valid
+
+    from .common import area_km2
+
+    A, comp, aff, locs = _sources()
+    R = A.pop
+    venues = locs[locs["kind"] == "existing"]
+    if city is None:
+        d = haversine_km(lat, lon, locs["lat"].to_numpy(), locs["lon"].to_numpy())
+        city = locs["city"].iat[int(np.argmin(d))] if d.min() < 40 else "Unknown"
+    out = {"name": name, "city": city, "lat": lat, "lon": lon, "errors": []}
+
+    # 1. Drive-time areas (Valhalla, free-flow)
+    polys, feats = {}, []
+    for prof in ("car", "walk"):
+        costing, minutes = dt.PROFILES[prof]
+        res = dt._isochrone(lat, lon, costing, minutes, dt.SNAP_MIN_ROAD_CLASS, False)
+        if "_error" in res:
+            out["errors"].append(f"isochrone {prof}: {res['_error']}")
+            continue
+        for f in res["features"]:
+            g = make_valid(shape(f["geometry"]))
+            m = int(f["properties"]["contour"])
+            polys[(prof, m)] = g
+            feats.append({"type": "Feature", "geometry": mapping(g),
+                          "properties": {"profile": prof, "minutes": m, "area_km2": round(area_km2(g), 2)}})
+    out["isochrones"] = {"type": "FeatureCollection", "features": feats}
+
+    # 2. Population, ages, households
+    hh = pop._household_sizes()
+    size = float(hh.get("_default", pop.DEFAULT_HH_SIZE))
+    for (prof, m), g in polys.items():
+        if (prof, m) not in LOOKUP_POLYGONS:
+            continue
+        tag = f"{prof}{m}"
+        s = R.sums(g)
+        out[f"area_km2_{tag}"] = round(area_km2(g), 2)
+        out[f"pop_{tag}"] = round(s["pop"])
+        out[f"young_14_30_{tag}"] = round(s["young_14_30"])
+        out[f"young_12_20_{tag}"] = round(s["young_12_20"])
+        out[f"households_{tag}"] = round(s["pop"] / size)
+
+    # 3. Affluence (satellite proxies; city percentile against the pipeline's locations)
+    if ("car", 15) in polys and not aff.empty:
+        a = A.summarise(polys[("car", 15)])
+        out["rwi_car15"] = round(a["rwi"], 3) if np.isfinite(a["rwi"]) else np.nan
+        out["res_m3_per_cap_car15"] = round(a["res_m3"] / a["pop"], 1) if a["pop"] else np.nan
+        ref = aff.merge(locs[["loc_id", "city"]], on="loc_id")
+        lr, lv = ref["rwi_car15"], np.log(ref["res_m3_per_cap_car15"])
+        comp_ref = 0.5 * (lr - lr.mean()) / lr.std(ddof=0) + 0.5 * (lv - lv.mean()) / lv.std(ddof=0)
+        mine = 0.5 * (out["rwi_car15"] - lr.mean()) / lr.std(ddof=0) + \
+            0.5 * (np.log(out["res_m3_per_cap_car15"]) - lv.mean()) / lv.std(ddof=0)
+        out["affluence_index_car15"] = round(float((comp_ref < mine).mean() * 100), 1)
+        same = comp_ref[ref["city"] == city]
+        out["affluence_city_pct_car15"] = round(float((same < mine).mean() * 100), 1) if len(same) else np.nan
+
+    # 3b. Property price within 2 km (team research + data/pipelines/locality_prices.csv)
+    prices = af.load_prices()
+    if prices is not None:
+        ip = af.interpolate_prices(pd.DataFrame({"loc_id": ["_pt"], "city": [city], "lat": [lat], "lon": [lon]}),
+                                   prices).iloc[0]
+        if ip.get("price_points", 0) > 0:
+            out["property_inr_per_sqft"] = float(ip["property_inr_per_sqft"])
+            out["price_nearest_km"] = float(ip["price_nearest_km"])
+
+    # 4. Competitors inside the drive-time areas
+    sites = venues
+    for m in (10, 15):
+        g = polys.get(("car", m))
+        if g is not None and not comp.empty:
+            out.update(cp.summarise(g, comp, sites, f"car{m}"))
+    if ("car", 15) in polys and not comp.empty:
+        g = polys[("car", 15)]
+        inside = comp[cp._inside(g, comp["lat"].to_numpy(), comp["lon"].to_numpy())]
+        out["competitors"] = inside
+    else:
+        out["competitors"] = pd.DataFrame()
+
+    # 5. Drive time to existing PlayAll venues
+    d = haversine_km(lat, lon, venues["lat"].to_numpy(), venues["lon"].to_numpy())
+    near = venues[d <= dt.MATRIX_RADIUS_KM].copy()
+    if len(near):
+        near = near.iloc[np.argsort(d[d <= dt.MATRIX_RADIUS_KM])[:dt.MATRIX_MAX_PAIRS]]
+        res = dt._matrix(pd.DataFrame({"lat": [lat], "lon": [lon]}), near, False)
+        if "_error" in res:
+            out["errors"].append(f"matrix: {res['_error']}")
+        else:
+            mins = [c["time"] / 60 if c.get("time") is not None else np.nan for c in res["sources_to_targets"][0]]
+            near["drive_min"] = np.round(mins, 1)
+            near = near.sort_values("drive_min")
+            out["playall_nearby"] = near[["loc_id", "name", "city", "drive_min"]]
+            out["nearest_playall"] = near["name"].iat[0]
+            out["nearest_playall_min"] = float(near["drive_min"].iat[0])
+            out["playall_within_15min"] = int((near["drive_min"] <= 15).sum())
+    out.setdefault("playall_nearby", pd.DataFrame())
+    return out
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(prog="python -m pipelines lookup", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--lat", type=float, required=True)
+    ap.add_argument("--lon", type=float, required=True)
+    ap.add_argument("--name", default="Custom point")
+    ap.add_argument("--city")
+    a = ap.parse_args(argv)
+    r = lookup(a.lat, a.lon, a.name, a.city)
+    flat = {k: v for k, v in r.items() if not isinstance(v, (pd.DataFrame, dict))}
+    log(json.dumps(flat, indent=2, default=str))
+    if len(r["playall_nearby"]):
+        log(r["playall_nearby"].head(5).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

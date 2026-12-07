@@ -1,0 +1,33 @@
+site_id,site_name,city,playo_coverage,rival_venues_1km,rival_venues_3km,rival_venues_5km,Badminton_1km,Badminton_3km,Badminton_5km,Box Cricket_1km,Box Cricket_3km,Box Cricket_5km,Futsal/Football_1km,Futsal/Football_3km,Futsal/Football_5km,Pickleball_1km,Pickleball_3km,Pickleball_5km,Basketball_1km,Basketball_3km,Basketball_5km,Table Tennis_1km,Table Tennis_3km,Table Tennis_5km,other_playall_venues_5km,nearest_other_playall_km
+1,PlayAll MGR Mogappair East,Chennai,complete,2,32,75,0,15,35,1,12,28,1,10,25,1,5,12,1,1,1,0,0,2,0,
+2,PlayAll Hindusthan College Coimbatore,Coimbatore,complete,3,15,30,0,5,11,1,7,14,2,8,14,3,7,10,0,0,0,0,0,0,0,
+3,PlayAll AHS Rohini,Delhi,complete,2,9,26,2,8,12,0,1,8,0,1,4,0,0,6,0,0,0,0,0,2,2,4.22
+4,PlayAll APS Pitampura,Delhi,complete,2,14,33,1,4,10,0,4,13,0,1,7,1,5,9,0,0,0,0,2,3,3,3.02
+5,PlayAll DIS Dwarka,Delhi,complete,3,10,23,2,3,4,0,3,8,0,2,9,0,3,4,0,0,0,1,3,3,1,3.44
+6,PlayAll GTB Model Town,Delhi,complete,0,8,15,0,4,4,0,3,5,0,2,3,0,0,5,0,0,0,0,1,1,1,4.31
+7,PlayAll JIS Pitampura,Delhi,complete,7,20,50,1,5,16,4,9,17,3,6,8,2,3,12,0,0,0,0,2,3,2,4.12
+8,PlayAll KPS Alaknanda,Delhi,complete,2,5,15,0,0,3,1,1,5,1,1,5,2,3,6,1,1,2,0,0,1,1,0.55
+9,PlayAll MAPS Rohini 18,Delhi,complete,0,6,19,0,1,7,0,3,5,0,0,3,0,4,5,0,0,0,0,0,3,2,3.0
+10,PlayAll MCL Hari Nagar,Delhi,complete,0,11,32,0,2,8,0,1,9,0,0,3,0,7,12,0,0,1,0,0,1,0,
+11,PlayAll NGF Alaknanda,Delhi,complete,1,3,13,0,0,3,0,1,5,0,1,5,1,2,5,0,1,2,0,0,1,2,0.63
+12,PlayAll NVM Dilshad Garden,Delhi,complete,1,6,10,1,2,2,1,4,6,1,3,5,1,1,3,0,0,0,0,0,1,0,
+13,PlayAll South Ex-1,Delhi,complete,1,8,13,0,1,2,0,0,0,0,1,1,1,5,6,0,1,1,0,1,1,0,
+14,PlayAll SVIS Dwarka,Delhi,complete,1,9,21,0,2,6,1,4,6,1,3,5,0,3,3,0,0,0,0,2,3,1,3.33
+15,PlayAll Faridabad 82,Faridabad,complete,6,22,31,1,8,11,1,9,14,0,8,12,4,11,11,1,2,4,2,6,6,2,2.4
+16,PlayAll Faridabad 86,Faridabad,complete,3,18,28,2,6,11,1,8,13,1,7,10,0,8,11,0,3,3,0,5,6,2,2.05
+17,PlayAll Faridabad 88,Faridabad,complete,4,15,27,2,6,10,1,7,12,2,6,10,3,6,11,1,3,3,2,3,6,2,1.99
+18,PlayAll JKG Vijay Nagar Ghaziabad,Ghaziabad,complete,0,11,31,0,1,6,0,0,10,0,0,3,0,0,1,0,0,2,0,1,3,1,3.65
+19,PlayAll Bisrakh Greater Noida,Greater Noida,complete,3,20,49,1,3,8,2,8,21,0,5,11,0,2,6,0,1,3,0,0,1,1,4.22
+20,PlayAll Gaurcity 1,Greater Noida,complete,5,22,52,0,2,10,1,4,15,2,2,7,0,1,7,0,0,2,0,1,3,2,3.71
+21,PlayAll Modern School Greater Noida,Greater Noida,complete,1,5,11,1,2,4,1,2,5,1,2,5,1,2,4,0,0,2,1,2,2,1,3.25
+22,PlayAll SWS Greater Noida,Greater Noida,complete,1,10,13,0,3,4,1,6,6,1,6,6,1,4,4,0,1,1,0,2,2,1,3.27
+23,PlayAll Gurgaon 62,Gurugram,complete,6,46,85,1,9,15,4,9,19,1,10,21,2,12,21,0,3,8,1,5,12,0,
+24,PlayAll Maurya Palam Vihar,Gurugram,complete,1,15,29,1,5,11,0,4,11,0,3,8,0,3,5,0,0,0,0,2,2,0,
+25,PlayAll Orbit Mall,Jaipur,complete,0,8,15,0,3,7,0,3,5,0,3,5,0,1,2,0,0,0,0,0,0,0,
+26,PlayAll BSIC Noida 46,Noida,complete,4,22,45,1,6,8,1,6,16,1,5,12,2,5,9,0,2,6,0,4,5,3,1.72
+27,PlayAll MPS Noida 11,Noida,complete,4,11,33,0,4,10,2,3,7,0,2,6,1,2,7,0,2,4,0,1,3,2,2.31
+28,PlayAll Noida 105,Noida,complete,8,19,38,3,5,8,1,5,11,1,2,8,0,2,7,0,0,4,2,2,4,1,1.79
+29,PlayAll Noida 141,Noida,complete,6,21,30,1,3,4,3,3,5,3,3,5,3,4,5,0,0,0,0,0,0,0,
+30,PlayAll Noida 73,Noida,complete,5,24,59,1,4,11,2,8,17,1,7,15,1,9,14,0,6,7,1,3,4,3,2.24
+31,PlayAll SRM Noida 33,Noida,complete,2,19,45,0,4,11,1,5,14,1,5,12,1,5,14,1,5,7,0,3,4,3,2.26
+32,PlayAll City Center Mall,Raipur,complete,0,2,3,0,0,0,0,2,3,0,1,2,0,0,0,0,0,0,0,0,0,0,

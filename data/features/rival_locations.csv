@@ -1,0 +1,223 @@
+loc_id,playo_venue_id,name,city,sports,n_sports,booked_wkday_eve,listed_wkday_eve,booked_wkend,listed_wkend,rate_median,rating_count,slots_booked,slots_listed,lat,lon,turf_eq
+R001,01f9acb6,PRANK Global Sports Academy,Chennai,Badminton,1,4.0,8.0,32.0,32.0,400.0,2,36.0,40.0,13.08508,80.16364,0.31
+R002,07b9ba0d,Third Shot Squad,Chennai,Pickleball,1,0.0,32.0,0.0,144.0,700.0,1,0.0,176.0,13.08372,80.16269,1.08
+R003,0a917b70,Gravik Sports Arena,Chennai,Pickleball,1,0.0,16.0,0.0,72.0,1200.0,2,0.0,88.0,13.09934,80.15488,0.54
+R004,0dbb1762,Sports Leap by ArenaZ - Arumbakkam,Chennai,"Box Cricket, Futsal/Football",2,32.0,32.0,80.0,192.0,3000.0,2,112.0,224.0,13.06216,80.20971,1.98
+R005,0ed1906e,Flying Feathers Elite Badminton Academy,Chennai,Badminton,1,22.0,24.0,47.0,108.0,500.0,21,69.0,132.0,13.04833,80.18713,0.9299999999999999
+R006,11d55424,Pitch N Play - Valasaravakkam,Chennai,"Box Cricket, Futsal/Football",2,2.0,32.0,12.0,192.0,1000.0,5,14.0,224.0,13.04031,80.18354,1.98
+R007,1442c544,Decathlon Nolambur,Chennai,"Box Cricket, Futsal/Football",2,2.0,16.0,4.0,64.0,799.0,3,6.0,80.0,13.08388,80.16094,1.98
+R008,14cf6208,S2 Badminton Academy,Chennai,Badminton,1,2.0,24.0,63.0,144.0,400.0,18,65.0,168.0,13.05593,80.18148,0.9299999999999999
+R009,1553699e,Turf Master - Chinna Nolambur,Chennai,"Box Cricket, Futsal/Football",2,0.0,16.0,0.0,96.0,1100.0,2,0.0,112.0,13.0719,80.17382,1.98
+R010,1597b5ba,Khera's Sports Arena,Chennai,"Badminton, Box Cricket, Futsal/Football, Pickleball",4,0.0,96.0,0.0,576.0,900.0,1,0.0,672.0,13.07465,80.14756,3.45
+R011,15f6c466,Cascade Badminton Academy,Chennai,Badminton,1,16.0,16.0,54.0,56.0,300.0,1,70.0,72.0,13.09603,80.14648,0.31
+R012,17914bdd,PK Badminton Academy,Chennai,Badminton,1,0.0,0.0,3.0,24.0,,5,3.0,24.0,13.03976,80.17792,0.31
+R013,199f4bb1,NBV Turf,Chennai,"Box Cricket, Futsal/Football",2,0.0,32.0,0.0,192.0,1400.0,2,0.0,224.0,13.05313,80.19314,1.98
+R014,1bf64a26,SNAT Play Zone,Chennai,"Box Cricket, Futsal/Football",2,32.0,32.0,192.0,192.0,1500.0,1,224.0,224.0,13.06061,80.17447,1.98
+R015,221e45a1,Super Badminton Academy - Elite,Chennai,Badminton,1,16.0,16.0,0.0,96.0,500.0,2,16.0,112.0,13.04425,80.16165,0.62
+R016,256343cd,Pickle Spot - Mogappair,Chennai,Pickleball,1,0.0,16.0,0.0,72.0,700.0,2,0.0,88.0,13.08592,80.16373,0.54
+R017,25a7c4b1,Tackle Futsal - Rohini Silver Screens,Chennai,"Box Cricket, Futsal/Football",2,4.0,16.0,36.0,96.0,1500.0,19,40.0,112.0,13.07576,80.19587,1.98
+R018,2a30985b,Jaihind Shuttlers,Chennai,Badminton,1,0.0,0.0,2.0,36.0,,12,2.0,36.0,13.07275,80.20377,0.9299999999999999
+R019,2f8f4aaf,ArenaZ @ Nathella Vidhyodaya,Chennai,"Box Cricket, Futsal/Football, Pickleball",3,0.0,128.0,0.0,576.0,800.0,4,0.0,704.0,13.11939,80.15904,7.02
+R020,34fe2392,Young India Badminton Court (Neon),Chennai,Badminton,1,18.0,24.0,12.0,144.0,400.0,5,30.0,168.0,13.04186,80.17865,0.9299999999999999
+R021,355c7f7f,Champz Badminton Academy,Chennai,Badminton,1,0.0,16.0,0.0,72.0,300.0,1,0.0,88.0,13.0579,80.15243,0.62
+R022,3bcfba24,LoveAll Sports School - Mogappair,Chennai,Badminton,1,12.0,48.0,0.0,174.0,450.0,5,12.0,222.0,13.0874,80.17013,1.8599999999999999
+R023,3e78b984,FC Marina - Nolumbur,Chennai,"Box Cricket, Futsal/Football",2,80.0,96.0,102.0,576.0,1350.0,1,182.0,672.0,13.07725,80.1653,5.9399999999999995
+R024,3ecbf7ad,Abirami Badminton Court,Chennai,Badminton,1,8.0,8.0,22.0,36.0,350.0,10,30.0,44.0,13.04185,80.17045,0.31
+R025,40bb88e8,Feather Touch Badminton Academy,Chennai,Badminton,1,2.0,16.0,3.0,76.0,400.0,8,5.0,92.0,13.09903,80.19032,0.31
+R026,40bc9208,Rush Madras x VELS Global - Mogappair,Chennai,"Basketball, Pickleball",2,0.0,16.0,0.0,96.0,900.0,1,0.0,112.0,13.085,80.18079,1.23
+R027,40bccf99,Sri Sai Badminton Academy - Korattur,Chennai,Badminton,1,0.0,16.0,0.0,72.0,400.0,3,0.0,88.0,13.11588,80.18555,0.62
+R028,41d31f71,Pixel and Paddle,Chennai,Pickleball,1,0.0,16.0,0.0,72.0,800.0,6,0.0,88.0,13.08118,80.16477,1.08
+R029,4ebdf022,Super Badminton Academy,Chennai,Badminton,1,6.0,8.0,8.0,38.0,400.0,7,14.0,46.0,13.04486,80.16518,0.31
+R030,51f57b11,North Edge Elite AC,Chennai,Badminton,1,0.0,16.0,0.0,72.0,900.0,1,0.0,88.0,13.09274,80.20045,0.62
+R031,59210d30,The Jord Sports Arena,Chennai,"Box Cricket, Futsal/Football",2,0.0,16.0,0.0,96.0,1500.0,11,0.0,112.0,13.06005,80.16264,2.8499999999999996
+R032,786c3a70,GVR Sports Arena,Chennai,"Badminton, Box Cricket",2,2.0,64.0,0.0,288.0,915.0,2,2.0,352.0,13.0895,80.14958,2.91
+R033,7c37fceb,ASB Turf,Chennai,Box Cricket,1,0.0,16.0,0.0,96.0,1000.0,2,0.0,112.0,13.04805,80.16019,1.0
+R034,7f5b235f,Flying Birdies,Chennai,"Badminton, Pickleball",2,0.0,0.0,8.0,58.0,,3,8.0,58.0,13.09091,80.17881,0.8500000000000001
+R035,81484198,Firehawk Badminton Academy,Chennai,Badminton,1,16.0,16.0,20.0,72.0,400.0,7,36.0,88.0,13.12119,80.16071,0.31
+R036,83b58763,Prime 16 Feathers Badminton Academy,Chennai,Badminton,1,32.0,32.0,58.0,136.0,350.0,8,90.0,168.0,13.05741,80.18328,0.62
+R037,895202ec,De Smaash Badminton Hub,Chennai,Badminton,1,16.0,16.0,60.0,96.0,350.0,39,76.0,112.0,13.04104,80.19048,0.62
+R038,92ebcfb6,Friends Turf,Chennai,"Box Cricket, Futsal/Football",2,4.0,16.0,24.0,96.0,1250.0,2,28.0,112.0,13.0511,80.15021,1.98
+R039,9c32c8e9,Rooftop Table Tennis,Chennai,Table Tennis,1,0.0,32.0,0.0,120.0,250.0,8,0.0,152.0,13.09296,80.21962,1.16
+R040,9d693a0d,Agni Siragugal Badminton Centre,Chennai,Badminton,1,6.0,8.0,10.0,36.0,440.0,2,16.0,44.0,13.0473,80.19343,0.31
+R041,a1cf1bd5,Pickle Spot,Chennai,Pickleball,1,0.0,24.0,0.0,108.0,700.0,4,0.0,132.0,13.04548,80.17161,1.62
+R042,a86454d9,Tackle Futsal - Nolambur,Chennai,"Box Cricket, Futsal/Football",2,8.0,32.0,52.0,192.0,1200.0,4,60.0,224.0,13.06723,80.16215,1.98
+R043,a88e53a2,Cross Courts - Nolambur,Chennai,Badminton,1,48.0,48.0,216.0,228.0,300.0,9,264.0,276.0,13.08156,80.16439,0.9299999999999999
+R044,b62ab7a6,Boomerang Sports Academy,Chennai,Badminton,1,12.0,16.0,0.0,72.0,400.0,8,12.0,88.0,13.07295,80.17106,0.62
+R045,bccad6e8,Yahweh Badminton Academy,Chennai,Badminton,1,8.0,8.0,9.0,48.0,500.0,1,17.0,56.0,13.05211,80.20417,0.31
+R046,bd1f0370,Ballpark Pickle and Padel Club - Arumbakkam,Chennai,Pickleball,1,0.0,16.0,0.0,68.0,1000.0,3,0.0,84.0,13.06257,80.21019,0.54
+R047,c13636de,Turfinity,Chennai,"Box Cricket, Futsal/Football",2,0.0,16.0,0.0,80.0,1200.0,1,0.0,96.0,13.04307,80.17097,1.98
+R048,c34d88ba,Cross Courts,Chennai,Badminton,1,64.0,64.0,272.0,272.0,400.0,17,336.0,336.0,13.09376,80.20593,1.24
+R049,c60458b2,Feather Touch Elite A/C,Chennai,Badminton,1,12.0,32.0,28.0,192.0,800.0,1,40.0,224.0,13.09262,80.19446,0.62
+R050,c9b292a1,North Edge Sports Academy,Chennai,Badminton,1,24.0,24.0,108.0,108.0,400.0,8,132.0,132.0,13.0774,80.16274,0.9299999999999999
+R051,cc96f226,Smash Badminton Academy - Ayapakkam,Chennai,Badminton,1,0.0,16.0,0.0,96.0,400.0,2,0.0,112.0,13.10078,80.14208,0.31
+R052,ce1cdc83,Flying Feathers Badminton Academy,Chennai,Badminton,1,15.0,16.0,29.0,72.0,350.0,54,44.0,88.0,13.05302,80.19351,0.62
+R053,d018e326,Tackle Futsal - V Square Sports Arena,Chennai,"Box Cricket, Futsal/Football",2,0.0,32.0,8.0,152.0,1300.0,13,8.0,184.0,13.08296,80.17657,1.98
+R054,d03d1989,The War Arena,Chennai,"Box Cricket, Futsal/Football, Pickleball",3,0.0,48.0,0.0,268.0,1300.0,3,0.0,316.0,13.07112,80.21548,2.52
+R055,d102ba35,Evolve Sports,Chennai,"Box Cricket, Futsal/Football",2,0.0,16.0,0.0,96.0,1200.0,1,0.0,112.0,13.05682,80.15325,1.98
+R056,d64aada1,Kash Badminton Academy,Chennai,Badminton,1,0.0,32.0,0.0,60.0,500.0,3,0.0,92.0,13.08761,80.14208,1.24
+R057,e479f513,FC Marina - Vanagaram,Chennai,"Box Cricket, Futsal/Football",2,0.0,312.0,390.0,1872.0,2500.0,1,390.0,2184.0,13.05463,80.14889,19.8
+R058,e7383ff4,Tackle Futsal - Rohini Theatre Turf 2,Chennai,Box Cricket,1,4.0,16.0,6.0,96.0,1000.0,8,10.0,112.0,13.07616,80.19595,1.0
+R059,e8ddf20f,Swastik Sports Arena,Chennai,"Box Cricket, Futsal/Football",2,0.0,16.0,0.0,72.0,750.0,4,0.0,88.0,13.12387,80.16698,1.98
+R060,e8f826a4,Kingpin,Chennai,"Box Cricket, Futsal/Football",2,32.0,32.0,192.0,192.0,982.5,1,224.0,224.0,13.074,80.1608,1.98
+R061,e9df9b1f,Turf Trident,Chennai,"Box Cricket, Futsal/Football",2,0.0,32.0,0.0,192.0,1500.0,5,0.0,224.0,13.12236,80.18676,1.98
+R062,f08e807c,Breezy Paddle & Pitch,Chennai,Pickleball,1,8.0,8.0,34.0,34.0,650.0,3,42.0,42.0,13.09924,80.15487,0.54
+R063,f282451a,Impulz Sports Club,Chennai,Badminton,1,32.0,32.0,136.0,136.0,350.0,21,168.0,168.0,13.10313,80.18262,0.62
+R064,f5591f56,Sri Sai Badminton Academy - Kolathur,Chennai,Badminton,1,0.0,16.0,2.0,64.0,350.0,7,2.0,80.0,13.11938,80.20226,0.62
+R065,fe92aeeb,AVP Badminton Academy,Chennai,Badminton,1,18.0,32.0,42.0,192.0,400.0,2,60.0,224.0,13.09179,80.18984,0.62
+R066,19b6de54,Lightfoot Badminton Academy,Coimbatore,Badminton,1,0.0,0.0,0.0,14.0,,1,0.0,14.0,11.04363,77.01451,0.31
+R067,296172f6,M2 Play Arena,Coimbatore,"Box Cricket, Futsal/Football",2,0.0,32.0,0.0,192.0,1000.0,1,0.0,224.0,11.04944,76.98237,1.98
+R068,37a6dcca,Gravity Sports Centre,Coimbatore,Badminton,1,6.0,24.0,24.0,108.0,400.0,19,30.0,132.0,11.0253,77.01541,0.9299999999999999
+R069,4c9b13e6,Decathlon Nava India,Coimbatore,"Futsal/Football, Pickleball",2,6.0,16.0,6.0,48.0,99.0,2,12.0,64.0,11.01929,76.99135,1.52
+R070,685145fe,Coimbatore Sports Club,Coimbatore,"Box Cricket, Futsal/Football",2,0.0,16.0,0.0,96.0,1200.0,3,0.0,112.0,10.98933,76.98586,1.98
+R071,9c8338be,Cue Court Coffee,Coimbatore,Pickleball,1,0.0,48.0,0.0,156.0,800.0,3,0.0,204.0,10.99506,77.01692,1.62
+R072,edf3ef5a,Grandmax Sports Arena,Coimbatore,Badminton,1,16.0,32.0,24.0,192.0,500.0,3,40.0,224.0,11.03842,76.9572,1.24
+R073,feaca3e6,Kovai Arena,Coimbatore,"Box Cricket, Futsal/Football",2,0.0,32.0,0.0,192.0,1000.0,4,0.0,224.0,11.00486,77.00354,1.98
+R074,15646100,Ping Pong Club,Delhi,Table Tennis,1,0.0,64.0,0.0,192.0,200.0,2,0.0,256.0,28.71093,77.12424,1.16
+R075,181951a7,Aksis Sports Centre,Delhi,"Box Cricket, Futsal/Football",2,0.0,64.0,0.0,312.0,1498.0,1,0.0,376.0,28.59443,77.04352,1.98
+R076,1ae90c89,SSRC Sports,Delhi,"Box Cricket, Futsal/Football",2,0.0,64.0,0.0,272.0,1600.0,1,0.0,336.0,28.52399,77.07305,1.98
+R077,1b041589,PowerSmash Badminton Academy,Delhi,Badminton,1,0.0,16.0,0.0,56.0,300.0,10,0.0,72.0,28.72244,77.08757,0.31
+R078,1c5921a4,Aayush Club,Delhi,Badminton,1,0.0,16.0,0.0,64.0,500.0,2,0.0,80.0,28.64287,77.08664,0.62
+R079,1c73d66d,Shri Shyam Football Academy,Delhi,Futsal/Football,1,0.0,16.0,0.0,96.0,1000.0,17,0.0,112.0,28.78103,77.15202,1.96
+R080,2e5ea791,Athlete's Hub,Delhi,Pickleball,1,0.0,32.0,0.0,136.0,800.0,1,0.0,168.0,28.66018,77.27651,1.08
+R081,2e9ae89f,R2 Box Cricket,Delhi,Box Cricket,1,0.0,16.0,0.0,96.0,1300.0,1,0.0,112.0,28.61566,77.04695,1.0
+R082,344bf192,Kick Football Club,Delhi,Futsal/Football,1,0.0,36.0,0.0,180.0,2500.0,2,0.0,216.0,28.52386,77.05009,2.94
+R083,34c085ef,The NexGen Pickleball Club,Delhi,Pickleball,1,0.0,64.0,0.0,328.0,1100.0,1,0.0,392.0,28.6647,77.09223,1.08
+R084,41d22b9d,Om Sunder Khel Arena,Delhi,Box Cricket,1,0.0,16.0,0.0,50.0,1200.0,1,0.0,66.0,28.6311,77.08759,1.0
+R085,528c1f11,BoxStrike,Delhi,Box Cricket,1,0.0,48.0,0.0,288.0,1400.0,6,0.0,336.0,28.74478,77.11522,1.0
+R086,5a6faea1,The Racket Club,Delhi,"Badminton, Pickleball",2,8.0,56.0,16.0,112.0,723.5,2,24.0,168.0,28.62999,77.12608,1.9300000000000002
+R087,5e401cca,DSA Sports Academy - Paschim Vihar,Delhi,Futsal/Football,1,0.0,16.0,0.0,72.0,1500.0,1,0.0,88.0,28.66534,77.0865,0.98
+R088,667a686a,Box Arena | Sarita Vihar,Delhi,Box Cricket,1,0.0,32.0,0.0,136.0,1200.0,1,0.0,168.0,28.53101,77.29402,1.0
+R089,6761b893,Court Culture - Paschim Vihar,Delhi,"Badminton, Pickleball, Table Tennis",3,0.0,144.0,0.0,604.0,350.0,6,0.0,748.0,28.664,77.08255,1.9900000000000002
+R090,6d6fa254,Battle Park Pickleball | Saket,Delhi,Pickleball,1,0.0,72.0,0.0,324.0,999.0,1,0.0,396.0,28.53061,77.22395,1.62
+R091,6de5e70e,Elite Sports Club - A Multi-Sport Facility,Delhi,"Badminton, Table Tennis",2,28.0,92.0,102.0,454.0,350.0,38,130.0,546.0,28.56172,77.05088,2.13
+R092,6f7a30c1,Power Drive Table Tennis Academy,Delhi,Table Tennis,1,0.0,48.0,0.0,64.0,150.0,1,0.0,112.0,28.58681,77.06206,0.58
+R093,78382d37,PowerPlay Box Cricket Club,Delhi,"Box Cricket, Futsal/Football",2,0.0,32.0,0.0,168.0,1000.0,1,0.0,200.0,28.66741,77.33145,1.98
+R094,89d9c30f,PlayPlex Turf,Delhi,"Box Cricket, Futsal/Football",2,0.0,96.0,0.0,408.0,1800.0,1,0.0,504.0,28.6919,77.10471,1.98
+R095,89dd6bb0,PlayPlex Pickleball Club,Delhi,Pickleball,1,0.0,240.0,0.0,1020.0,700.0,1,0.0,1260.0,28.69184,77.10489,2.7
+R096,98be1210,The DinkYard,Delhi,Pickleball,1,0.0,60.0,0.0,320.0,1000.0,2,0.0,380.0,28.62217,77.12096,2.16
+R097,99b93ecb,Champs Battlefield,Delhi,Futsal/Football,1,32.0,128.0,36.0,512.0,3000.0,2,68.0,640.0,28.56545,77.01331,3.92
+R098,a3f2c04f,Squats Que x Skill Court,Delhi,"Box Cricket, Futsal/Football",2,6.0,24.0,16.0,140.0,1449.5,15,22.0,164.0,28.67917,77.31555,1.98
+R099,a5512551,Battle Park Pickleball | KPS Alaknanda,Delhi,Pickleball,1,0.0,32.0,0.0,72.0,1149.0,4,0.0,104.0,28.52963,77.25093,1.08
+R100,ab8bfc6d,Racquet Social,Delhi,Pickleball,1,0.0,64.0,0.0,384.0,1100.0,2,0.0,448.0,28.6256,77.12288,2.16
+R101,bc6053d3,Piccolo Pickleball - Rajori Garden,Delhi,Pickleball,1,0.0,48.0,0.0,108.0,1000.0,2,0.0,156.0,28.63938,77.11293,1.62
+R102,beddab4b,Elite Pickleball By Sportsvilla,Delhi,Pickleball,1,0.0,16.0,0.0,80.0,999.0,2,0.0,96.0,28.62051,77.07997,1.08
+R103,cac1a9f9,Lioncubs Fitness,Delhi,Table Tennis,1,0.0,24.0,0.0,64.0,300.0,2,0.0,88.0,28.65179,77.30688,0.58
+R104,cb603d50,Challenger Dugout,Delhi,Box Cricket,1,16.0,32.0,14.0,140.0,1800.0,6,30.0,172.0,28.52844,77.04574,1.0
+R105,d4e439f0,Legends Sports Club,Delhi,"Box Cricket, Futsal/Football",2,0.0,64.0,0.0,288.0,2500.0,4,0.0,352.0,28.53742,77.04113,1.98
+R106,d73f10dd,PlayPlex Pickleball Club - VSPK,Delhi,Pickleball,1,0.0,192.0,0.0,816.0,700.0,1,0.0,1008.0,28.71833,77.12961,1.62
+R107,db9f2488,PlayPlex Max Fort Pitampur,Delhi,"Box Cricket, Futsal/Football",2,0.0,288.0,0.0,684.0,1800.0,3,0.0,972.0,28.69217,77.1098,5.9399999999999995
+R108,ded85996,Pankh Badminton Academy,Delhi,Badminton,1,32.0,32.0,80.0,120.0,400.0,4,112.0,152.0,28.62096,77.0456,1.24
+R109,e08c2281,ArenaZ SSBA Pickleball Rohini,Delhi,Pickleball,1,0.0,256.0,0.0,800.0,298.0,1,0.0,1056.0,28.73312,77.12996,2.16
+R110,e0e5257a,Battle Park Dwarka | Ethical Sports,Delhi,"Box Cricket, Pickleball",2,0.0,160.0,8.0,540.0,1100.0,1,8.0,700.0,28.57913,77.06506,3.16
+R111,e641cb94,Orleans The School,Delhi,Table Tennis,1,0.0,96.0,0.0,192.0,400.0,2,0.0,288.0,28.70083,77.11901,1.16
+R112,ec51ad44,REPPP | Lutyens Basecamp | Khan Market,Delhi,Pickleball,1,0.0,64.0,80.0,256.0,1500.0,2,80.0,320.0,28.5968,77.22542,2.16
+R113,4b4d68b5,Victory Sports Club,Faridabad,"Box Cricket, Futsal/Football",2,0.0,192.0,0.0,1152.0,1200.0,1,0.0,1344.0,28.40494,77.34599,3.98
+R114,53701101,Pickleball by SkyJumper,Faridabad,Pickleball,1,0.0,72.0,0.0,384.0,600.0,1,0.0,456.0,28.37859,77.36054,2.16
+R115,574f174f,Rackonnect Ace Badminton Academy,Faridabad,Badminton,1,12.0,36.0,56.0,96.0,330.0,3,68.0,132.0,28.36091,77.36785,1.8599999999999999
+R116,61d798ef,Cricstar.in,Faridabad,Box Cricket,1,0.0,48.0,0.0,192.0,500.0,1,0.0,240.0,28.39418,77.363,1.0
+R117,90267072,Narwat Box Arena,Faridabad,"Box Cricket, Futsal/Football",2,108.0,144.0,270.0,864.0,1100.0,1,378.0,1008.0,28.3971,77.3725,2.98
+R118,90fb2c2f,Salasar Badminton Academy,Faridabad,Badminton,1,36.0,96.0,150.0,408.0,250.0,8,186.0,504.0,28.39746,77.37306,1.24
+R119,9d5dd245,SA Indoors,Faridabad,"Pickleball, Table Tennis",2,0.0,192.0,0.0,624.0,350.0,2,0.0,816.0,28.38753,77.35396,1.41
+R120,a2488cf7,Tagore Playbook Academy - Piyush Heights,Faridabad,"Basketball, Futsal/Football, Pickleball",3,0.0,72.0,0.0,306.0,800.0,1,0.0,378.0,28.41509,77.36324,4.08
+R121,b27177d9,Sportify Sports | Turf & Badminton,Faridabad,"Badminton, Box Cricket, Futsal/Football, Pickleball",4,0.0,312.0,120.0,1872.0,825.0,2,120.0,2184.0,28.40688,77.36445,6.71
+R122,b336b571,Khel X,Faridabad,Pickleball,1,0.0,192.0,0.0,816.0,400.0,1,0.0,1008.0,28.41562,77.36247,2.16
+R123,3d8c4053,Smartkhelo Sports Plaza,Ghaziabad,"Badminton, Basketball, Box Cricket",3,0.0,40.0,0.0,190.0,550.0,5,0.0,230.0,28.67176,77.4404,2.62
+R124,79c2c3b0,Turf HQ 2.0,Ghaziabad,"Box Cricket, Pickleball",2,0.0,144.0,0.0,864.0,1000.0,1,0.0,1008.0,28.61537,77.45899,2.08
+R125,a3e893e3,Spring Dale School,Ghaziabad,Table Tennis,1,0.0,18.0,0.0,30.0,250.0,2,0.0,48.0,28.67395,77.42127,0.8699999999999999
+R126,a732ecba,Boomerang,Ghaziabad,Box Cricket,1,0.0,16.0,0.0,64.0,1800.0,5,0.0,80.0,28.67414,77.39953,1.0
+R127,aa163d9e,Zero Gravity Sports Complex,Ghaziabad,"Badminton, Box Cricket",2,68.0,160.0,114.0,728.0,650.0,4,182.0,888.0,28.62025,77.45615,2.24
+R128,b63061f3,Indirapuram Sports Arena,Ghaziabad,Box Cricket,1,0.0,16.0,0.0,96.0,1200.0,1,0.0,112.0,28.66,77.38568,1.0
+R129,ba7749ee,BBFS Arena @ Gaur Stadium,Ghaziabad,Futsal/Football,1,0.0,108.0,0.0,468.0,2500.0,2,0.0,576.0,28.60981,77.42632,2.94
+R130,c14d7d26,Turf HQ,Ghaziabad,Box Cricket,1,0.0,48.0,0.0,210.0,1200.0,4,0.0,258.0,28.60354,77.44482,1.0
+R131,f1bc27c5,Ignite Squad Sports Academy,Ghaziabad,"Badminton, Basketball, Table Tennis",3,0.0,126.0,0.0,210.0,400.0,3,0.0,336.0,28.61377,77.46298,2.51
+R132,00af7765,Global Sports Hub,Greater Noida,Box Cricket,1,0.0,64.0,0.0,384.0,1400.0,1,0.0,448.0,28.55984,77.40341,1.0
+R133,1455c665,Badminton Excellence Center,Greater Noida,Badminton,1,32.0,32.0,96.0,136.0,400.0,8,128.0,168.0,28.5935,77.39706,0.31
+R134,204e3fd9,Turf 30 Yard Ground,Greater Noida,"Box Cricket, Futsal/Football",2,0.0,256.0,0.0,1536.0,1350.0,3,0.0,1792.0,28.55914,77.40285,3.96
+R135,30a8ff3a,Dishu Box Cricket,Greater Noida,"Box Cricket, Pickleball",2,0.0,24.0,0.0,144.0,925.0,5,0.0,168.0,28.56789,77.48889,1.54
+R136,31f35a1a,AstroLawn,Greater Noida,"Box Cricket, Futsal/Football",2,0.0,32.0,0.0,192.0,1800.0,3,0.0,224.0,28.55933,77.45224,1.98
+R137,348dbb7b,TWO7 Cricket Academy & Sports Arena,Greater Noida,Box Cricket,1,0.0,12.0,0.0,60.0,1500.0,1,0.0,72.0,28.57571,77.43652,1.0
+R138,4970c8e6,Love All Play Badminton Arena,Greater Noida,Badminton,1,0.0,56.0,0.0,224.0,472.0,4,0.0,280.0,28.56191,77.44963,2.17
+R139,6182fcc9,Arenaz Multisports Ground,Greater Noida,"Box Cricket, Futsal/Football, Pickleball",3,0.0,160.0,0.0,300.0,1600.0,1,0.0,460.0,28.57967,77.46224,3.6
+R140,889a2747,Athlete Plus Badminton Academy,Greater Noida,Badminton,1,0.0,18.0,0.0,75.0,450.0,6,0.0,93.0,28.49104,77.54317,0.9299999999999999
+R141,88d87436,Spuddy Multisports Academy,Greater Noida,"Badminton, Pickleball",2,0.0,560.0,0.0,2660.0,450.0,12,0.0,3220.0,28.57635,77.39988,4.8
+R142,8c683ddf,GrowSports Table Tennis Academy,Greater Noida,Table Tennis,1,0.0,96.0,0.0,360.0,500.0,4,0.0,456.0,28.58843,77.38945,1.16
+R143,a4248487,Rackonnect Unwind Badminton Arena 150,Greater Noida,Badminton,1,3.0,40.0,4.0,180.0,500.0,9,7.0,220.0,28.43598,77.47773,1.55
+R144,aa52e993,VVIP Smashtress Box Cricket,Greater Noida,Box Cricket,1,0.0,16.0,0.0,76.0,1800.0,2,0.0,92.0,28.56276,77.48515,1.0
+R145,ba12a9fc,SRV Cricket Arena,Greater Noida,Box Cricket,1,0.0,80.0,0.0,400.0,899.0,3,0.0,480.0,28.5739,77.39913,1.0
+R146,c6a9bbdc,The Cricket Zone - Near 76 Noida Metro,Greater Noida,"Box Cricket, Futsal/Football",2,0.0,96.0,0.0,576.0,1100.0,8,0.0,672.0,28.56997,77.41391,1.98
+R147,d64f20c3,GRENO Table Tennis Academy,Greater Noida,Table Tennis,1,0.0,80.0,0.0,170.0,250.0,11,0.0,250.0,28.46955,77.50587,1.45
+R148,e97ed8f8,Turf CHD - Box Cricket,Greater Noida,Box Cricket,1,0.0,32.0,0.0,192.0,1000.0,3,0.0,224.0,28.59973,77.44007,1.0
+R149,ef1d03f3,Pickle Play 121,Greater Noida,Pickleball,1,0.0,96.0,16.0,576.0,700.0,7,16.0,672.0,28.60039,77.40059,1.62
+R150,f49d536e,CrowdFit,Greater Noida,Badminton,1,0.0,96.0,0.0,432.0,500.0,16,0.0,528.0,28.59491,77.46765,1.8599999999999999
+R151,f5e75882,K C Multi Sports Academy,Greater Noida,"Basketball, Box Cricket, Futsal/Football, Pickleball",4,0.0,80.0,0.0,480.0,1050.0,3,0.0,560.0,28.55044,77.44146,3.75
+R152,f68ed903,FLIK Sports Club,Greater Noida,"Box Cricket, Futsal/Football",2,0.0,32.0,0.0,104.0,1000.0,1,0.0,136.0,28.56394,77.43461,1.98
+R153,002495c9,Aravali Sports Academy,Gurugram,"Basketball, Futsal/Football",2,0.0,48.0,0.0,204.0,750.0,3,0.0,252.0,28.40841,77.04595,2.36
+R154,0f119a0a,LiveSport Arena,Gurugram,Futsal/Football,1,0.0,4.0,0.0,52.0,1000.0,6,0.0,56.0,28.38415,77.08948,0.98
+R155,142967e1,TurfX Arena by FYNX Sports,Gurugram,Futsal/Football,1,0.0,16.0,0.0,56.0,1250.0,1,0.0,72.0,28.42047,77.12119,0.98
+R156,14efefc1,IGNITE Table Tennis Academy,Gurugram,Table Tennis,1,0.0,48.0,0.0,192.0,500.0,15,0.0,240.0,28.4225,77.05201,0.8699999999999999
+R157,1623a2f3,Go Gopal Gowardhan Sports Academy,Gurugram,Futsal/Football,1,0.0,2.0,0.0,26.0,1000.0,1,0.0,28.0,28.49873,77.02333,0.98
+R158,1f0c1b61,Ryder's Sports Academy Sector-57,Gurugram,"Basketball, Futsal/Football",2,0.0,28.0,0.0,174.0,1350.0,2,0.0,202.0,28.42411,77.08762,3.5199999999999996
+R159,2b44c3fc,Maa Sheetla Badminton Academy,Gurugram,Badminton,1,9.0,24.0,36.0,102.0,400.0,28,45.0,126.0,28.47706,77.04119,0.9299999999999999
+R160,3ae99397,Alpha 49,Gurugram,Pickleball,1,0.0,80.0,0.0,320.0,1000.0,4,0.0,400.0,28.41609,77.11908,2.7
+R161,45b358cd,Batbowl Sports Academy,Gurugram,"Box Cricket, Pickleball",2,0.0,32.0,0.0,192.0,777.5,1,0.0,224.0,28.48436,76.9996,2.08
+R162,4e08ea58,PT Badminton Academy,Gurugram,Badminton,1,0.0,24.0,0.0,108.0,600.0,8,0.0,132.0,28.48609,77.01988,0.9299999999999999
+R163,511dbe75,Deuce Sports,Gurugram,Badminton,1,39.0,48.0,174.0,216.0,600.0,14,213.0,264.0,28.39213,77.06781,1.8599999999999999
+R164,5dacc0d5,Lets Bat Box Arena,Gurugram,"Box Cricket, Futsal/Football",2,0.0,16.0,0.0,64.0,1200.0,2,0.0,80.0,28.42041,77.129,1.98
+R165,68c77c4d,Horizon x Courtplay,Gurugram,Pickleball,1,0.0,128.0,0.0,576.0,1000.0,1,0.0,704.0,28.41653,77.12161,4.32
+R166,696f9593,Skill Set Badminton Academy,Gurugram,Badminton,1,0.0,32.0,0.0,128.0,475.0,5,0.0,160.0,28.49545,76.99136,1.24
+R167,755edc5a,Fooket,Gurugram,"Box Cricket, Futsal/Football",2,0.0,32.0,0.0,192.0,2000.0,3,0.0,224.0,28.3922,77.09373,1.98
+R168,77ab147a,Champions Cave Box,Gurugram,Box Cricket,1,0.0,16.0,0.0,96.0,1600.0,1,0.0,112.0,28.41668,77.11907,1.0
+R169,78f333cc,Badminton Club 67,Gurugram,Badminton,1,0.0,64.0,0.0,384.0,450.0,1,0.0,448.0,28.38104,77.05753,1.24
+R170,86088a3e,The GOAT Sports Academy,Gurugram,Badminton,1,0.0,32.0,0.0,128.0,999.0,4,0.0,160.0,28.39256,77.05464,0.62
+R171,866578a6,Pongfinity Table Tennis Academy,Gurugram,Table Tennis,1,0.0,48.0,0.0,288.0,399.0,1,0.0,336.0,28.44071,77.07233,0.8699999999999999
+R172,92aa3854,Sultaan Sports Club,Gurugram,"Badminton, Box Cricket",2,0.0,80.0,0.0,360.0,650.0,4,0.0,440.0,28.49281,77.02741,2.24
+R173,93c6f5a4,Sportyzo AC Badminton Academy - Sector 65,Gurugram,Badminton,1,0.0,88.0,0.0,396.0,1000.0,8,0.0,484.0,28.40467,77.07401,3.41
+R174,99e89239,Pickle Roar,Gurugram,Pickleball,1,0.0,96.0,0.0,408.0,800.0,4,0.0,504.0,28.47894,77.04339,3.24
+R175,9f582b6e,The Ball - Out Turf Cricket,Gurugram,Box Cricket,1,0.0,16.0,0.0,96.0,1000.0,4,0.0,112.0,28.49837,77.05529,1.0
+R176,a037a280,InfinityS Badminton Academy ( Palam Vihar ),Gurugram,Badminton,1,12.0,18.0,34.0,84.0,500.0,9,46.0,102.0,28.50068,77.01461,0.9299999999999999
+R177,a11476bc,Pinnacle Table tennis Academy,Gurugram,Table Tennis,1,0.0,256.0,0.0,1024.0,500.0,2,0.0,1280.0,28.38729,77.09232,4.64
+R178,a9595c2d,Khelkund,Gurugram,"Badminton, Pickleball",2,0.0,160.0,0.0,760.0,574.0,18,0.0,920.0,28.39199,77.09374,4.02
+R179,b1d476a5,Smaac Sports,Gurugram,"Badminton, Table Tennis",2,0.0,48.0,0.0,196.0,375.0,36,0.0,244.0,28.49836,77.0553,2.53
+R180,bb634283,The Sports Planet,Gurugram,"Badminton, Box Cricket, Pickleball",3,0.0,64.0,0.0,384.0,800.0,5,0.0,448.0,28.39748,77.05486,3.63
+R181,c57923e7,Coppa Play,Gurugram,Pickleball,1,0.0,48.0,0.0,216.0,600.0,3,0.0,264.0,28.41877,77.1257,3.24
+R182,d492a959,Flying Feathers Badminton Academy,Gurugram,Badminton,1,12.0,16.0,17.0,48.0,400.0,8,29.0,64.0,28.50105,77.03743,0.62
+R183,d9039aab,Box Cricket and Pickleball Club,Gurugram,"Box Cricket, Pickleball",2,0.0,32.0,0.0,192.0,1000.0,2,0.0,224.0,28.40631,77.09169,1.54
+R184,d9dc506b,Shuttle Killer,Gurugram,Badminton,1,32.0,32.0,52.0,140.0,400.0,2,84.0,172.0,28.4757,77.01312,0.62
+R185,e01aaea6,Sports Hub - Sector 50,Gurugram,"Box Cricket, Futsal/Football, Pickleball",3,0.0,80.0,0.0,340.0,1400.0,1,0.0,420.0,28.42144,77.05763,3.6
+R186,e03e6055,Progressive Table Tennis Academy - Sector 46 Gurugram,Gurugram,Table Tennis,1,0.0,60.0,0.0,80.0,400.0,1,0.0,140.0,28.43344,77.05341,2.9
+R187,e143544e,Dockyard Sports Club,Gurugram,Futsal/Football,1,0.0,0.0,0.0,22.0,,5,0.0,22.0,28.39744,77.10335,0.98
+R188,e57fba5d,Rackonnect Strings & Feathers Badminton Arena | Sporbit,Gurugram,Badminton,1,21.0,64.0,56.0,272.0,400.0,67,77.0,336.0,28.40476,77.07132,2.48
+R189,e92255f1,"The Horizon by FYNX, Ballpark Sec 23",Gurugram,Pickleball,1,0.0,64.0,0.0,288.0,800.0,1,0.0,352.0,28.4995,77.05235,2.16
+R190,ecbbda60,Courtside Club - Magnum City Centre,Gurugram,"Box Cricket, Futsal/Football, Pickleball",3,0.0,96.0,0.0,576.0,1600.0,1,0.0,672.0,28.39721,77.10336,4.140000000000001
+R191,ed53552b,Global Sports Picklebll Centre,Gurugram,Pickleball,1,0.0,160.0,0.0,620.0,750.0,3,0.0,780.0,28.39302,77.06759,5.4
+R192,ede91905,Padel Rushh,Gurugram,Pickleball,1,0.0,8.0,0.0,40.0,700.0,2,0.0,48.0,28.40293,77.07843,0.54
+R193,fa5037e3,InfinityS Badminton Academy,Gurugram,Badminton,1,3.0,6.0,24.0,56.0,500.0,18,27.0,62.0,28.4832,77.02447,0.62
+R194,fb7e4d37,AGIS Table Tennis Academy,Gurugram,Table Tennis,1,0.0,18.0,0.0,18.0,400.0,3,0.0,36.0,28.43358,77.07214,0.8699999999999999
+R195,2da192f8,AIM Badminton Academy,Jaipur,Badminton,1,18.0,24.0,30.0,114.0,800.0,21,48.0,138.0,26.89981,75.78227,0.9299999999999999
+R196,0d9c416e,Arena 44,Noida,"Box Cricket, Pickleball",2,4.0,240.0,18.0,1020.0,1350.0,7,22.0,1260.0,28.54562,77.33954,4.78
+R197,0f21c3b1,Prayaas Badminton Academy,Noida,Badminton,1,4.0,80.0,42.0,340.0,350.0,9,46.0,420.0,28.53471,77.37057,1.55
+R198,0fe1ce1e,Sky Nine Rackets,Noida,Pickleball,1,0.0,64.0,0.0,320.0,810.0,1,0.0,384.0,28.51878,77.42307,2.16
+R199,21b03af3,The Box,Noida,Box Cricket,1,6.0,32.0,0.0,152.0,1400.0,13,6.0,184.0,28.5994,77.32953,1.0
+R200,34b70e3b,Rackonnect Badminton Arena - Noida Indoor Stadium,Noida,Badminton,1,216.0,320.0,660.0,1280.0,472.0,176,876.0,1600.0,28.58848,77.3412,3.1
+R201,39c3fd48,Khelo Noida,Noida,Box Cricket,1,8.0,64.0,8.0,272.0,1100.0,2,16.0,336.0,28.58565,77.37111,1.0
+R202,51ad9cb4,Pitch Please x TSG Sports Arena,Noida,"Box Cricket, Futsal/Football, Pickleball",3,32.0,64.0,192.0,384.0,2000.0,1,224.0,448.0,28.50512,77.42445,3.06
+R203,5e0a6b65,Badminton24,Noida,Badminton,1,14.0,64.0,20.0,272.0,400.0,23,34.0,336.0,28.50947,77.3917,1.24
+R204,698e5c32,PlayLife,Noida,"Badminton, Box Cricket, Futsal/Football, Pickleball",4,0.0,160.0,0.0,720.0,775.0,5,0.0,880.0,28.4813,77.4348,6.529999999999999
+R205,8ae99c3c,Vijay Sri Sports,Noida,"Box Cricket, Futsal/Football",2,7.0,24.0,15.0,138.0,1125.0,4,22.0,162.0,28.50574,77.41496,1.98
+R206,8d3eed35,Top Smashers Badminton Academy,Noida,Badminton,1,24.0,56.0,44.0,208.0,399.0,38,68.0,264.0,28.60872,77.3305,1.24
+R207,9788018f,Celestial's Badminton Academy,Noida,Badminton,1,30.0,120.0,120.0,540.0,600.0,26,150.0,660.0,28.54269,77.37684,1.55
+R208,9a6d866f,Avon Sports Arena,Noida,Box Cricket,1,0.0,16.0,0.0,60.0,2200.0,1,0.0,76.0,28.52898,77.34659,1.0
+R209,a70af595,Arvind Badminton Academy - & Kaushambi,Noida,Badminton,1,0.0,2.0,0.0,12.0,400.0,3,0.0,14.0,28.64163,77.32196,0.31
+R210,ac1a45ae,TAASC Indirapuram,Noida,"Box Cricket, Futsal/Football",2,20.0,64.0,0.0,296.0,1100.0,10,20.0,360.0,28.63327,77.35675,1.98
+R211,c0ad499f,Rally & Roast,Noida,Pickleball,1,0.0,48.0,0.0,180.0,700.0,11,0.0,228.0,28.50722,77.42104,1.62
+R212,c32927c4,Club 8 Pickleball,Noida,Pickleball,1,0.0,32.0,0.0,72.0,500.0,1,0.0,104.0,28.6059,77.33264,1.08
+R213,cc4143cb,Alight Table Tennis Excellence Center - Fortune World School,Noida,Table Tennis,1,0.0,72.0,0.0,72.0,450.0,3,0.0,144.0,28.53569,77.3707,1.7399999999999998
+R214,ceb82728,Rackonnect Next Level Badminton Arena,Noida,Badminton,1,176.0,192.0,728.0,816.0,349.0,72,904.0,1008.0,28.55259,77.35495,1.8599999999999999
+R215,d49624e9,Raqtor Badminton Club,Noida,Badminton,1,40.0,96.0,16.0,576.0,400.0,18,56.0,672.0,28.50148,77.39212,0.9299999999999999
+R216,d4cdd39a,Noida Pickleball Courts,Noida,Pickleball,1,0.0,96.0,0.0,432.0,800.0,3,0.0,528.0,28.5453,77.36795,1.08
+R217,df130b0c,Rackonnect Next Level Badminton Academy,Noida,Badminton,1,13.0,48.0,58.0,204.0,500.0,32,71.0,252.0,28.50536,77.41459,1.8599999999999999
+R218,e45cfcab,Global Sports Complex - Noida,Noida,"Basketball, Pickleball",2,40.0,176.0,0.0,696.0,725.0,4,40.0,872.0,28.57327,77.38132,1.77
+R219,f3b17395,Alight Table Tennis Excellence Centre,Noida,Table Tennis,1,0.0,80.0,0.0,400.0,450.0,7,0.0,480.0,28.54221,77.36922,1.45
+R220,0da9e91d,Super6 Multi Sports Turf,Raipur,Box Cricket,1,5.0,16.0,24.0,72.0,1500.0,7,29.0,88.0,21.23902,81.65335,1.0
+R221,81981b14,ROKO Turf,Raipur,"Box Cricket, Futsal/Football",2,0.0,16.0,0.0,72.0,1000.0,2,0.0,88.0,21.22292,81.66325,1.98
+R222,e26150f7,Sportz Mania,Raipur,"Box Cricket, Futsal/Football",2,16.0,32.0,64.0,136.0,1300.0,22,80.0,168.0,21.25483,81.66432,1.98

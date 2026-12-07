@@ -1,0 +1,173 @@
+site_id,site_name,city,sport_group,rival_venue_sports_5km,bookable_on_playo_with_slots,rival_courts_bookable_5km,median_peak_wkday_inr_hr,median_offpeak_wkday_inr_hr,median_peak_wkend_inr_hr,median_ratecard_wkday_max_inr_hr,wkday_eve_booked_share_pooled,wkend_allday_booked_share_pooled,n_rivals_wkday_eve_over_50pct_booked
+1,PlayAll MGR Mogappair East,Chennai,Badminton,35,34,73,400,400,400,400,0.55,0.345,18
+1,PlayAll MGR Mogappair East,Chennai,Box Cricket,28,24,37,1250,1000,1400,1300,0.195,0.184,4
+1,PlayAll MGR Mogappair East,Chennai,Futsal/Football,25,21,34,1200,1000,1400,1250,0.21,0.201,4
+1,PlayAll MGR Mogappair East,Chennai,Pickleball,12,12,17,700,700,700,700,0.04,0.039,1
+1,PlayAll MGR Mogappair East,Chennai,Basketball,1,1,1,1000,1000,1000,1000,0.0,0.0,0
+1,PlayAll MGR Mogappair East,Chennai,Table Tennis,2,1,4,250,250,250,250,0.0,0.0,0
+2,PlayAll Hindusthan College Coimbatore,Coimbatore,Badminton,11,3,8,450,400,450,400,0.393,0.153,0
+2,PlayAll Hindusthan College Coimbatore,Coimbatore,Box Cricket,14,3,3,1000,1000,1200,1000,0.0,0.0,0
+2,PlayAll Hindusthan College Coimbatore,Coimbatore,Futsal/Football,14,4,4,1000,850,1100,1000,0.062,0.011,0
+2,PlayAll Hindusthan College Coimbatore,Coimbatore,Pickleball,10,2,4,450,450,450,450,0.054,0.017,0
+3,PlayAll AHS Rohini,Delhi,Badminton,12,1,1,300,300,300,325,0.0,0.0,0
+3,PlayAll AHS Rohini,Delhi,Box Cricket,8,3,5,1800,1800,1800,1600,0.0,0.0,0
+3,PlayAll AHS Rohini,Delhi,Futsal/Football,4,2,4,1800,1800,1800,2700,0.0,0.0,0
+3,PlayAll AHS Rohini,Delhi,Pickleball,6,3,12,700,700,700,700,0.0,0.0,0
+3,PlayAll AHS Rohini,Delhi,Table Tennis,2,2,8,300,400,300,300,0.0,0.0,0
+4,PlayAll APS Pitampura,Delhi,Badminton,10,0,0,,,,350,,,0
+4,PlayAll APS Pitampura,Delhi,Box Cricket,13,3,5,1800,1800,1800,1500,0.0,0.0,0
+4,PlayAll APS Pitampura,Delhi,Futsal/Football,7,2,4,1800,1800,1800,1800,0.0,0.0,0
+4,PlayAll APS Pitampura,Delhi,Pickleball,9,3,12,700,700,700,700,0.0,0.0,0
+4,PlayAll APS Pitampura,Delhi,Table Tennis,3,2,8,300,400,300,300,0.0,0.0,0
+5,PlayAll DIS Dwarka,Delhi,Badminton,4,1,5,550,400,550,495,0.467,0.329,0
+5,PlayAll DIS Dwarka,Delhi,Box Cricket,8,5,5,1600,1498,1600,1600,0.1,0.033,0
+5,PlayAll DIS Dwarka,Delhi,Futsal/Football,9,5,10,2500,1600,2500,2500,0.123,0.031,0
+5,PlayAll DIS Dwarka,Delhi,Pickleball,4,1,4,800,500,800,800,0.0,0.0,0
+5,PlayAll DIS Dwarka,Delhi,Table Tennis,3,2,4,150,150,150,150,0.0,0.0,0
+6,PlayAll GTB Model Town,Delhi,Badminton,4,0,0,,,,,,,0
+6,PlayAll GTB Model Town,Delhi,Box Cricket,5,0,0,,,,,,,0
+6,PlayAll GTB Model Town,Delhi,Futsal/Football,3,0,0,,,,,,,0
+6,PlayAll GTB Model Town,Delhi,Pickleball,5,0,0,,,,,,,0
+6,PlayAll GTB Model Town,Delhi,Table Tennis,1,0,0,,,,,,,0
+7,PlayAll JIS Pitampura,Delhi,Badminton,16,2,3,325,300,325,350,0.0,0.0,0
+7,PlayAll JIS Pitampura,Delhi,Box Cricket,17,2,4,1800,1800,1800,1650,0.0,0.0,0
+7,PlayAll JIS Pitampura,Delhi,Futsal/Football,8,3,5,1800,1800,1800,1800,0.0,0.0,0
+7,PlayAll JIS Pitampura,Delhi,Pickleball,12,5,16,700,700,700,700,0.0,0.0,0
+7,PlayAll JIS Pitampura,Delhi,Table Tennis,3,3,9,350,400,350,350,0.0,0.0,0
+8,PlayAll KPS Alaknanda,Delhi,Badminton,3,0,0,,,,400,,,0
+8,PlayAll KPS Alaknanda,Delhi,Box Cricket,5,1,1,1200,1200,1200,1200,0.0,0.0,0
+8,PlayAll KPS Alaknanda,Delhi,Futsal/Football,5,0,0,,,,4000,,,0
+8,PlayAll KPS Alaknanda,Delhi,Pickleball,6,2,5,1074,549,1074,1074,0.0,0.0,0
+8,PlayAll KPS Alaknanda,Delhi,Basketball,2,0,0,,,,1200,,,0
+8,PlayAll KPS Alaknanda,Delhi,Table Tennis,1,0,0,,,,,,,0
+9,PlayAll MAPS Rohini 18,Delhi,Badminton,7,0,0,,,,350,,,0
+9,PlayAll MAPS Rohini 18,Delhi,Box Cricket,5,1,1,1400,1400,1500,1350,0.0,0.0,0
+9,PlayAll MAPS Rohini 18,Delhi,Futsal/Football,3,1,2,1000,1000,2000,1000,0.0,0.0,0
+9,PlayAll MAPS Rohini 18,Delhi,Pickleball,5,2,7,499,499,499,700,0.0,0.0,0
+9,PlayAll MAPS Rohini 18,Delhi,Table Tennis,3,2,8,300,400,300,300,0.0,0.0,0
+10,PlayAll MCL Hari Nagar,Delhi,Badminton,8,3,5,449,500,499,400,0.143,0.071,1
+10,PlayAll MCL Hari Nagar,Delhi,Box Cricket,9,1,1,1200,,1500,1400,0.0,0.0,0
+10,PlayAll MCL Hari Nagar,Delhi,Futsal/Football,3,1,1,1500,1500,1500,1750,0.0,0.0,0
+10,PlayAll MCL Hari Nagar,Delhi,Pickleball,12,7,20,1000,699,1000,1000,0.0,0.0,0
+10,PlayAll MCL Hari Nagar,Delhi,Basketball,1,0,0,,,,900,,,0
+10,PlayAll MCL Hari Nagar,Delhi,Table Tennis,1,1,1,350,,350,350,0.0,0.0,0
+11,PlayAll NGF Alaknanda,Delhi,Badminton,3,0,0,,,,400,,,0
+11,PlayAll NGF Alaknanda,Delhi,Box Cricket,5,1,1,1200,1200,1200,1200,0.0,0.0,0
+11,PlayAll NGF Alaknanda,Delhi,Futsal/Football,5,0,0,,,,4000,,,0
+11,PlayAll NGF Alaknanda,Delhi,Pickleball,5,2,5,1074,549,1074,1074,0.0,0.0,0
+11,PlayAll NGF Alaknanda,Delhi,Basketball,2,0,0,,,,1200,,,0
+11,PlayAll NGF Alaknanda,Delhi,Table Tennis,1,0,0,,,,,,,0
+12,PlayAll NVM Dilshad Garden,Delhi,Badminton,2,0,0,,,,,,,0
+12,PlayAll NVM Dilshad Garden,Delhi,Box Cricket,6,2,2,1300,1000,1550,1300,0.107,0.052,0
+12,PlayAll NVM Dilshad Garden,Delhi,Futsal/Football,5,2,2,1150,1000,1400,1150,0.107,0.052,0
+12,PlayAll NVM Dilshad Garden,Delhi,Pickleball,3,1,2,800,800,800,800,0.0,0.0,0
+12,PlayAll NVM Dilshad Garden,Delhi,Table Tennis,1,1,2,300,300,300,300,0.0,0.0,0
+13,PlayAll South Ex-1,Delhi,Badminton,2,0,0,,,,400,,,0
+13,PlayAll South Ex-1,Delhi,Futsal/Football,1,0,0,,,,4000,,,0
+13,PlayAll South Ex-1,Delhi,Pickleball,6,2,7,1250,1024,1250,1300,0.0,0.22,0
+13,PlayAll South Ex-1,Delhi,Basketball,1,0,0,,,,1200,,,0
+13,PlayAll South Ex-1,Delhi,Table Tennis,1,0,0,,,,,,,0
+14,PlayAll SVIS Dwarka,Delhi,Badminton,6,2,9,475,400,475,500,0.742,0.476,1
+14,PlayAll SVIS Dwarka,Delhi,Box Cricket,6,3,3,1400,1300,1400,1400,0.0,0.018,0
+14,PlayAll SVIS Dwarka,Delhi,Futsal/Football,5,2,5,2249,1499,2249,2249,0.2,0.053,0
+14,PlayAll SVIS Dwarka,Delhi,Pickleball,3,1,4,800,500,800,800,0.0,0.0,0
+14,PlayAll SVIS Dwarka,Delhi,Table Tennis,3,2,4,150,150,150,150,0.0,0.0,0
+15,PlayAll Faridabad 82,Faridabad,Badminton,11,3,14,300,250,300,315,0.24,0.344,0
+15,PlayAll Faridabad 82,Faridabad,Box Cricket,14,4,8,1150,1000,1150,1150,0.188,0.082,1
+15,PlayAll Faridabad 82,Faridabad,Futsal/Football,12,4,4,1150,1000,1150,1150,0.214,0.093,1
+15,PlayAll Faridabad 82,Faridabad,Pickleball,11,5,13,550,400,550,550,0.0,0.0,0
+15,PlayAll Faridabad 82,Faridabad,Basketball,4,1,1,800,800,800,800,0.0,0.0,0
+15,PlayAll Faridabad 82,Faridabad,Table Tennis,6,1,3,300,300,300,350,0.0,0.0,0
+16,PlayAll Faridabad 86,Faridabad,Badminton,11,2,8,275,200,275,300,0.188,0.274,0
+16,PlayAll Faridabad 86,Faridabad,Box Cricket,13,4,8,1150,1000,1150,1150,0.188,0.082,1
+16,PlayAll Faridabad 86,Faridabad,Futsal/Football,10,4,4,1150,1000,1150,1150,0.214,0.093,1
+16,PlayAll Faridabad 86,Faridabad,Pickleball,11,5,13,550,400,550,550,0.0,0.0,0
+16,PlayAll Faridabad 86,Faridabad,Basketball,3,1,1,800,800,800,800,0.0,0.0,0
+16,PlayAll Faridabad 86,Faridabad,Table Tennis,6,1,3,300,300,300,350,0.0,0.0,0
+17,PlayAll Faridabad 88,Faridabad,Badminton,10,2,8,275,200,275,300,0.188,0.274,0
+17,PlayAll Faridabad 88,Faridabad,Box Cricket,12,4,8,1150,1000,1150,1150,0.188,0.082,1
+17,PlayAll Faridabad 88,Faridabad,Futsal/Football,10,4,4,1150,1000,1150,1150,0.214,0.093,1
+17,PlayAll Faridabad 88,Faridabad,Pickleball,11,5,13,550,400,550,550,0.0,0.0,0
+17,PlayAll Faridabad 88,Faridabad,Basketball,3,1,1,800,800,800,800,0.0,0.0,0
+17,PlayAll Faridabad 88,Faridabad,Table Tennis,6,1,3,300,300,300,350,0.0,0.0,0
+18,PlayAll JKG Vijay Nagar Ghaziabad,Ghaziabad,Badminton,6,3,11,400,350,400,375,0.304,0.129,1
+18,PlayAll JKG Vijay Nagar Ghaziabad,Ghaziabad,Box Cricket,10,6,6,1200,1000,1200,1200,0.0,0.0,0
+18,PlayAll JKG Vijay Nagar Ghaziabad,Ghaziabad,Futsal/Football,3,1,3,2500,2000,3000,5000,0.0,0.0,0
+18,PlayAll JKG Vijay Nagar Ghaziabad,Ghaziabad,Pickleball,1,1,2,800,600,1000,800,0.0,0.0,0
+18,PlayAll JKG Vijay Nagar Ghaziabad,Ghaziabad,Basketball,2,2,2,475,350,525,475,0.0,0.0,0
+18,PlayAll JKG Vijay Nagar Ghaziabad,Ghaziabad,Table Tennis,3,2,5,325,400,325,325,0.0,0.0,0
+19,PlayAll Bisrakh Greater Noida,Greater Noida,Badminton,8,5,30,472,400,472,436,0.034,0.025,1
+19,PlayAll Bisrakh Greater Noida,Greater Noida,Box Cricket,21,14,15,1325,1175,1450,1250,0.0,0.0,0
+19,PlayAll Bisrakh Greater Noida,Greater Noida,Futsal/Football,11,7,10,1300,1300,1500,1300,0.0,0.0,0
+19,PlayAll Bisrakh Greater Noida,Greater Noida,Pickleball,6,6,13,550,500,550,550,0.0,0.005,0
+19,PlayAll Bisrakh Greater Noida,Greater Noida,Basketball,3,2,2,700,700,700,700,0.0,0.0,0
+19,PlayAll Bisrakh Greater Noida,Greater Noida,Table Tennis,1,1,2,400,400,400,400,0.0,0.0,0
+20,PlayAll Gaurcity 1,Greater Noida,Badminton,10,5,27,400,350,400,400,0.175,0.078,2
+20,PlayAll Gaurcity 1,Greater Noida,Box Cricket,15,8,8,1200,1000,1300,1200,0.0,0.0,0
+20,PlayAll Gaurcity 1,Greater Noida,Futsal/Football,7,3,5,1600,1600,1600,1600,0.0,0.0,0
+20,PlayAll Gaurcity 1,Greater Noida,Pickleball,7,4,10,600,550,600,600,0.0,0.008,0
+20,PlayAll Gaurcity 1,Greater Noida,Basketball,2,1,1,400,400,400,400,0.0,0.0,0
+20,PlayAll Gaurcity 1,Greater Noida,Table Tennis,3,2,6,450,450,450,700,0.0,0.0,0
+21,PlayAll Modern School Greater Noida,Greater Noida,Badminton,4,1,3,450,450,500,450,0.0,0.0,0
+21,PlayAll Modern School Greater Noida,Greater Noida,Box Cricket,5,0,0,,,,1350,,,0
+21,PlayAll Modern School Greater Noida,Greater Noida,Futsal/Football,5,0,0,,,,1350,,,0
+21,PlayAll Modern School Greater Noida,Greater Noida,Pickleball,4,0,0,,,,400,,,0
+21,PlayAll Modern School Greater Noida,Greater Noida,Basketball,2,0,0,,,,1000,,,0
+21,PlayAll Modern School Greater Noida,Greater Noida,Table Tennis,2,1,5,250,250,250,250,0.0,0.0,0
+22,PlayAll SWS Greater Noida,Greater Noida,Badminton,4,1,5,500,400,500,500,0.075,0.022,0
+22,PlayAll SWS Greater Noida,Greater Noida,Box Cricket,6,0,0,,,,1700,,,0
+22,PlayAll SWS Greater Noida,Greater Noida,Futsal/Football,6,0,0,,,,1700,,,0
+22,PlayAll SWS Greater Noida,Greater Noida,Pickleball,4,0,0,,,,199,,,0
+22,PlayAll SWS Greater Noida,Greater Noida,Basketball,1,0,0,,,,,,,0
+22,PlayAll SWS Greater Noida,Greater Noida,Table Tennis,2,1,5,250,250,250,250,0.0,0.0,0
+23,PlayAll Gurgaon 62,Gurugram,Badminton,15,7,42,600,550,600,600,0.139,0.11,1
+23,PlayAll Gurgaon 62,Gurugram,Box Cricket,19,7,7,1600,1600,1800,1800,0.0,0.0,0
+23,PlayAll Gurgaon 62,Gurugram,Futsal/Football,21,9,10,1325,1250,1450,1500,0.0,0.0,0
+23,PlayAll Gurgaon 62,Gurugram,Pickleball,21,10,44,725,725,775,750,0.0,0.0,0
+23,PlayAll Gurgaon 62,Gurugram,Basketball,8,2,3,850,850,850,900,0.0,0.0,0
+23,PlayAll Gurgaon 62,Gurugram,Table Tennis,12,5,35,400,500,400,400,0.0,0.0,0
+24,PlayAll Maurya Palam Vihar,Gurugram,Badminton,11,9,27,475,475,500,475,0.274,0.151,3
+24,PlayAll Maurya Palam Vihar,Gurugram,Box Cricket,11,6,6,1300,1200,1300,1600,0.083,0.015,0
+24,PlayAll Maurya Palam Vihar,Gurugram,Futsal/Football,8,4,6,2050,1800,2050,2400,0.0,0.0,0
+24,PlayAll Maurya Palam Vihar,Gurugram,Pickleball,5,3,12,800,600,800,800,0.0,0.0,0
+24,PlayAll Maurya Palam Vihar,Gurugram,Table Tennis,2,1,1,300,300,300,300,0.0,0.0,0
+25,PlayAll Orbit Mall,Jaipur,Badminton,7,1,3,800,800,800,800,0.75,0.263,1
+25,PlayAll Orbit Mall,Jaipur,Box Cricket,5,0,0,,,,,,,0
+25,PlayAll Orbit Mall,Jaipur,Futsal/Football,5,0,0,,,,,,,0
+25,PlayAll Orbit Mall,Jaipur,Pickleball,2,0,0,,,,,,,0
+26,PlayAll BSIC Noida 46,Noida,Badminton,8,5,38,472,350,472,436,0.362,0.307,2
+26,PlayAll BSIC Noida 46,Noida,Box Cricket,16,6,7,1400,1400,1600,1600,0.042,0.022,0
+26,PlayAll BSIC Noida 46,Noida,Futsal/Football,12,1,2,1300,1300,1400,2000,0.0,0.0,0
+26,PlayAll BSIC Noida 46,Noida,Pickleball,9,4,13,625,600,675,600,0.052,0.0,0
+26,PlayAll BSIC Noida 46,Noida,Basketball,6,1,1,1000,1000,1000,1000,0.0,0.0,0
+26,PlayAll BSIC Noida 46,Noida,Table Tennis,5,2,11,450,450,450,450,0.0,0.0,0
+27,PlayAll MPS Noida 11,Noida,Badminton,10,3,15,400,400,400,400,0.6,0.429,1
+27,PlayAll MPS Noida 11,Noida,Box Cricket,7,3,3,1100,1100,1300,1250,0.208,0.009,0
+27,PlayAll MPS Noida 11,Noida,Futsal/Football,6,1,1,1100,700,1300,2000,0.312,0.0,0
+27,PlayAll MPS Noida 11,Noida,Pickleball,7,1,2,500,500,500,550,0.0,0.0,0
+27,PlayAll MPS Noida 11,Noida,Basketball,4,0,0,,,,1238,,,0
+27,PlayAll MPS Noida 11,Noida,Table Tennis,3,0,0,,,,,,,0
+28,PlayAll Noida 105,Noida,Badminton,8,5,23,400,300,400,400,0.399,0.267,1
+28,PlayAll Noida 105,Noida,Box Cricket,11,4,5,1600,1450,2000,1800,0.031,0.026,0
+28,PlayAll Noida 105,Noida,Futsal/Football,8,1,2,1300,1300,1400,1650,0.0,0.0,0
+28,PlayAll Noida 105,Noida,Pickleball,7,3,11,800,800,900,800,0.057,0.0,0
+28,PlayAll Noida 105,Noida,Basketball,4,1,1,1000,1000,1000,1000,0.0,0.0,0
+28,PlayAll Noida 105,Noida,Table Tennis,4,2,11,450,450,450,450,0.0,0.0,0
+29,PlayAll Noida 141,Noida,Badminton,4,4,16,400,325,400,450,0.227,0.09,0
+29,PlayAll Noida 141,Noida,Box Cricket,5,3,5,1500,1500,1500,1800,0.263,0.284,1
+29,PlayAll Noida 141,Noida,Futsal/Football,5,3,3,1800,1800,1800,1800,0.45,0.419,1
+29,PlayAll Noida 141,Noida,Pickleball,5,4,12,650,615,700,650,0.0,0.0,0
+30,PlayAll Noida 73,Noida,Badminton,11,5,34,472,400,472,436,0.426,0.344,3
+30,PlayAll Noida 73,Noida,Box Cricket,17,5,6,1400,1400,1400,1400,0.021,0.004,0
+30,PlayAll Noida 73,Noida,Futsal/Football,15,2,3,1050,1050,1100,2000,0.0,0.0,0
+30,PlayAll Noida 73,Noida,Pickleball,14,4,9,575,550,575,600,0.096,0.008,0
+30,PlayAll Noida 73,Noida,Basketball,7,1,1,1000,1000,1000,1000,0.0,0.0,0
+30,PlayAll Noida 73,Noida,Table Tennis,4,1,4,500,500,500,1000,0.0,0.0,0
+31,PlayAll SRM Noida 33,Noida,Badminton,11,5,33,400,399,425,400,0.454,0.352,3
+31,PlayAll SRM Noida 33,Noida,Box Cricket,14,4,4,1100,1000,1200,1100,0.156,0.007,0
+31,PlayAll SRM Noida 33,Noida,Futsal/Football,12,1,1,1100,700,1300,2000,0.312,0.0,0
+31,PlayAll SRM Noida 33,Noida,Pickleball,14,4,9,475,450,475,500,0.114,0.011,0
+31,PlayAll SRM Noida 33,Noida,Basketball,7,1,1,1000,1000,1000,1000,0.0,0.0,0
+31,PlayAll SRM Noida 33,Noida,Table Tennis,4,1,4,500,500,500,1000,0.0,0.0,0
+32,PlayAll City Center Mall,Raipur,Box Cricket,3,3,3,1300,900,1300,1300,0.325,0.318,0
+32,PlayAll City Center Mall,Raipur,Futsal/Football,2,2,2,1150,800,1200,1150,0.333,0.308,0

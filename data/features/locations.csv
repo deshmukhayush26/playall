@@ -1,0 +1,163 @@
+loc_id,kind,name,city,state,tier,lat,lon,source
+S01,existing,PlayAll MGR Mogappair East,Chennai,Tamil Nadu,Tier 1,13.0821188,80.1819791,playall_sites_master
+S02,existing,PlayAll Hindusthan College Coimbatore,Coimbatore,Tamil Nadu,Tier 2,11.0135907,76.9947306,playall_sites_master
+S03,existing,PlayAll AHS Rohini,Delhi,Delhi,Tier 1,28.7252015,77.0889323,playall_sites_master
+S04,existing,PlayAll APS Pitampura,Delhi,Delhi,Tier 1,28.7169312,77.1431727,playall_sites_master
+S05,existing,PlayAll DIS Dwarka,Delhi,Delhi,Tier 1,28.5639508,77.0582883,playall_sites_master
+S06,existing,PlayAll GTB Model Town,Delhi,Delhi,Tier 1,28.7141276,77.1872192,playall_sites_master
+S07,existing,PlayAll JIS Pitampura,Delhi,Delhi,Tier 1,28.692373,77.1117057,playall_sites_master
+S08,existing,PlayAll KPS Alaknanda,Delhi,Delhi,Tier 1,28.5288524,77.2508248,playall_sites_master
+S09,existing,PlayAll MAPS Rohini 18,Delhi,Delhi,Tier 1,28.7429439,77.1342107,playall_sites_master
+S10,existing,PlayAll MCL Hari Nagar,Delhi,Delhi,Tier 1,28.6278744,77.1070075,playall_sites_master
+S11,existing,PlayAll NGF Alaknanda,Delhi,Delhi,Tier 1,28.5244679,77.2546789,playall_sites_master
+S12,existing,PlayAll NVM Dilshad Garden,Delhi,Delhi,Tier 1,28.6882059,77.3124319,playall_sites_master
+S13,existing,PlayAll South Ex-1,Delhi,Delhi,Tier 1,28.57265,77.2206919,playall_sites_master
+S14,existing,PlayAll SVIS Dwarka,Delhi,Delhi,Tier 1,28.588851,77.0389955,playall_sites_master
+S15,existing,PlayAll Faridabad 82,Faridabad,Haryana,Tier 1,28.3945689,77.3564386,playall_sites_master
+S16,existing,PlayAll Faridabad 86,Faridabad,Haryana,Tier 1,28.4094189,77.3386928,playall_sites_master
+S17,existing,PlayAll Faridabad 88,Faridabad,Haryana,Tier 1,28.4200595,77.3550852,playall_sites_master
+S18,existing,PlayAll JKG Vijay Nagar Ghaziabad,Ghaziabad,Uttar Pradesh,Tier 1,28.6434852,77.4257094,playall_sites_master
+S19,existing,PlayAll Bisrakh Greater Noida,Greater Noida,Uttar Pradesh,Tier 1,28.5747634,77.440857,playall_sites_master
+S20,existing,PlayAll Gaurcity 1,Greater Noida,Uttar Pradesh,Tier 1,28.6101237,77.4251074,playall_sites_master
+S21,existing,PlayAll Modern School Greater Noida,Greater Noida,Uttar Pradesh,Tier 1,28.4797787,77.5233049,playall_sites_master
+S22,existing,PlayAll SWS Greater Noida,Greater Noida,Uttar Pradesh,Tier 1,28.4524832,77.5111984,playall_sites_master
+S23,existing,PlayAll Gurgaon 62,Gurugram,Haryana,Tier 1,28.4090554,77.0903541,playall_sites_master
+S24,existing,PlayAll Maurya Palam Vihar,Gurugram,Haryana,Tier 1,28.509426,77.0382531,playall_sites_master
+S25,existing,PlayAll Orbit Mall,Jaipur,Rajasthan,Tier 2,26.9099102,75.7807769,playall_sites_master
+S26,existing,PlayAll BSIC Noida 46,Noida,Uttar Pradesh,Tier 1,28.5486316,77.3614616,playall_sites_master
+S27,existing,PlayAll MPS Noida 11,Noida,Uttar Pradesh,Tier 1,28.5993893,77.3368301,playall_sites_master
+S28,existing,PlayAll Noida 105,Noida,Uttar Pradesh,Tier 1,28.5346955,77.3705746,playall_sites_master
+S29,existing,PlayAll Noida 141,Noida,Uttar Pradesh,Tier 1,28.5042873,77.4155747,playall_sites_master
+S30,existing,PlayAll Noida 73,Noida,Uttar Pradesh,Tier 1,28.5862947,77.3799806,playall_sites_master
+S31,existing,PlayAll SRM Noida 33,Noida,Uttar Pradesh,Tier 1,28.5893262,77.3570298,playall_sites_master
+S32,existing,PlayAll City Center Mall,Raipur,Chhattisgarh,Tier 2,21.255154,81.6463536,playall_sites_master
+H-delhi-dwarka,candidate,Dwarka,Delhi,Delhi,Tier 1,28.581,77.057,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-janakpuri,candidate,Janakpuri,Delhi,Delhi,Tier 1,28.6219,77.0878,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-punjabi-bagh,candidate,Punjabi Bagh,Delhi,Delhi,Tier 1,28.668,77.131,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-rohini,candidate,Rohini,Delhi,Delhi,Tier 1,28.716,77.112,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-pitampura,candidate,Pitampura,Delhi,Delhi,Tier 1,28.698,77.133,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-north-campus,candidate,North Campus,Delhi,Delhi,Tier 1,28.684,77.206,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-laxmi-nagar,candidate,Laxmi Nagar,Delhi,Delhi,Tier 1,28.631,77.277,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-mayur-vihar-ph-1,candidate,Mayur Vihar Ph-1,Delhi,Delhi,Tier 1,28.604,77.294,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-lajpat-nagar,candidate,Lajpat Nagar,Delhi,Delhi,Tier 1,28.57,77.24,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-greater-kailash,candidate,Greater Kailash,Delhi,Delhi,Tier 1,28.541,77.238,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-saket,candidate,Saket,Delhi,Delhi,Tier 1,28.5245,77.2066,app neighbourhoods (embedded starter data (hand-estimated))
+H-delhi-vasant-kunj,candidate,Vasant Kunj,Delhi,Delhi,Tier 1,28.52,77.159,app neighbourhoods (embedded starter data (hand-estimated))
+H-gurugram-dlf-phase-1-3,candidate,DLF Phase 1–3,Gurugram,Haryana,Tier 1,28.49,77.093,app neighbourhoods (embedded starter data (hand-estimated))
+H-gurugram-golf-course-road,candidate,Golf Course Road,Gurugram,Haryana,Tier 1,28.45,77.099,app neighbourhoods (embedded starter data (hand-estimated))
+H-gurugram-sushant-lok,candidate,Sushant Lok,Gurugram,Haryana,Tier 1,28.463,77.073,app neighbourhoods (embedded starter data (hand-estimated))
+H-gurugram-sohna-road,candidate,Sohna Road,Gurugram,Haryana,Tier 1,28.418,77.042,app neighbourhoods (embedded starter data (hand-estimated))
+H-gurugram-golf-course-extension,candidate,Golf Course Extension,Gurugram,Haryana,Tier 1,28.423,77.101,app neighbourhoods (embedded starter data (hand-estimated))
+H-gurugram-dwarka-expressway,candidate,Dwarka Expressway,Gurugram,Haryana,Tier 1,28.497,76.995,app neighbourhoods (embedded starter data (hand-estimated))
+H-gurugram-palam-vihar,candidate,Palam Vihar,Gurugram,Haryana,Tier 1,28.504,77.039,app neighbourhoods (embedded starter data (hand-estimated))
+H-gurugram-new-gurgaon-sec-82-90,candidate,New Gurgaon (Sec 82–90),Gurugram,Haryana,Tier 1,28.395,76.958,app neighbourhoods (embedded starter data (hand-estimated))
+H-noida-sector-18,candidate,Sector 18,Noida,Uttar Pradesh,Tier 1,28.57,77.321,app neighbourhoods (embedded starter data (hand-estimated))
+H-noida-sector-50-52,candidate,Sector 50–52,Noida,Uttar Pradesh,Tier 1,28.571,77.366,app neighbourhoods (embedded starter data (hand-estimated))
+H-noida-sector-62,candidate,Sector 62,Noida,Uttar Pradesh,Tier 1,28.627,77.365,app neighbourhoods (embedded starter data (hand-estimated))
+H-noida-sector-76-78,candidate,Sector 76–78,Noida,Uttar Pradesh,Tier 1,28.568,77.387,app neighbourhoods (embedded starter data (hand-estimated))
+H-noida-noida-expressway-sec-137,candidate,Noida Expressway (Sec 137),Noida,Uttar Pradesh,Tier 1,28.51,77.406,app neighbourhoods (embedded starter data (hand-estimated))
+H-greater-noida-greater-noida-west,candidate,Greater Noida West,Greater Noida,Uttar Pradesh,Tier 1,28.604,77.43,app neighbourhoods (embedded starter data (hand-estimated))
+H-greater-noida-knowledge-park,candidate,Knowledge Park,Greater Noida,Uttar Pradesh,Tier 1,28.471,77.488,app neighbourhoods (embedded starter data (hand-estimated))
+H-greater-noida-alpha-beta-pari-chowk,candidate,Alpha–Beta (Pari Chowk),Greater Noida,Uttar Pradesh,Tier 1,28.47,77.51,app neighbourhoods (embedded starter data (hand-estimated))
+H-ghaziabad-indirapuram,candidate,Indirapuram,Ghaziabad,Uttar Pradesh,Tier 1,28.6415,77.3712,app neighbourhoods (embedded starter data (hand-estimated))
+H-ghaziabad-vaishali,candidate,Vaishali,Ghaziabad,Uttar Pradesh,Tier 1,28.645,77.34,app neighbourhoods (embedded starter data (hand-estimated))
+H-ghaziabad-raj-nagar-extension,candidate,Raj Nagar Extension,Ghaziabad,Uttar Pradesh,Tier 1,28.7,77.43,app neighbourhoods (embedded starter data (hand-estimated))
+H-ghaziabad-crossings-republik,candidate,Crossings Republik,Ghaziabad,Uttar Pradesh,Tier 1,28.629,77.438,app neighbourhoods (embedded starter data (hand-estimated))
+H-faridabad-nit-faridabad,candidate,NIT Faridabad,Faridabad,Haryana,Tier 1,28.39,77.3,app neighbourhoods (embedded starter data (hand-estimated))
+H-faridabad-sector-15-16,candidate,Sector 15–16,Faridabad,Haryana,Tier 1,28.396,77.32,app neighbourhoods (embedded starter data (hand-estimated))
+H-faridabad-greater-faridabad-sec-75-89,candidate,Greater Faridabad (Sec 75–89),Faridabad,Haryana,Tier 1,28.399,77.345,app neighbourhoods (embedded starter data (hand-estimated))
+H-faridabad-ballabgarh,candidate,Ballabgarh,Faridabad,Haryana,Tier 1,28.341,77.32,app neighbourhoods (embedded starter data (hand-estimated))
+H-indore-vijay-nagar,candidate,Vijay Nagar,Indore,Madhya Pradesh,Tier 2,22.7533,75.8937,app neighbourhoods (embedded starter data (hand-estimated))
+H-indore-palasia,candidate,Palasia,Indore,Madhya Pradesh,Tier 2,22.7244,75.8839,app neighbourhoods (embedded starter data (hand-estimated))
+H-indore-rau,candidate,Rau,Indore,Madhya Pradesh,Tier 2,22.637,75.811,app neighbourhoods (embedded starter data (hand-estimated))
+H-indore-super-corridor,candidate,Super Corridor,Indore,Madhya Pradesh,Tier 2,22.779,75.839,app neighbourhoods (embedded starter data (hand-estimated))
+H-indore-nipania,candidate,Nipania,Indore,Madhya Pradesh,Tier 2,22.765,75.92,app neighbourhoods (embedded starter data (hand-estimated))
+H-jaipur-malviya-nagar,candidate,Malviya Nagar,Jaipur,Rajasthan,Tier 2,26.8549,75.8243,app neighbourhoods (embedded starter data (hand-estimated))
+H-jaipur-vaishali-nagar,candidate,Vaishali Nagar,Jaipur,Rajasthan,Tier 2,26.9115,75.7426,app neighbourhoods (embedded starter data (hand-estimated))
+H-jaipur-mansarovar,candidate,Mansarovar,Jaipur,Rajasthan,Tier 2,26.864,75.762,app neighbourhoods (embedded starter data (hand-estimated))
+H-jaipur-c-scheme,candidate,C-Scheme,Jaipur,Rajasthan,Tier 2,26.906,75.805,app neighbourhoods (embedded starter data (hand-estimated))
+H-jaipur-jagatpura,candidate,Jagatpura,Jaipur,Rajasthan,Tier 2,26.82,75.86,app neighbourhoods (embedded starter data (hand-estimated))
+H-lucknow-gomti-nagar,candidate,Gomti Nagar,Lucknow,Uttar Pradesh,Tier 2,26.856,81.005,app neighbourhoods (embedded starter data (hand-estimated))
+H-lucknow-hazratganj,candidate,Hazratganj,Lucknow,Uttar Pradesh,Tier 2,26.85,80.946,app neighbourhoods (embedded starter data (hand-estimated))
+H-lucknow-aliganj,candidate,Aliganj,Lucknow,Uttar Pradesh,Tier 2,26.892,80.942,app neighbourhoods (embedded starter data (hand-estimated))
+H-lucknow-indira-nagar,candidate,Indira Nagar,Lucknow,Uttar Pradesh,Tier 2,26.879,80.997,app neighbourhoods (embedded starter data (hand-estimated))
+H-lucknow-sushant-golf-city,candidate,Sushant Golf City,Lucknow,Uttar Pradesh,Tier 2,26.778,81.005,app neighbourhoods (embedded starter data (hand-estimated))
+H-surat-vesu,candidate,Vesu,Surat,Gujarat,Tier 2,21.142,72.774,app neighbourhoods (embedded starter data (hand-estimated))
+H-surat-adajan,candidate,Adajan,Surat,Gujarat,Tier 2,21.196,72.793,app neighbourhoods (embedded starter data (hand-estimated))
+H-surat-piplod,candidate,Piplod,Surat,Gujarat,Tier 2,21.159,72.771,app neighbourhoods (embedded starter data (hand-estimated))
+H-surat-varachha,candidate,Varachha,Surat,Gujarat,Tier 2,21.21,72.856,app neighbourhoods (embedded starter data (hand-estimated))
+H-surat-pal,candidate,Pal,Surat,Gujarat,Tier 2,21.202,72.769,app neighbourhoods (embedded starter data (hand-estimated))
+H-kochi-kakkanad,candidate,Kakkanad,Kochi,Kerala,Tier 2,10.0159,76.3419,app neighbourhoods (embedded starter data (hand-estimated))
+H-kochi-edappally,candidate,Edappally,Kochi,Kerala,Tier 2,10.0261,76.3083,app neighbourhoods (embedded starter data (hand-estimated))
+H-kochi-kadavanthra,candidate,Kadavanthra,Kochi,Kerala,Tier 2,9.9667,76.299,app neighbourhoods (embedded starter data (hand-estimated))
+H-kochi-vyttila,candidate,Vyttila,Kochi,Kerala,Tier 2,9.968,76.318,app neighbourhoods (embedded starter data (hand-estimated))
+H-kochi-kaloor,candidate,Kaloor,Kochi,Kerala,Tier 2,9.997,76.299,app neighbourhoods (embedded starter data (hand-estimated))
+H-nagpur-dharampeth,candidate,Dharampeth,Nagpur,Maharashtra,Tier 2,21.14,79.07,app neighbourhoods (embedded starter data (hand-estimated))
+H-nagpur-manish-nagar,candidate,Manish Nagar,Nagpur,Maharashtra,Tier 2,21.087,79.071,app neighbourhoods (embedded starter data (hand-estimated))
+H-nagpur-wardhaman-nagar,candidate,Wardhaman Nagar,Nagpur,Maharashtra,Tier 2,21.145,79.13,app neighbourhoods (embedded starter data (hand-estimated))
+H-nagpur-trimurti-nagar,candidate,Trimurti Nagar,Nagpur,Maharashtra,Tier 2,21.118,79.05,app neighbourhoods (embedded starter data (hand-estimated))
+H-nagpur-besa,candidate,Besa,Nagpur,Maharashtra,Tier 2,21.07,79.1,app neighbourhoods (embedded starter data (hand-estimated))
+H-coimbatore-rs-puram,candidate,RS Puram,Coimbatore,Tamil Nadu,Tier 2,11.007,76.95,app neighbourhoods (embedded starter data (hand-estimated))
+H-coimbatore-peelamedu,candidate,Peelamedu,Coimbatore,Tamil Nadu,Tier 2,11.027,77.012,app neighbourhoods (embedded starter data (hand-estimated))
+H-coimbatore-saravanampatti,candidate,Saravanampatti,Coimbatore,Tamil Nadu,Tier 2,11.079,76.999,app neighbourhoods (embedded starter data (hand-estimated))
+H-coimbatore-race-course,candidate,Race Course,Coimbatore,Tamil Nadu,Tier 2,11.001,76.979,app neighbourhoods (embedded starter data (hand-estimated))
+H-coimbatore-vadavalli,candidate,Vadavalli,Coimbatore,Tamil Nadu,Tier 2,11.024,76.903,app neighbourhoods (embedded starter data (hand-estimated))
+H-bhubaneswar-patia,candidate,Patia,Bhubaneswar,Odisha,Tier 2,20.354,85.819,app neighbourhoods (embedded starter data (hand-estimated))
+H-bhubaneswar-saheed-nagar,candidate,Saheed Nagar,Bhubaneswar,Odisha,Tier 2,20.29,85.845,app neighbourhoods (embedded starter data (hand-estimated))
+H-bhubaneswar-khandagiri,candidate,Khandagiri,Bhubaneswar,Odisha,Tier 2,20.258,85.78,app neighbourhoods (embedded starter data (hand-estimated))
+H-bhubaneswar-chandrasekharpur,candidate,Chandrasekharpur,Bhubaneswar,Odisha,Tier 2,20.325,85.815,app neighbourhoods (embedded starter data (hand-estimated))
+H-chandigarh-sector-17,candidate,Sector 17,Chandigarh,Chandigarh,Tier 2,30.741,76.782,app neighbourhoods (embedded starter data (hand-estimated))
+H-chandigarh-sector-35,candidate,Sector 35,Chandigarh,Chandigarh,Tier 2,30.723,76.76,app neighbourhoods (embedded starter data (hand-estimated))
+H-chandigarh-manimajra,candidate,Manimajra,Chandigarh,Chandigarh,Tier 2,30.727,76.833,app neighbourhoods (embedded starter data (hand-estimated))
+H-chandigarh-industrial-area-ph-1,candidate,Industrial Area Ph-1,Chandigarh,Chandigarh,Tier 2,30.704,76.802,app neighbourhoods (embedded starter data (hand-estimated))
+H-visakhapatnam-mvp-colony,candidate,MVP Colony,Visakhapatnam,Andhra Pradesh,Tier 2,17.741,83.336,app neighbourhoods (embedded starter data (hand-estimated))
+H-visakhapatnam-madhurawada,candidate,Madhurawada,Visakhapatnam,Andhra Pradesh,Tier 2,17.821,83.36,app neighbourhoods (embedded starter data (hand-estimated))
+H-visakhapatnam-gajuwaka,candidate,Gajuwaka,Visakhapatnam,Andhra Pradesh,Tier 2,17.69,83.21,app neighbourhoods (embedded starter data (hand-estimated))
+H-visakhapatnam-dwaraka-nagar,candidate,Dwaraka Nagar,Visakhapatnam,Andhra Pradesh,Tier 2,17.728,83.305,app neighbourhoods (embedded starter data (hand-estimated))
+H-visakhapatnam-rushikonda,candidate,Rushikonda,Visakhapatnam,Andhra Pradesh,Tier 2,17.782,83.385,app neighbourhoods (embedded starter data (hand-estimated))
+H-nashik-college-road,candidate,College Road,Nashik,Maharashtra,Tier 2,20.004,73.76,app neighbourhoods (embedded starter data (hand-estimated))
+H-nashik-indira-nagar,candidate,Indira Nagar,Nashik,Maharashtra,Tier 2,19.978,73.798,app neighbourhoods (embedded starter data (hand-estimated))
+H-nashik-nashik-road,candidate,Nashik Road,Nashik,Maharashtra,Tier 2,19.95,73.84,app neighbourhoods (embedded starter data (hand-estimated))
+H-nashik-pathardi-phata,candidate,Pathardi Phata,Nashik,Maharashtra,Tier 2,19.943,73.77,app neighbourhoods (embedded starter data (hand-estimated))
+H-madurai-anna-nagar,candidate,Anna Nagar,Madurai,Tamil Nadu,Tier 2,9.921,78.145,app neighbourhoods (embedded starter data (hand-estimated))
+H-madurai-tallakulam,candidate,Tallakulam,Madurai,Tamil Nadu,Tier 2,9.94,78.13,app neighbourhoods (embedded starter data (hand-estimated))
+H-madurai-ss-colony,candidate,SS Colony,Madurai,Tamil Nadu,Tier 2,9.923,78.1,app neighbourhoods (embedded starter data (hand-estimated))
+H-madurai-thiruparankundram,candidate,Thiruparankundram,Madurai,Tamil Nadu,Tier 2,9.879,78.07,app neighbourhoods (embedded starter data (hand-estimated))
+H-mysuru-vijayanagar,candidate,Vijayanagar,Mysuru,Karnataka,Tier 2,12.327,76.617,app neighbourhoods (embedded starter data (hand-estimated))
+H-mysuru-kuvempunagar,candidate,Kuvempunagar,Mysuru,Karnataka,Tier 2,12.29,76.624,app neighbourhoods (embedded starter data (hand-estimated))
+H-mysuru-gokulam,candidate,Gokulam,Mysuru,Karnataka,Tier 2,12.333,76.634,app neighbourhoods (embedded starter data (hand-estimated))
+H-mysuru-hebbal,candidate,Hebbal,Mysuru,Karnataka,Tier 2,12.35,76.617,app neighbourhoods (embedded starter data (hand-estimated))
+H-dehradun-rajpur-road,candidate,Rajpur Road,Dehradun,Uttarakhand,Tier 2,30.345,78.06,app neighbourhoods (embedded starter data (hand-estimated))
+H-dehradun-ballupur,candidate,Ballupur,Dehradun,Uttarakhand,Tier 2,30.335,78.01,app neighbourhoods (embedded starter data (hand-estimated))
+H-dehradun-prem-nagar,candidate,Prem Nagar,Dehradun,Uttarakhand,Tier 2,30.338,77.96,app neighbourhoods (embedded starter data (hand-estimated))
+H-dehradun-clement-town,candidate,Clement Town,Dehradun,Uttarakhand,Tier 2,30.269,78.009,app neighbourhoods (embedded starter data (hand-estimated))
+Z-delhi-1,zone,Chanakya Place I (zone 1),Delhi,Delhi,Tier 1,28.61653,77.076251,discovery grid
+Z-delhi-2,zone,Nawada (zone 2),Delhi,Delhi,Tier 1,28.61653,77.035325,discovery grid
+Z-delhi-3,zone,Subzi Mandi (zone 3),Delhi,Delhi,Tier 1,28.634618,77.321808,discovery grid
+Z-delhi-4,zone,Block C-4 Yamuna Vihar (zone 4),Delhi,Delhi,Tier 1,28.68888,77.280882,discovery grid
+Z-ghaziabad-1,zone,Rameshwar Park (zone 1),Ghaziabad,Uttar Pradesh,Tier 1,28.743142,77.280882,discovery grid
+Z-ghaziabad-2,zone,Vasundhara (zone 2),Ghaziabad,Uttar Pradesh,Tier 1,28.634618,77.362734,discovery grid
+Z-delhi-5,zone,Shahdara North (zone 5),Delhi,Delhi,Tier 1,28.725055,77.280882,discovery grid
+Z-ghaziabad-3,zone,Shyam Enclave (zone 3),Ghaziabad,Uttar Pradesh,Tier 1,28.68888,77.342271,discovery grid
+Z-ghaziabad-4,zone,Seemant Vihar (zone 4),Ghaziabad,Uttar Pradesh,Tier 1,28.652705,77.321808,discovery grid
+Z-ghaziabad-5,zone,Kavi Nagar (zone 5),Ghaziabad,Uttar Pradesh,Tier 1,28.670792,77.444587,discovery grid
+Z-noida-1,zone,Sector 62 (zone 1),Noida,Uttar Pradesh,Tier 1,28.61653,77.362734,discovery grid
+Z-noida-2,zone,Chilla (zone 2),Noida,Uttar Pradesh,Tier 1,28.580355,77.321808,discovery grid
+Z-noida-3,zone,Yaqubpur (zone 3),Noida,Uttar Pradesh,Tier 1,28.526093,77.40366,discovery grid
+Z-noida-4,zone,"Grid 13,25 (zone 4)",Noida,Uttar Pradesh,Tier 1,28.54418,77.321808,discovery grid
+Z-noida-5,zone,Noida City Centre (zone 5),Noida,Uttar Pradesh,Tier 1,28.562268,77.362734,discovery grid
+Z-greater-noida-1,zone,Sector 42 Sigma 1 (zone 1),Greater Noida,Uttar Pradesh,Tier 1,28.453743,77.546902,discovery grid
+Z-gurugram-1,zone,Sector 7 (zone 1),Gurugram,Haryana,Tier 1,28.471831,77.014862,discovery grid
+Z-greater-noida-2,zone,Surajpur (zone 2),Greater Noida,Uttar Pradesh,Tier 1,28.508005,77.46505,discovery grid
+Z-gurugram-2,zone,Udyog Vihar Phase V (zone 2),Gurugram,Haryana,Tier 1,28.508005,77.076251,discovery grid
+Z-greater-noida-3,zone,"Grid 17,29 (zone 3)",Greater Noida,Uttar Pradesh,Tier 1,28.61653,77.40366,discovery grid
+Z-greater-noida-4,zone,JP Greens (zone 4),Greater Noida,Uttar Pradesh,Tier 1,28.471831,77.505976,discovery grid
+Z-gurugram-3,zone,Laburnum (zone 3),Gurugram,Haryana,Tier 1,28.471831,77.076251,discovery grid
+Z-gurugram-4,zone,Sector 46 (zone 4),Gurugram,Haryana,Tier 1,28.435656,77.055788,discovery grid
+Z-greater-noida-5,zone,Kakrala (zone 5),Greater Noida,Uttar Pradesh,Tier 1,28.54418,77.424124,discovery grid
+Z-gurugram-5,zone,Sector 110 (zone 5),Gurugram,Haryana,Tier 1,28.508005,77.014862,discovery grid
+Z-faridabad-1,zone,New Industrial Township (zone 1),Faridabad,Haryana,Tier 1,28.399481,77.301345,discovery grid
+Z-faridabad-2,zone,"Grid 11,26 (zone 2)",Faridabad,Haryana,Tier 1,28.508005,77.342271,discovery grid
+Z-faridabad-3,zone,Old Faridabad (zone 3),Faridabad,Haryana,Tier 1,28.435656,77.321808,discovery grid
+Z-faridabad-4,zone,Surajkund (zone 4),Faridabad,Haryana,Tier 1,28.489918,77.280882,discovery grid
+Z-faridabad-5,zone,"Grid 3,25 (zone 5)",Faridabad,Haryana,Tier 1,28.363306,77.321808,discovery grid

@@ -1,0 +1,6 @@
+loc_id,hudle_venue_uuid,name,city,hudle_city,state,sports,booked_hours,bookable_hours,released_share,booked_inr_month,host_type,created_at,rating_count,lat,lon
+H001,919ac9e4-4189-4586-932f-35a5fe3dffa9,Champions Badminton Academy | Bahadurgarh,Bahadurgarh,Bahadurgarh,Haryana,"Badminton, Box Cricket",74.0,2937.0,0.6684,40929.0,standalone,2025-06-12 11:23:08,0,28.7013708,76.9027681
+H002,06cb1033-5751-4361-9709-ffc238eef7b4,Play Vault Arena Box Cricket,Delhi,East Delhi,,Box Cricket,66.0,260.0,0.5159,88286.0,school,2025-07-31 13:39:04,51,28.6616959,77.2794445
+H003,8bc23cb2-01df-4b4b-b770-8f99667dd061,Elite Sports Club | Dwarka,Delhi,Dwarka,,Badminton,629.0,1212.0,0.8016,311196.0,standalone,2026-02-27 17:12:18,12,28.5615162,77.0508445
+H004,14f09fa3-be4f-4e76-beec-e528955e302b,Manav Rachna Sports Academy,Faridabad,Faridabad,,"Football, Pickleball",23.5,887.5,0.4126,32643.0,standalone,2026-02-18 17:08:49,1,28.3994954,77.3314303
+H005,3c2d67cd-e35b-479b-b4e6-b3748807416e,Knovex Box Arena  | Ghaziabad,Ghaziabad,Ghaziabad,,Box Cricket,1.5,472.0,0.7024,1929.0,school,2026-06-09 16:25:42,0,28.6844916,77.3411753

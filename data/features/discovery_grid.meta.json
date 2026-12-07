@@ -1,0 +1,31 @@
+{
+  "generated_utc": "2026-11-28T08:05:39+00:00",
+  "rows": 613,
+  "columns": [
+    "gi",
+    "gj",
+    "city",
+    "lat",
+    "lon",
+    "pop_0_2km",
+    "pop_2_4km",
+    "pop_4_6km",
+    "young_share_pct",
+    "demand_score",
+    "recommendation",
+    "base_score",
+    "overlap_index",
+    "nearest_venue",
+    "nearest_venue_min",
+    "courts_used",
+    "booked_share",
+    "market_src",
+    "reach_pop",
+    "addressable_young"
+  ],
+  "pipeline": "discovery grid",
+  "region": "ncr",
+  "grid_km": 2.0,
+  "min_pop_2km": 40000,
+  "model": "section \u2461 defaults, blended"
+}

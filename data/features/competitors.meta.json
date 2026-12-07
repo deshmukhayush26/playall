@@ -1,0 +1,26 @@
+{
+  "generated_utc": "2026-11-28T08:10:32+00:00",
+  "rows": 4145,
+  "columns": [
+    "venue_id",
+    "source",
+    "name",
+    "lat",
+    "lon",
+    "sport_group",
+    "courts",
+    "turf_eq",
+    "rate_inr",
+    "slots_listed",
+    "slots_booked",
+    "leisure",
+    "access",
+    "osm_sport"
+  ],
+  "pipeline": "3 competitors",
+  "sources": [
+    "Playo scrape (team)",
+    "OpenStreetMap via Overpass (ODbL)"
+  ],
+  "dedupe_m": 150
+}

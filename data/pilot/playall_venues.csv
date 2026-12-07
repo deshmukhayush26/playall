@@ -1,0 +1,33 @@
+venue_id,venue_name,city,locality,lat,lon,coord_quality,sports,n_sports,classification,booking_url,courts_total,usable_area_sqm,opened_year,monthly_bookings,occupancy_pct,peak_rate_inr,top_customer_pincodes,notes
+PA01,PlayAll MGR Mogappair East,Chennai,Mogappair East,13.0835,80.1841,locality,Badminton; Futsal; Box Cricket; Pickleball; Basketball,5,Multi-sport,https://www.playall.in/book/mgr-mogappair-east,,,,,,,,
+PA02,PlayAll Hindusthan College Coimbatore,Coimbatore,Peelamedu (Nava India),11.0236,76.9879,estimated,Badminton; Box Cricket; Futsal; Pickleball; Basketball,5,Multi-sport,https://www.playall.in/book/hindusthan-college-coimbatore,,,,,,,,Two Hindusthan campuses exist (Nava India / Othakalmandapam) - confirm
+PA03,PlayAll AHS Rohini,Delhi,Rohini,28.7063,77.1088,locality,Box Cricket; Futsal,2,Focused multi-sport,https://www.playall.in/book/ahs-rohini,,,,,,,,Rohini sector unknown - locality centroid
+PA04,PlayAll APS Pitampura,Delhi,Pitampura,28.7033,77.1322,locality,Futsal; Box Cricket,2,Focused multi-sport,https://www.playall.in/book/aps-pitampura,,,,,,,,
+PA05,PlayAll DIS Dwarka,Delhi,Dwarka Sector 23,28.5642,77.0578,poi_name_match,Box Cricket; Pickleball; Basketball; Futsal 9v9; Futsal,5,Multi-sport,https://www.playall.in/book/dis-dwarka,,,,,,,,Matched to Delhi International School Sec 23 (assumed to be DIS) - confirm
+PA06,PlayAll GTB Model Town,Delhi,Model Town,28.7073,77.1885,locality,Futsal; Box Cricket; Pickleball; Basketball,4,Multi-sport,https://www.playall.in/book/gtb-model-town,,,,,,,,
+PA07,PlayAll JIS Pitampura,Delhi,Pitampura,28.7015,77.1350,locality,Box Cricket; Futsal,2,Focused multi-sport,https://www.playall.in/book/jis-pitampura,,,,,,,,Offset ~250 m from APS Pitampura so pins do not overlap
+PA08,PlayAll KPS Alaknanda,Delhi,Alaknanda,28.5293,77.2516,locality,Futsal; Box Cricket,2,Focused multi-sport,https://www.playall.in/book/kps-alaknanda,,,,,,,,
+PA09,PlayAll MAPS Rohini 18,Delhi,Rohini Sector 18,28.7364,77.1356,locality,Futsal; Box Cricket; Pickleball,3,Multi-sport,https://www.playall.in/book/maps-rohini-18,,,,,,,,
+PA10,PlayAll MCL Hari Nagar,Delhi,Hari Nagar,28.6296,77.1119,locality,Badminton; Futsal; Box Cricket; Pickleball; Basketball,5,Multi-sport,https://www.playall.in/book/mcl-hari-nagar,,,,,,,,
+PA11,PlayAll NGF Alaknanda,Delhi,Alaknanda,28.5275,77.2535,locality,Box Cricket; Pickleball; Basketball,3,Multi-sport,https://www.playall.in/book/ngf-alaknanda,,,,,,,,Offset ~250 m from KPS Alaknanda so pins do not overlap
+PA12,PlayAll NVM Dilshad Garden,Delhi,Dilshad Garden,28.6759,77.3214,locality,Futsal; Box Cricket; Pickleball; Basketball,4,Multi-sport,https://www.playall.in/book/nvm-dilshad-garden,,,,,,,,
+PA13,PlayAll South Ex-1,Delhi,South Extension Part 1,28.5681,77.2222,locality,Box Cricket,1,Single-sport,https://www.playall.in/book/south-ex-1,,,,,,,,
+PA14,PlayAll SVIS Dwarka,Delhi,Dwarka,28.5811,77.0575,locality,Box Cricket; Pickleball,2,Focused multi-sport,https://www.playall.in/book/svis-dwarka,,,,,,,,Dwarka sector unknown - Sector 10 centroid
+PA15,PlayAll Faridabad 82,Faridabad,Sector 82,28.3960,77.3450,estimated,Box Cricket; Futsal; Pickleball; Basketball,4,Multi-sport,https://www.playall.in/book/faridabad-82,,,,,,,,Geocoder could not resolve Sector 82 - hand estimate
+PA16,PlayAll Faridabad 86,Faridabad,Sector 86,28.4068,77.3425,locality,Badminton; Futsal; Box Cricket; Table Tennis; Pickleball,5,Multi-sport,https://www.playall.in/book/faridabad-86,,,,,,,,
+PA17,PlayAll Faridabad 88,Faridabad,Sector 88,28.4157,77.3543,locality,Badminton,1,Single-sport,https://www.playall.in/book/faridabad-88,,,,,,,,
+PA18,PlayAll JKG Vijay Nagar Ghaziabad,Ghaziabad,Vijay Nagar,28.6482,77.4233,locality,Box Cricket; Futsal,2,Focused multi-sport,https://www.playall.in/book/jkg-vijay-nagar-ghaziabad,,,,,,,,
+PA19,PlayAll Bisrakh Greater Noida,Greater Noida,Bisrakh,28.5746,77.4449,locality,Badminton; Futsal; Box Cricket; Pickleball,4,Multi-sport,https://www.playall.in/book/bisrakh-greater-noida,,,,,,,,
+PA20,PlayAll Gaurcity 1,Greater Noida,Gaur City 1 (Greater Noida West),28.6129,77.4262,poi_name_match,Badminton; Futsal; Box Cricket; Table Tennis,4,Multi-sport,https://www.playall.in/book/gaurcity-1,,,,,,,,
+PA21,PlayAll Modern School Greater Noida,Greater Noida,Unknown,28.4671,77.5138,city_centroid,Badminton; Pickleball; Basketball,3,Multi-sport,https://www.playall.in/book/modern-school-greater-noida,,,,,,,,Location unknown - Greater Noida centroid. NEEDS EXACT LAT/LON
+PA22,PlayAll SWS Greater Noida,Greater Noida,Unknown,28.4690,77.5110,city_centroid,Box Cricket; Futsal; Pickleball,3,Multi-sport,https://www.playall.in/book/sws-greater-noida,,,,,,,,Location unknown - Greater Noida centroid (offset). NEEDS EXACT LAT/LON
+PA23,PlayAll Gurgaon 62,Gurugram,Sector 62,28.4077,77.0824,locality,Badminton; Box Cricket,2,Focused multi-sport,https://www.playall.in/book/gurgaon-62,,,,,,,,
+PA24,PlayAll Maurya Palam Vihar,Gurugram,Palam Vihar,28.4983,77.0203,locality,Futsal; Box Cricket; Pickleball; Basketball,4,Multi-sport,https://www.playall.in/book/maurya-palam-vihar,,,,,,,,
+PA25,PlayAll Orbit Mall,Jaipur,Ajmer Road,26.9070,75.7790,estimated,Box Cricket; Pickleball,2,Focused multi-sport,https://www.playall.in/book/orbit-mall,,,,,,,,Geocoder could not find Orbit Mall - hand estimate
+PA26,PlayAll BSIC Noida 46,Noida,Sector 46,28.5522,77.3606,locality,Futsal; Box Cricket; Pickleball,3,Multi-sport,https://www.playall.in/book/bsic-noida-46,,,,,,,,
+PA27,PlayAll MPS Noida 11,Noida,Sector 11,28.5981,77.3338,locality,Badminton; Pickleball; Basketball,3,Multi-sport,https://www.playall.in/book/mps-noida-11,,,,,,,,
+PA28,PlayAll Noida 105,Noida,Sector 105,28.5316,77.3692,locality,Box Cricket; Futsal; Pickleball; Basketball,4,Multi-sport,https://www.playall.in/book/noida-105,,,,,,,,
+PA29,PlayAll Noida 141,Noida,Sector 141,28.5035,77.4235,estimated,Badminton,1,Single-sport,https://www.playall.in/book/noida-141,,,,,,,,Geocoder returned the wrong sector - hand estimate
+PA30,PlayAll Noida 73,Noida,Sector 73,28.5860,77.3880,estimated,Badminton; Box Cricket; Pickleball; Futsal,4,Multi-sport,https://www.playall.in/book/noida-73,,,,,,,,Geocoder returned the wrong sector - hand estimate
+PA31,PlayAll SRM Noida 33,Noida,Sector 33,28.5884,77.3563,locality,Futsal; Box Cricket,2,Focused multi-sport,https://www.playall.in/book/srm-noida-33,,,,,,,,
+PA32,PlayAll City Center Mall,Raipur,Pandri (City Center Mall),21.2550,81.6464,poi_name_match,Box Cricket,1,Single-sport,https://www.playall.in/book/city-center-mall,,,,,,,,

@@ -1,0 +1,163 @@
+loc_id,kind,name,city,car_5min_km2,car_10min_km2,car_15min_km2,walk_15min_km2,car_15min_equiv_kmh,snap_flag,team_car_15min_km2,nearest_playall,nearest_playall_min,playall_within_10min,playall_within_15min
+S01,existing,PlayAll MGR Mogappair East,Chennai,0.831,5.199,14.875,2.96,8.7,,14.74,,,0,0
+S02,existing,PlayAll Hindusthan College Coimbatore,Coimbatore,0.559,2.337,8.834,1.772,6.7,,8.85,,,0,0
+S03,existing,PlayAll AHS Rohini,Delhi,1.049,5.324,13.2,2.563,8.2,,13.29,PlayAll JIS Pitampura,26.0,0,0
+S04,existing,PlayAll APS Pitampura,Delhi,0.384,1.743,10.729,2.075,7.4,,8.01,PlayAll JIS Pitampura,20.9,0,0
+S05,existing,PlayAll DIS Dwarka,Delhi,1.635,8.235,21.992,2.21,10.6,,19.37,PlayAll SVIS Dwarka,17.8,0,0
+S06,existing,PlayAll GTB Model Town,Delhi,0.53,3.752,13.402,1.098,8.3,,13.45,PlayAll MAPS Rohini 18,29.6,0,0
+S07,existing,PlayAll JIS Pitampura,Delhi,0.776,5.917,18.213,1.96,9.6,,18.26,PlayAll APS Pitampura,22.5,0,0
+S08,existing,PlayAll KPS Alaknanda,Delhi,1.063,6.139,17.203,2.427,9.4,,17.29,PlayAll NGF Alaknanda,2.5,1,1
+S09,existing,PlayAll MAPS Rohini 18,Delhi,0.771,5.638,16.667,2.215,9.2,,16.74,PlayAll APS Pitampura,20.4,0,0
+S10,existing,PlayAll MCL Hari Nagar,Delhi,0.519,3.801,15.394,2.525,8.9,,15.45,PlayAll SVIS Dwarka,37.1,0,0
+S11,existing,PlayAll NGF Alaknanda,Delhi,2.066,9.577,23.827,2.543,11.0,,23.92,PlayAll KPS Alaknanda,3.8,1,1
+S12,existing,PlayAll NVM Dilshad Garden,Delhi,0.547,3.668,15.662,2.226,8.9,,15.52,PlayAll MPS Noida 11,45.3,0,0
+S13,existing,PlayAll South Ex-1,Delhi,0.391,2.143,11.093,2.077,7.5,,11.13,PlayAll KPS Alaknanda,31.0,0,0
+S14,existing,PlayAll SVIS Dwarka,Delhi,0.319,4.387,15.386,1.909,8.9,,21.16,PlayAll DIS Dwarka,20.9,0,0
+S15,existing,PlayAll Faridabad 82,Faridabad,2.183,11.199,26.955,2.423,11.7,,27.02,PlayAll Faridabad 86,8.3,1,2
+S16,existing,PlayAll Faridabad 86,Faridabad,1.123,7.991,26.463,1.903,11.6,,26.56,PlayAll Faridabad 82,8.1,1,2
+S17,existing,PlayAll Faridabad 88,Faridabad,1.636,9.593,24.06,1.814,11.1,,24.09,PlayAll Faridabad 86,11.5,0,2
+S18,existing,PlayAll JKG Vijay Nagar Ghaziabad,Ghaziabad,0.496,3.022,9.437,2.013,6.9,,9.44,PlayAll Gaurcity 1,27.3,0,0
+S19,existing,PlayAll Bisrakh Greater Noida,Greater Noida,0.275,2.287,7.878,2.134,6.3,,5.5,PlayAll Gaurcity 1,29.1,0,0
+S20,existing,PlayAll Gaurcity 1,Greater Noida,0.374,2.632,9.723,1.46,7.0,,2.09,PlayAll Bisrakh Greater Noida,23.0,0,0
+S21,existing,PlayAll Modern School Greater Noida,Greater Noida,0.793,6.107,19.181,2.382,9.9,,19.23,PlayAll SWS Greater Noida,17.1,0,0
+S22,existing,PlayAll SWS Greater Noida,Greater Noida,1.3,8.077,19.085,2.305,9.9,,15.52,PlayAll Modern School Greater Noida,19.1,0,0
+S23,existing,PlayAll Gurgaon 62,Gurugram,0.988,7.987,22.951,1.864,10.8,,23.03,PlayAll Maurya Palam Vihar,53.2,0,0
+S24,existing,PlayAll Maurya Palam Vihar,Gurugram,1.075,5.966,14.588,2.52,8.6,,14.27,PlayAll DIS Dwarka,26.8,0,0
+S25,existing,PlayAll Orbit Mall,Jaipur,2.873,13.935,40.304,3.115,14.3,,36.5,,,0,0
+S26,existing,PlayAll BSIC Noida 46,Noida,0.283,2.75,9.459,1.886,6.9,,9.5,PlayAll Noida 105,25.6,0,0
+S27,existing,PlayAll MPS Noida 11,Noida,1.439,8.996,23.35,2.852,10.9,,23.42,PlayAll SRM Noida 33,17.2,0,0
+S28,existing,PlayAll Noida 105,Noida,0.305,0.837,3.142,1.069,4.0,small 15-min area: check pin,3.16,PlayAll BSIC Noida 46,25.8,0,0
+S29,existing,PlayAll Noida 141,Noida,0.44,2.413,7.121,1.934,6.0,,7.15,PlayAll SWS Greater Noida,33.6,0,0
+S30,existing,PlayAll Noida 73,Noida,0.388,1.761,7.169,1.998,6.0,,7.2,PlayAll SRM Noida 33,18.9,0,0
+S31,existing,PlayAll SRM Noida 33,Noida,0.308,3.199,14.422,2.189,8.6,,13.84,PlayAll MPS Noida 11,15.7,0,0
+S32,existing,PlayAll City Center Mall,Raipur,0.539,6.16,18.345,2.27,9.7,,18.47,,,0,0
+H-delhi-dwarka,candidate,Dwarka,Delhi,0.429,4.288,17.161,2.057,9.3,,,PlayAll DIS Dwarka,13.6,0,2
+H-delhi-janakpuri,candidate,Janakpuri,Delhi,1.816,10.019,25.242,3.12,11.3,,,PlayAll MCL Hari Nagar,10.4,0,1
+H-delhi-punjabi-bagh,candidate,Punjabi Bagh,Delhi,0.648,4.72,17.835,2.619,9.5,,,PlayAll JIS Pitampura,23.5,0,0
+H-delhi-rohini,candidate,Rohini,Delhi,1.376,6.896,22.007,2.769,10.6,,,PlayAll AHS Rohini,12.5,0,1
+H-delhi-pitampura,candidate,Pitampura,Delhi,0.876,8.775,23.316,2.227,10.9,,,PlayAll JIS Pitampura,12.7,0,1
+H-delhi-north-campus,candidate,North Campus,Delhi,1.027,5.64,16.318,2.423,9.1,,,PlayAll GTB Model Town,21.3,0,0
+H-delhi-laxmi-nagar,candidate,Laxmi Nagar,Delhi,0.859,5.496,18.519,2.665,9.7,,,PlayAll NVM Dilshad Garden,33.6,0,0
+H-delhi-mayur-vihar-ph-1,candidate,Mayur Vihar Ph-1,Delhi,0.255,3.475,11.038,1.761,7.5,,,PlayAll MPS Noida 11,22.9,0,0
+H-delhi-lajpat-nagar,candidate,Lajpat Nagar,Delhi,1.026,4.45,15.911,2.224,9.0,,,PlayAll South Ex-1,16.7,0,0
+H-delhi-greater-kailash,candidate,Greater Kailash,Delhi,0.233,1.675,9.369,1.371,6.9,,,PlayAll KPS Alaknanda,13.3,0,2
+H-delhi-saket,candidate,Saket,Delhi,0.86,5.161,16.328,2.212,9.1,,,PlayAll NGF Alaknanda,20.1,0,0
+H-delhi-vasant-kunj,candidate,Vasant Kunj,Delhi,1.794,9.405,24.25,2.615,11.1,,,PlayAll NGF Alaknanda,33.5,0,0
+H-gurugram-dlf-phase-1-3,candidate,DLF Phase 1–3,Gurugram,0.523,2.8,12.789,1.465,8.1,,,PlayAll Maurya Palam Vihar,33.2,0,0
+H-gurugram-golf-course-road,candidate,Golf Course Road,Gurugram,0.478,4.055,21.234,2.261,10.4,,,PlayAll Gurgaon 62,25.4,0,0
+H-gurugram-sushant-lok,candidate,Sushant Lok,Gurugram,1.049,7.09,24.502,1.222,11.2,,,PlayAll Gurgaon 62,24.4,0,0
+H-gurugram-sohna-road,candidate,Sohna Road,Gurugram,1.6,11.02,29.71,2.33,12.3,,,PlayAll Gurgaon 62,25.6,0,0
+H-gurugram-golf-course-extension,candidate,Golf Course Extension,Gurugram,0.48,5.036,14.443,1.636,8.6,,,PlayAll Gurgaon 62,14.2,0,1
+H-gurugram-dwarka-expressway,candidate,Dwarka Expressway,Gurugram,2.213,9.6,24.936,2.652,11.3,,,PlayAll Maurya Palam Vihar,24.3,0,0
+H-gurugram-palam-vihar,candidate,Palam Vihar,Gurugram,1.024,6.732,16.144,2.251,9.1,,,PlayAll Maurya Palam Vihar,5.4,1,1
+H-gurugram-new-gurgaon-sec-82-90,candidate,New Gurgaon (Sec 82–90),Gurugram,0.444,3.749,12.056,2.473,7.8,,,PlayAll DIS Dwarka,44.3,0,0
+H-noida-sector-18,candidate,Sector 18,Noida,0.351,3.74,14.239,1.546,8.5,,,PlayAll MPS Noida 11,18.1,0,0
+H-noida-sector-50-52,candidate,Sector 50–52,Noida,0.413,1.359,6.511,1.664,5.8,,,PlayAll BSIC Noida 46,18.8,0,0
+H-noida-sector-62,candidate,Sector 62,Noida,1.021,5.692,16.214,2.268,9.1,,,PlayAll MPS Noida 11,22.2,0,0
+H-noida-sector-76-78,candidate,Sector 76–78,Noida,0.4,4.069,12.995,1.697,8.1,,,PlayAll Noida 73,24.5,0,0
+H-noida-noida-expressway-sec-137,candidate,Noida Expressway (Sec 137),Noida,0.05,0.205,1.364,0.367,2.6,small 15-min area: check pin,,PlayAll Noida 141,18.6,0,0
+H-greater-noida-greater-noida-west,candidate,Greater Noida West,Greater Noida,0.362,2.054,10.587,1.915,7.3,,,PlayAll Gaurcity 1,15.2,0,0
+H-greater-noida-knowledge-park,candidate,Knowledge Park,Greater Noida,0.764,5.182,11.311,2.265,7.6,,,PlayAll SWS Greater Noida,14.2,0,1
+H-greater-noida-alpha-beta-pari-chowk,candidate,Alpha–Beta (Pari Chowk),Greater Noida,0.387,4.127,16.333,1.852,9.1,,,PlayAll Modern School Greater Noida,11.4,0,2
+H-ghaziabad-indirapuram,candidate,Indirapuram,Ghaziabad,0.8,4.792,13.496,2.319,8.3,,,PlayAll JKG Vijay Nagar Ghaziabad,27.2,0,0
+H-ghaziabad-vaishali,candidate,Vaishali,Ghaziabad,0.798,4.734,17.0,2.147,9.3,,,PlayAll MPS Noida 11,27.4,0,0
+H-ghaziabad-raj-nagar-extension,candidate,Raj Nagar Extension,Ghaziabad,0.22,0.828,3.793,1.455,4.4,small 15-min area: check pin,,PlayAll JKG Vijay Nagar Ghaziabad,40.6,0,0
+H-ghaziabad-crossings-republik,candidate,Crossings Republik,Ghaziabad,0.555,3.757,8.875,1.748,6.7,,,PlayAll JKG Vijay Nagar Ghaziabad,18.1,0,0
+H-faridabad-nit-faridabad,candidate,NIT Faridabad,Faridabad,2.025,11.082,28.035,2.444,11.9,,,PlayAll Faridabad 82,23.2,0,0
+H-faridabad-sector-15-16,candidate,Sector 15–16,Faridabad,1.383,6.063,20.866,2.036,10.3,,,PlayAll Faridabad 86,16.2,0,0
+H-faridabad-greater-faridabad-sec-75-89,candidate,Greater Faridabad (Sec 75–89),Faridabad,0.969,6.639,20.197,2.052,10.1,,,PlayAll Faridabad 82,6.5,2,3
+H-faridabad-ballabgarh,candidate,Ballabgarh,Faridabad,0.998,7.222,23.997,2.54,11.1,,,PlayAll Faridabad 86,29.9,0,0
+H-indore-vijay-nagar,candidate,Vijay Nagar,Indore,1.583,10.509,28.51,3.142,12.0,,,,,0,0
+H-indore-palasia,candidate,Palasia,Indore,1.536,10.751,28.159,2.706,12.0,,,,,0,0
+H-indore-rau,candidate,Rau,Indore,1.694,7.891,21.678,2.608,10.5,,,,,0,0
+H-indore-super-corridor,candidate,Super Corridor,Indore,0.44,2.326,6.711,1.997,5.8,,,,,0,0
+H-indore-nipania,candidate,Nipania,Indore,1.85,8.653,20.028,2.462,10.1,,,,,0,0
+H-jaipur-malviya-nagar,candidate,Malviya Nagar,Jaipur,2.698,11.356,27.396,2.841,11.8,,,PlayAll Orbit Mall,30.6,0,0
+H-jaipur-vaishali-nagar,candidate,Vaishali Nagar,Jaipur,3.119,12.437,28.51,3.203,12.0,,,PlayAll Orbit Mall,15.9,0,0
+H-jaipur-mansarovar,candidate,Mansarovar,Jaipur,1.766,10.193,28.326,2.849,12.0,,,PlayAll Orbit Mall,19.8,0,0
+H-jaipur-c-scheme,candidate,C-Scheme,Jaipur,1.148,9.622,28.633,2.763,12.1,,,PlayAll Orbit Mall,14.7,0,1
+H-jaipur-jagatpura,candidate,Jagatpura,Jaipur,1.259,7.697,19.594,2.615,10.0,,,PlayAll Orbit Mall,49.7,0,0
+H-lucknow-gomti-nagar,candidate,Gomti Nagar,Lucknow,0.496,3.58,9.181,2.61,6.8,,,,,0,0
+H-lucknow-hazratganj,candidate,Hazratganj,Lucknow,0.433,4.463,16.917,2.288,9.3,,,,,0,0
+H-lucknow-aliganj,candidate,Aliganj,Lucknow,1.756,10.673,23.952,2.764,11.0,,,,,0,0
+H-lucknow-indira-nagar,candidate,Indira Nagar,Lucknow,0.61,4.508,15.332,3.073,8.8,,,,,0,0
+H-lucknow-sushant-golf-city,candidate,Sushant Golf City,Lucknow,0.642,4.61,11.646,2.601,7.7,,,,,0,0
+H-surat-vesu,candidate,Vesu,Surat,2.581,11.567,26.728,3.305,11.7,,,,,0,0
+H-surat-adajan,candidate,Adajan,Surat,1.72,10.036,24.033,3.206,11.1,,,,,0,0
+H-surat-piplod,candidate,Piplod,Surat,2.183,9.393,22.696,2.093,10.8,,,,,0,0
+H-surat-varachha,candidate,Varachha,Surat,2.363,11.315,31.157,3.247,12.6,,,,,0,0
+H-surat-pal,candidate,Pal,Surat,2.087,9.866,22.203,2.332,10.6,,,,,0,0
+H-kochi-kakkanad,candidate,Kakkanad,Kochi,2.712,13.953,35.136,3.014,13.4,,,,,0,0
+H-kochi-edappally,candidate,Edappally,Kochi,2.806,16.054,44.254,2.837,15.0,,,,,0,0
+H-kochi-kadavanthra,candidate,Kadavanthra,Kochi,3.592,14.324,28.667,3.166,12.1,,,,,0,0
+H-kochi-vyttila,candidate,Vyttila,Kochi,2.907,15.116,46.511,2.579,15.4,,,,,0,0
+H-kochi-kaloor,candidate,Kaloor,Kochi,0.253,2.575,12.594,2.55,8.0,,,,,0,0
+H-nagpur-dharampeth,candidate,Dharampeth,Nagpur,1.674,10.583,27.346,2.833,11.8,,,,,0,0
+H-nagpur-manish-nagar,candidate,Manish Nagar,Nagpur,1.079,4.287,11.284,2.312,7.6,,,,,0,0
+H-nagpur-wardhaman-nagar,candidate,Wardhaman Nagar,Nagpur,1.804,10.325,24.514,2.943,11.2,,,,,0,0
+H-nagpur-trimurti-nagar,candidate,Trimurti Nagar,Nagpur,0.213,2.627,10.948,0.94,7.5,,,,,0,0
+H-nagpur-besa,candidate,Besa,Nagpur,0.572,2.424,6.68,1.17,5.8,,,,,0,0
+H-coimbatore-rs-puram,candidate,RS Puram,Coimbatore,0.545,5.055,17.78,2.859,9.5,,,PlayAll Hindusthan College Coimbatore,35.9,0,0
+H-coimbatore-peelamedu,candidate,Peelamedu,Coimbatore,0.216,2.216,8.837,0.818,6.7,,,PlayAll Hindusthan College Coimbatore,19.4,0,0
+H-coimbatore-saravanampatti,candidate,Saravanampatti,Coimbatore,0.554,3.895,14.512,1.951,8.6,,,PlayAll Hindusthan College Coimbatore,50.7,0,0
+H-coimbatore-race-course,candidate,Race Course,Coimbatore,0.31,2.964,10.001,1.634,7.1,,,PlayAll Hindusthan College Coimbatore,24.8,0,0
+H-coimbatore-vadavalli,candidate,Vadavalli,Coimbatore,0.882,5.955,17.395,2.77,9.4,,,PlayAll Hindusthan College Coimbatore,51.1,0,0
+H-bhubaneswar-patia,candidate,Patia,Bhubaneswar,1.723,8.137,17.906,2.8,9.5,,,,,0,0
+H-bhubaneswar-saheed-nagar,candidate,Saheed Nagar,Bhubaneswar,1.17,5.789,16.412,2.867,9.1,,,,,0,0
+H-bhubaneswar-khandagiri,candidate,Khandagiri,Bhubaneswar,0.583,3.435,12.18,2.072,7.9,,,,,0,0
+H-bhubaneswar-chandrasekharpur,candidate,Chandrasekharpur,Bhubaneswar,0.808,4.425,13.29,2.243,8.2,,,,,0,0
+H-chandigarh-sector-17,candidate,Sector 17,Chandigarh,0.758,13.394,42.088,2.231,14.6,,,,,0,0
+H-chandigarh-sector-35,candidate,Sector 35,Chandigarh,1.878,19.565,56.685,2.471,17.0,,,,,0,0
+H-chandigarh-manimajra,candidate,Manimajra,Chandigarh,1.986,9.935,27.031,1.765,11.7,,,,,0,0
+H-chandigarh-industrial-area-ph-1,candidate,Industrial Area Ph-1,Chandigarh,1.339,12.535,42.796,1.827,14.8,,,,,0,0
+H-visakhapatnam-mvp-colony,candidate,MVP Colony,Visakhapatnam,2.97,9.668,24.245,2.629,11.1,,,,,0,0
+H-visakhapatnam-madhurawada,candidate,Madhurawada,Visakhapatnam,1.244,7.348,18.827,2.447,9.8,,,,,0,0
+H-visakhapatnam-gajuwaka,candidate,Gajuwaka,Visakhapatnam,1.183,6.051,18.354,1.83,9.7,,,,,0,0
+H-visakhapatnam-dwaraka-nagar,candidate,Dwaraka Nagar,Visakhapatnam,2.539,11.684,25.767,3.046,11.5,,,,,0,0
+H-visakhapatnam-rushikonda,candidate,Rushikonda,Visakhapatnam,0.691,2.881,9.295,1.258,6.9,,,,,0,0
+H-nashik-college-road,candidate,College Road,Nashik,1.435,9.265,22.679,2.485,10.7,,,,,0,0
+H-nashik-indira-nagar,candidate,Indira Nagar,Nashik,1.881,7.721,19.746,2.75,10.0,,,,,0,0
+H-nashik-nashik-road,candidate,Nashik Road,Nashik,1.74,8.991,23.559,2.342,11.0,,,,,0,0
+H-nashik-pathardi-phata,candidate,Pathardi Phata,Nashik,0.876,5.698,14.902,1.78,8.7,,,,,0,0
+H-madurai-anna-nagar,candidate,Anna Nagar,Madurai,1.991,10.242,29.269,2.482,12.2,,,,,0,0
+H-madurai-tallakulam,candidate,Tallakulam,Madurai,0.927,6.455,19.087,2.874,9.9,,,,,0,0
+H-madurai-ss-colony,candidate,SS Colony,Madurai,0.067,1.467,9.168,0.977,6.8,,,,,0,0
+H-madurai-thiruparankundram,candidate,Thiruparankundram,Madurai,0.68,5.482,15.415,1.447,8.9,,,,,0,0
+H-mysuru-vijayanagar,candidate,Vijayanagar,Mysuru,0.778,4.98,16.58,2.653,9.2,,,,,0,0
+H-mysuru-kuvempunagar,candidate,Kuvempunagar,Mysuru,0.401,3.886,14.636,3.324,8.6,,,,,0,0
+H-mysuru-gokulam,candidate,Gokulam,Mysuru,0.649,4.759,16.927,2.353,9.3,,,,,0,0
+H-mysuru-hebbal,candidate,Hebbal,Mysuru,0.421,3.694,11.53,2.784,7.7,,,,,0,0
+H-dehradun-rajpur-road,candidate,Rajpur Road,Dehradun,0.791,4.66,14.546,1.722,8.6,,,,,0,0
+H-dehradun-ballupur,candidate,Ballupur,Dehradun,0.837,5.785,17.625,2.094,9.5,,,,,0,0
+H-dehradun-prem-nagar,candidate,Prem Nagar,Dehradun,0.075,1.444,6.402,0.603,5.7,,,,,0,0
+H-dehradun-clement-town,candidate,Clement Town,Dehradun,1.54,6.486,16.19,2.193,9.1,,,,,0,0
+Z-delhi-1,zone,Chanakya Place I (zone 1),Delhi,0.639,5.386,16.541,3.166,9.2,,,PlayAll MCL Hari Nagar,18.0,0,0
+Z-delhi-2,zone,Nawada (zone 2),Delhi,0.42,3.508,14.523,2.7,8.6,,,PlayAll SVIS Dwarka,20.4,0,0
+Z-delhi-3,zone,Subzi Mandi (zone 3),Delhi,0.296,1.646,7.646,1.922,6.2,,,PlayAll MPS Noida 11,27.1,0,0
+Z-delhi-4,zone,Block C-4 Yamuna Vihar (zone 4),Delhi,1.053,7.367,19.934,3.189,10.1,,,PlayAll NVM Dilshad Garden,17.7,0,0
+Z-ghaziabad-1,zone,Rameshwar Park (zone 1),Ghaziabad,0.557,3.571,12.705,2.71,8.0,,,PlayAll NVM Dilshad Garden,31.4,0,0
+Z-ghaziabad-2,zone,Vasundhara (zone 2),Ghaziabad,0.136,1.723,7.496,1.437,6.2,,,PlayAll MPS Noida 11,30.2,0,0
+Z-delhi-5,zone,Shahdara North (zone 5),Delhi,1.078,5.405,14.012,2.931,8.4,,,PlayAll NVM Dilshad Garden,27.5,0,0
+Z-ghaziabad-3,zone,Shyam Enclave (zone 3),Ghaziabad,0.864,5.469,18.928,2.86,9.8,,,PlayAll NVM Dilshad Garden,17.0,0,0
+Z-ghaziabad-4,zone,Seemant Vihar (zone 4),Ghaziabad,0.236,2.757,13.342,0.568,8.2,,,PlayAll MPS Noida 11,25.9,0,0
+Z-ghaziabad-5,zone,Kavi Nagar (zone 5),Ghaziabad,0.405,3.124,13.749,1.905,8.4,,,PlayAll JKG Vijay Nagar Ghaziabad,23.4,0,0
+Z-noida-1,zone,Sector 62 (zone 1),Noida,0.585,4.951,14.298,2.195,8.5,,,PlayAll MPS Noida 11,19.3,0,0
+Z-noida-2,zone,Chilla (zone 2),Noida,1.371,7.436,19.279,2.571,9.9,,,PlayAll MPS Noida 11,10.9,0,1
+Z-noida-3,zone,Yaqubpur (zone 3),Noida,0.85,4.341,15.22,2.24,8.8,,,PlayAll Noida 141,18.4,0,0
+Z-noida-4,zone,"Grid 13,25 (zone 4)",Noida,0.726,4.698,16.459,0.951,9.2,,,PlayAll BSIC Noida 46,24.4,0,0
+Z-noida-5,zone,Noida City Centre (zone 5),Noida,0.515,4.087,12.143,2.333,7.9,,,PlayAll BSIC Noida 46,13.6,0,1
+Z-greater-noida-1,zone,Sector 42 Sigma 1 (zone 1),Greater Noida,0.233,1.852,9.561,1.528,7.0,,,PlayAll SWS Greater Noida,23.0,0,0
+Z-gurugram-1,zone,Sector 7 (zone 1),Gurugram,1.262,8.514,21.7,2.791,10.5,,,PlayAll Maurya Palam Vihar,21.8,0,0
+Z-greater-noida-2,zone,Surajpur (zone 2),Greater Noida,0.393,3.376,11.337,1.879,7.6,,,PlayAll Modern School Greater Noida,29.0,0,0
+Z-gurugram-2,zone,Udyog Vihar Phase V (zone 2),Gurugram,0.586,4.2,13.071,1.519,8.2,,,PlayAll Maurya Palam Vihar,18.7,0,0
+Z-greater-noida-3,zone,"Grid 17,29 (zone 3)",Greater Noida,0.184,0.853,3.504,1.32,4.2,small 15-min area: check pin,,PlayAll Gaurcity 1,28.0,0,0
+Z-greater-noida-4,zone,JP Greens (zone 4),Greater Noida,0.8,6.064,24.899,1.766,11.3,,,PlayAll SWS Greater Noida,11.8,0,2
+Z-gurugram-3,zone,Laburnum (zone 3),Gurugram,0.764,6.037,19.162,1.304,9.9,,,PlayAll Gurgaon 62,26.5,0,0
+Z-gurugram-4,zone,Sector 46 (zone 4),Gurugram,0.777,5.375,21.682,1.909,10.5,,,PlayAll Gurgaon 62,25.4,0,0
+Z-greater-noida-5,zone,Kakrala (zone 5),Greater Noida,0.381,1.118,2.03,1.559,3.2,small 15-min area: check pin,,PlayAll Bisrakh Greater Noida,38.8,0,0
+Z-gurugram-5,zone,Sector 110 (zone 5),Gurugram,0.868,5.51,16.686,2.016,9.2,,,PlayAll Maurya Palam Vihar,17.8,0,0
+Z-faridabad-1,zone,New Industrial Township (zone 1),Faridabad,0.918,5.39,17.256,2.15,9.4,,,PlayAll Faridabad 82,26.2,0,0
+Z-faridabad-2,zone,"Grid 11,26 (zone 2)",Faridabad,1.443,5.437,11.385,1.989,7.6,,,PlayAll Faridabad 86,33.6,0,0
+Z-faridabad-3,zone,Old Faridabad (zone 3),Faridabad,0.906,5.492,16.029,1.868,9.0,,,PlayAll Faridabad 86,16.9,0,0
+Z-faridabad-4,zone,Surajkund (zone 4),Faridabad,1.178,5.45,16.398,2.095,9.1,,,PlayAll NGF Alaknanda,21.9,0,0
+Z-faridabad-5,zone,"Grid 3,25 (zone 5)",Faridabad,1.986,8.522,20.519,2.285,10.2,,,PlayAll Faridabad 86,24.4,0,0

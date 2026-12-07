@@ -1,0 +1,32 @@
+{
+  "generated_utc": "2026-11-28T08:05:48+00:00",
+  "rows": 30,
+  "columns": [
+    "zone_rank",
+    "city_rank",
+    "loc_id",
+    "zone_name",
+    "city",
+    "lat",
+    "lon",
+    "demand_score",
+    "recommendation",
+    "members",
+    "members_mean_score",
+    "pop_0_2km",
+    "pop_2_4km",
+    "pop_4_6km",
+    "booked_share",
+    "courts_used",
+    "market_src",
+    "nearest_venue",
+    "nearest_venue_min",
+    "overlap_index",
+    "nearest_listed",
+    "nearest_listed_km",
+    "listed_match"
+  ],
+  "pipeline": "discovery zones",
+  "zone_sep_km": 3.0,
+  "zones_per_city": 5
+}

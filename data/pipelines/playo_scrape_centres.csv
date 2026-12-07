@@ -1,0 +1,95 @@
+loc_id,name,city,lat,lon,playo_coverage_car15
+H-bhubaneswar-chandrasekharpur,Chandrasekharpur,Bhubaneswar,20.325,85.815,0.0
+H-bhubaneswar-khandagiri,Khandagiri,Bhubaneswar,20.258,85.78,0.0
+H-bhubaneswar-patia,Patia,Bhubaneswar,20.354,85.819,0.0
+H-bhubaneswar-saheed-nagar,Saheed Nagar,Bhubaneswar,20.29,85.845,0.0
+H-chandigarh-industrial-area-ph-1,Industrial Area Ph-1,Chandigarh,30.704,76.802,0.0
+H-chandigarh-manimajra,Manimajra,Chandigarh,30.727,76.833,0.0
+H-chandigarh-sector-17,Sector 17,Chandigarh,30.741,76.782,0.0
+H-chandigarh-sector-35,Sector 35,Chandigarh,30.723,76.76,0.0
+H-coimbatore-rs-puram,RS Puram,Coimbatore,11.007,76.95,0.53
+H-coimbatore-saravanampatti,Saravanampatti,Coimbatore,11.079,76.999,0.06
+H-coimbatore-vadavalli,Vadavalli,Coimbatore,11.024,76.903,0.0
+H-dehradun-ballupur,Ballupur,Dehradun,30.335,78.01,0.0
+H-dehradun-clement-town,Clement Town,Dehradun,30.269,78.009,0.0
+H-dehradun-prem-nagar,Prem Nagar,Dehradun,30.338,77.96,0.0
+H-dehradun-rajpur-road,Rajpur Road,Dehradun,30.345,78.06,0.0
+Z-delhi-4,Block C-4 Yamuna Vihar (zone 4),Delhi,28.68888,77.280882,0.88
+H-delhi-laxmi-nagar,Laxmi Nagar,Delhi,28.631,77.277,0.25
+H-delhi-mayur-vihar-ph-1,Mayur Vihar Ph-1,Delhi,28.604,77.294,0.78
+H-delhi-north-campus,North Campus,Delhi,28.684,77.206,0.56
+H-delhi-punjabi-bagh,Punjabi Bagh,Delhi,28.668,77.131,0.89
+H-delhi-saket,Saket,Delhi,28.5245,77.2066,0.74
+Z-delhi-5,Shahdara North (zone 5),Delhi,28.725055,77.280882,0.44
+H-delhi-vasant-kunj,Vasant Kunj,Delhi,28.52,77.159,0.01
+H-faridabad-ballabgarh,Ballabgarh,Faridabad,28.341,77.32,0.07
+Z-faridabad-2,"Grid 11,26 (zone 2)",Faridabad,28.508005,77.342271,0.39
+Z-faridabad-5,"Grid 3,25 (zone 5)",Faridabad,28.363306,77.321808,0.55
+H-faridabad-nit-faridabad,NIT Faridabad,Faridabad,28.39,77.3,0.56
+Z-faridabad-1,New Industrial Township (zone 1),Faridabad,28.399481,77.301345,0.69
+Z-faridabad-3,Old Faridabad (zone 3),Faridabad,28.435656,77.321808,0.8
+Z-faridabad-4,Surajkund (zone 4),Faridabad,28.489918,77.280882,0.54
+H-ghaziabad-indirapuram,Indirapuram,Ghaziabad,28.6415,77.3712,0.54
+H-ghaziabad-raj-nagar-extension,Raj Nagar Extension,Ghaziabad,28.7,77.43,0.0
+Z-ghaziabad-1,Rameshwar Park (zone 1),Ghaziabad,28.743142,77.280882,0.1
+Z-ghaziabad-4,Seemant Vihar (zone 4),Ghaziabad,28.652705,77.321808,0.81
+Z-ghaziabad-3,Shyam Enclave (zone 3),Ghaziabad,28.68888,77.342271,0.84
+H-ghaziabad-vaishali,Vaishali,Ghaziabad,28.645,77.34,0.68
+Z-ghaziabad-2,Vasundhara (zone 2),Ghaziabad,28.634618,77.362734,0.62
+Z-greater-noida-2,Surajpur (zone 2),Greater Noida,28.508005,77.46505,0.55
+H-gurugram-dlf-phase-1-3,DLF Phase 1–3,Gurugram,28.49,77.093,0.16
+H-gurugram-dwarka-expressway,Dwarka Expressway,Gurugram,28.497,76.995,0.64
+H-gurugram-golf-course-road,Golf Course Road,Gurugram,28.45,77.099,0.35
+Z-gurugram-3,Laburnum (zone 3),Gurugram,28.471831,77.076251,0.31
+H-gurugram-new-gurgaon-sec-82-90,New Gurgaon (Sec 82–90),Gurugram,28.395,76.958,0.0
+Z-gurugram-4,Sector 46 (zone 4),Gurugram,28.435656,77.055788,0.52
+Z-gurugram-1,Sector 7 (zone 1),Gurugram,28.471831,77.014862,0.4
+H-gurugram-sohna-road,Sohna Road,Gurugram,28.418,77.042,0.64
+H-gurugram-sushant-lok,Sushant Lok,Gurugram,28.463,77.073,0.39
+H-indore-nipania,Nipania,Indore,22.765,75.92,0.0
+H-indore-palasia,Palasia,Indore,22.7244,75.8839,0.0
+H-indore-rau,Rau,Indore,22.637,75.811,0.0
+H-indore-super-corridor,Super Corridor,Indore,22.779,75.839,0.0
+H-indore-vijay-nagar,Vijay Nagar,Indore,22.7533,75.8937,0.0
+H-jaipur-jagatpura,Jagatpura,Jaipur,26.82,75.86,0.0
+H-jaipur-malviya-nagar,Malviya Nagar,Jaipur,26.8549,75.8243,0.08
+H-jaipur-mansarovar,Mansarovar,Jaipur,26.864,75.762,0.34
+H-jaipur-vaishali-nagar,Vaishali Nagar,Jaipur,26.9115,75.7426,0.67
+H-kochi-edappally,Edappally,Kochi,10.0261,76.3083,0.0
+H-kochi-kadavanthra,Kadavanthra,Kochi,9.9667,76.299,0.0
+H-kochi-kakkanad,Kakkanad,Kochi,10.0159,76.3419,0.0
+H-kochi-kaloor,Kaloor,Kochi,9.997,76.299,0.0
+H-kochi-vyttila,Vyttila,Kochi,9.968,76.318,0.0
+H-lucknow-aliganj,Aliganj,Lucknow,26.892,80.942,0.0
+H-lucknow-gomti-nagar,Gomti Nagar,Lucknow,26.856,81.005,0.0
+H-lucknow-hazratganj,Hazratganj,Lucknow,26.85,80.946,0.0
+H-lucknow-indira-nagar,Indira Nagar,Lucknow,26.879,80.997,0.0
+H-lucknow-sushant-golf-city,Sushant Golf City,Lucknow,26.778,81.005,0.0
+H-madurai-anna-nagar,Anna Nagar,Madurai,9.921,78.145,0.0
+H-madurai-ss-colony,SS Colony,Madurai,9.923,78.1,0.0
+H-madurai-tallakulam,Tallakulam,Madurai,9.94,78.13,0.0
+H-madurai-thiruparankundram,Thiruparankundram,Madurai,9.879,78.07,0.0
+H-mysuru-gokulam,Gokulam,Mysuru,12.333,76.634,0.0
+H-mysuru-hebbal,Hebbal,Mysuru,12.35,76.617,0.0
+H-mysuru-kuvempunagar,Kuvempunagar,Mysuru,12.29,76.624,0.0
+H-mysuru-vijayanagar,Vijayanagar,Mysuru,12.327,76.617,0.0
+H-nagpur-besa,Besa,Nagpur,21.07,79.1,0.0
+H-nagpur-dharampeth,Dharampeth,Nagpur,21.14,79.07,0.0
+H-nagpur-manish-nagar,Manish Nagar,Nagpur,21.087,79.071,0.0
+H-nagpur-trimurti-nagar,Trimurti Nagar,Nagpur,21.118,79.05,0.0
+H-nagpur-wardhaman-nagar,Wardhaman Nagar,Nagpur,21.145,79.13,0.0
+H-nashik-college-road,College Road,Nashik,20.004,73.76,0.0
+H-nashik-indira-nagar,Indira Nagar,Nashik,19.978,73.798,0.0
+H-nashik-nashik-road,Nashik Road,Nashik,19.95,73.84,0.0
+H-nashik-pathardi-phata,Pathardi Phata,Nashik,19.943,73.77,0.0
+Z-noida-4,"Grid 13,25 (zone 4)",Noida,28.54418,77.321808,0.89
+H-surat-adajan,Adajan,Surat,21.196,72.793,0.0
+H-surat-pal,Pal,Surat,21.202,72.769,0.0
+H-surat-piplod,Piplod,Surat,21.159,72.771,0.0
+H-surat-varachha,Varachha,Surat,21.21,72.856,0.0
+H-surat-vesu,Vesu,Surat,21.142,72.774,0.0
+H-visakhapatnam-dwaraka-nagar,Dwaraka Nagar,Visakhapatnam,17.728,83.305,0.0
+H-visakhapatnam-gajuwaka,Gajuwaka,Visakhapatnam,17.69,83.21,0.0
+H-visakhapatnam-mvp-colony,MVP Colony,Visakhapatnam,17.741,83.336,0.0
+H-visakhapatnam-madhurawada,Madhurawada,Visakhapatnam,17.821,83.36,0.0
+H-visakhapatnam-rushikonda,Rushikonda,Visakhapatnam,17.782,83.385,0.0

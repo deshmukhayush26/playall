@@ -1,0 +1,34 @@
+{
+  "generated_utc": "2026-11-28T08:07:41+00:00",
+  "rows": 1866,
+  "columns": [
+    "loc_id",
+    "venue_loc_id",
+    "venue",
+    "minutes",
+    "road_km",
+    "line_km"
+  ],
+  "pipeline": "1 drive_time",
+  "engine": "https://valhalla1.openstreetmap.de",
+  "profiles": {
+    "car": [
+      "auto",
+      [
+        5,
+        10,
+        15
+      ]
+    ],
+    "walk": [
+      "pedestrian",
+      [
+        15
+      ]
+    ]
+  },
+  "snap_min_road_class": "residential",
+  "generalize_m": 50,
+  "traffic": "free-flow",
+  "matrix_radius_km": 30.0
+}

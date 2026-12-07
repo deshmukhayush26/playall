@@ -1,0 +1,40 @@
+{
+  "generated_utc": "2026-11-28T07:57:04+00:00",
+  "rows": 32,
+  "columns": [
+    "loc_id",
+    "name",
+    "city",
+    "photos",
+    "photo_ids",
+    "nearest_photo_m",
+    "photo_paths",
+    "street_road_score",
+    "street_visibility_score",
+    "street_access_score",
+    "street_parking_score",
+    "street_activity_score",
+    "street_road_evidence",
+    "street_visibility_evidence",
+    "street_access_evidence",
+    "street_parking_evidence",
+    "street_activity_evidence",
+    "street_red_flags",
+    "street_confidence",
+    "street_model_version",
+    "street_rubric_version",
+    "attribution"
+  ],
+  "pipeline": "5c street_view",
+  "search_m": 300,
+  "max_photos": 3,
+  "rubric": {
+    "road": "Road in front: width (lane / two-lane / wide arterial) and surface condition",
+    "visibility": "Would a venue here be visible from the road (frontage, sight lines, clutter)?",
+    "access": "Entrance access for cars and two-wheelers: gate width, turning room, obstructions",
+    "parking": "Room to park: road shoulders, open plots, existing parking",
+    "activity": "Signs of everyday local demand: housing, schools, shops, people on the street"
+  },
+  "model_requested": "gemini-flash-lite-latest",
+  "licence": "Mapillary CC BY-SA 4.0"
+}

@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-05",
+  "chosen": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
+  "feature_set": "previous 8 location features",
+  "rivals": "Playo + Hudle",
+  "rival_rows": {
+    "playo": 222,
+    "hudle": 5
+  },
+  "label": "forward 30 days (previous label)",
+  "previous_run": {
+    "rho": 0.39,
+    "mae": 13.6,
+    "model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
+    "label": "forward 30 days",
+    "date": "2026-12-04"
+  },
+  "features": {
+    "f_population": {
+      "excel_variable": "Catchment population",
+      "schema_weight": 0.1419
+    },
+    "f_households": {
+      "excel_variable": "Household density",
+      "schema_weight": 0.1135
+    },
+    "f_young": {
+      "excel_variable": "Young population share (14–30)",
+      "schema_weight": 0.1014
+    },
+    "f_working": {
+      "excel_variable": "Working-age population",
+      "schema_weight": 0.0676
+    },
+    "f_unmet": {
+      "excel_variable": "Competitor peak-slot availability (rival booking rate)",
+      "schema_weight": 0.0811
+    },
+    "f_comp_venues": {
+      "excel_variable": "Competitor venue count",
+      "schema_weight": -0.1338
+    },
+    "f_comp_capacity": {
+      "excel_variable": "Competitor court/turf capacity per young resident",
+      "schema_weight": -0.0811
+    },
+    "f_overlap": {
+      "excel_variable": "Existing PlayAll catchment overlap",
+      "schema_weight": -0.1014
+    }
+  },
+  "schema_weight_rule": "tier points (Critical 4, High 3, Medium 2, Low 1) x confidence / 5, signed, sum |w| = 1; venue attributes (host type, age) 0",
+  "predict_candidates_as": {
+    "host_type": "standalone",
+    "venue_age_months": 24.0
+  },
+  "not_scored": {
+    "Drive-time accessibility (High, 4.0)": "defines the catchment (15-min car isochrone) rather than a scored term",
+    "Affluence proxy (High, 3.0)": "schema: 'positive to price ceiling; not necessarily utilization' → price index",
+    "Competitor peak-hour price (High, 3.0)": "price ceiling → price index",
+    "Public transport access (Medium, 4.0)": "not yet measured per isochrone"
+  },
+  "scaling": {
+    "mean": {
+      "f_population": 12.482018082958636,
+      "f_households": 8.364635989358582,
+      "f_young": 0.30781250000000004,
+      "f_working": 0.4768074530962578,
+      "f_unmet": 0.15897019181476418,
+      "f_comp_venues": 2.8493863605750076,
+      "f_comp_capacity": 0.8661699791673191,
+      "f_overlap": 0.18963829963262846
+    },
+    "sd": {
+      "f_population": 0.6330180977414909,
+      "f_households": 0.534916080264598,
+      "f_young": 0.011876204886343469,
+      "f_working": 0.04313295486777065,
+      "f_unmet": 0.19259023743509318,
+      "f_comp_venues": 0.9970816597354962,
+      "f_comp_capacity": 0.7030098988359904,
+      "f_overlap": 0.3704664733404808
+    }
+  },
+  "fitted_coefficients": {
+    "f_population": 0.11381879839305087,
+    "f_households": 0.05769143599028953,
+    "f_young": -0.07085047542654722,
+    "f_working": 0.14945136886712412,
+    "f_unmet": 0.07796746742018165,
+    "f_comp_venues": -0.07071190187872377,
+    "f_comp_capacity": 0.005443974839730248,
+    "f_overlap": -0.058643609838476544
+  },
+  "oos_residual_p10_p90": [
+    -0.1894072551629338,
+    0.17631805002672712
+  ],
+  "summary": [
+    {
+      "label": "forward 30 days (previous label)",
+      "features": "previous 8 location features",
+      "rivals": "Playo",
+      "n": 32,
+      "best model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
+      "rho": 0.394,
+      "ci90": "+0.09 to +0.65",
+      "MAE pts": 13.559,
+      "baseline MAE": 14.954,
+      "city-out rho": 0.31
+    },
+    {
+      "label": "forward 30 days (previous label)",
+      "features": "previous 8 location features",
+      "rivals": "Playo + Hudle",
+      "n": 32,
+      "best model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
+      "rho": 0.419,
+      "ci90": "+0.12 to +0.67",
+      "MAE pts": 13.453,
+      "baseline MAE": 14.954,
+      "city-out rho": 0.347
+    },
+    {
+      "label": "forward 30 days (previous label)",
+      "features": "new: 10 location + host type + age",
+      "rivals": "Playo",
+      "n": 32,
+      "best model": "Ridge, 31 PlayAll venues, shrunk toward the schema weights",
+      "rho": 0.394,
+      "ci90": "+0.07 to +0.66",
+      "MAE pts": 13.083,
+      "baseline MAE": 14.954,
+      "city-out rho": 0.442
+    },
+    {
+      "label": "forward 30 days (previous label)",
+      "features": "new: 10 location + host type + age",
+      "rivals": "Playo + Hudle",
+      "n": 32,
+      "best model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
+      "rho": 0.353,
+      "ci90": "+0.04 to +0.63",
+      "MAE pts": 13.613,
+      "baseline MAE": 14.954,
+      "city-out rho": 0.378
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Extra packages for the data pipelines (pipelines/). The dashboard itself needs only requirements.txt.
+-r requirements.txt
+requests>=2.31
+shapely>=2.0
+pyproj>=3.6
+rasterio>=1.4
+httpx>=0.27

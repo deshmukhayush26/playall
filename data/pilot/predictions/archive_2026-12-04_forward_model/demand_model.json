@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-04",
+  "chosen": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
+  "label": "utilisation (booked / available court-hours, playall.in scrape)",
+  "features": {
+    "f_population": {
+      "excel_variable": "Catchment population",
+      "importance": "High",
+      "confidence": 3.5,
+      "role": "demand",
+      "schema_weight": 0.1727
+    },
+    "f_households": {
+      "excel_variable": "Household density",
+      "importance": "High",
+      "confidence": 2.8,
+      "role": "demand",
+      "schema_weight": 0.1382
+    },
+    "f_young": {
+      "excel_variable": "Young population share (14–30)",
+      "importance": "High",
+      "confidence": 2.5,
+      "role": "demand",
+      "schema_weight": 0.1234
+    },
+    "f_working": {
+      "excel_variable": "Working-age population",
+      "importance": "Medium",
+      "confidence": 2.5,
+      "role": "demand",
+      "schema_weight": 0.0822
+    },
+    "f_unmet": {
+      "excel_variable": "Competitor peak-slot availability (rival booking rate)",
+      "importance": "High",
+      "confidence": 2.0,
+      "role": "demand",
+      "schema_weight": 0.0987
+    },
+    "f_comp_venues": {
+      "excel_variable": "Competitor venue count",
+      "importance": "High",
+      "confidence": 3.3,
+      "role": "competition haircut",
+      "schema_weight": -0.1628
+    },
+    "f_comp_capacity": {
+      "excel_variable": "Competitor court/turf capacity per young resident",
+      "importance": "High",
+      "confidence": 2.0,
+      "role": "competition haircut",
+      "schema_weight": -0.0987
+    },
+    "f_overlap": {
+      "excel_variable": "Existing PlayAll catchment overlap",
+      "importance": "High",
+      "confidence": 2.5,
+      "role": "cannibalisation haircut",
+      "schema_weight": -0.1234
+    }
+  },
+  "schema_weight_rule": "tier points (Critical 4, High 3, Medium 2, Low 1) x confidence / 5, signed, sum |w| = 1",
+  "not_scored": {
+    "Drive-time accessibility (High, 4.0)": "defines the catchment (15-min car isochrone) rather than a scored term",
+    "Affluence proxy (High, 3.0)": "schema: 'positive to price ceiling; not necessarily utilization' → price index",
+    "Competitor peak-hour price (High, 3.0)": "price ceiling → price index",
+    "Schools and colleges (Medium, 3.8)": "only counted for the 32 PlayAll sites; not portable to rivals/candidates",
+    "Offices and co-working (Medium, 2.8)": "only counted for the 32 PlayAll sites; not portable to rivals/candidates",
+    "Public transport access (Medium, 4.0)": "not yet measured per isochrone"
+  },
+  "scaling": {
+    "mean": {
+      "f_population": 12.482018082958636,
+      "f_households": 8.364635989358582,
+      "f_young": 0.30781250000000004,
+      "f_working": 0.4768074530962578,
+      "f_unmet": 0.15897019181476418,
+      "f_comp_venues": 2.8493863605750076,
+      "f_comp_capacity": 0.8661699791673191,
+      "f_overlap": 0.18963829963262846
+    },
+    "sd": {
+      "f_population": 0.6330180977414909,
+      "f_households": 0.534916080264598,
+      "f_young": 0.011876204886343469,
+      "f_working": 0.04313295486777065,
+      "f_unmet": 0.19259023743509318,
+      "f_comp_venues": 0.9970816597354962,
+      "f_comp_capacity": 0.7030098988359904,
+      "f_overlap": 0.3704664733404808
+    }
+  },
+  "fitted_coefficients": {
+    "f_population": 0.11445201708094212,
+    "f_households": 0.05917627497438051,
+    "f_young": -0.0721556635513559,
+    "f_working": 0.1453347173410287,
+    "f_unmet": 0.0810062554227097,
+    "f_comp_venues": -0.07302580468176369,
+    "f_comp_capacity": 0.004832712690161382,
+    "f_overlap": -0.06555799756124919
+  },
+  "oos_residual_p10_p90": [
+    -0.19637919279369992,
+    0.17810365494124833
+  ],
+  "cv": [
+    {
+      "label": "utilisation",
+      "folds": "32 folds (one per venue)",
+      "model": "Baseline: average utilisation (for revenue: capacity only)",
+      "rho_utilisation": NaN,
+      "rho_ci90_low": NaN,
+      "rho_ci90_high": NaN,
+      "mae_util_pts": 14.954,
+      "rho_revenue": 0.747
+    },
+    {
+      "label": "utilisation",
+      "folds": "32 folds (one per venue)",
+      "model": "Baseline: city average",
+      "rho_utilisation": 0.044,
+      "rho_ci90_low": -0.258,
+      "rho_ci90_high": 0.335,
+      "mae_util_pts": 16.195,
+      "rho_revenue": 0.61
+    },
+    {
+      "label": "utilisation",
+      "folds": "32 folds (one per venue)",
+      "model": "Schema scorecard (weights from the Excel, no fitting)",
+      "rho_utilisation": 0.293,
+      "rho_ci90_low": -0.023,
+      "rho_ci90_high": 0.555,
+      "mae_util_pts": 13.908,
+      "rho_revenue": 0.787
+    },
+    {
+      "label": "utilisation",
+      "folds": "32 folds (one per venue)",
+      "model": "Best-match analogs (4 most similar PlayAll venues)",
+      "rho_utilisation": 0.251,
+      "rho_ci90_low": -0.053,
+      "rho_ci90_high": 0.519,
+      "mae_util_pts": 14.494,
+      "rho_revenue": 0.753
+    },
+    {
+      "label": "utilisation",
+      "folds": "32 folds (one per venue)",
+      "model": "Ridge regression, 31 PlayAll venues",
+      "rho_utilisation": 0.26,
+      "rho_ci90_low": -0.058,
+      "rho_ci90_high": 0.541,
+      "mae_util_pts": 15.096,
+      "rho_revenue": 0.712
+    },
+    {
+      "label": "utilisation",
+      "folds": "32 folds (one per venue)",
+      "model": "Ridge, 31 PlayAll venues, shrunk toward the schema weights",
+      "rho_utilisation": 0.314,
+      "rho_ci90_low": -0.008,
+      "rho_ci90_high": 0.585,
+      "mae_util_pts": 13.954,
+      "rho_revenue": 0.768
+    },
+    {
+      "label": "utilisation",
+      "folds": "32 folds (one per venue)",
+      "model": "Ridge regression, 31 PlayAll venues + 222 rivals",
+      "rho_utilisation": 0.315,
+      "rho_ci90_low": -0.017,
+      "rho_ci90_high": 0.622,
+      "mae_util_pts": 14.637,
+      "rho_revenue": 0.75
+    },
+    {
+      "label": "utilisation",
+      "folds": "32 folds (one per venue)",
+      "model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
+      "rho_utilisation": 0.394,
+      "rho_ci90_low": 0.087,
+      "rho_ci90_high": 0.649,
+      "mae_util_pts": 13.56,
+      "rho_revenue": 0.788
+    },
+    {
+      "label": "utilisation",
+      "folds": "leave one city out",
+      "model": "Baseline: average utilisation (for revenue: capacity only)",
+      "rho_utilisation": NaN,
+      "rho_ci90_low": NaN,
+      "rho_ci90_high": NaN,
+      "mae_util_pts": 15.756,
+      "rho_revenue": 0.744
+    },
+    {
+      "label": "utilisation",
+      "folds": "leave one city out",
+      "model": "Baseline: city average",
+      "rho_utilisation": -0.53,
+      "rho_ci90_low": -0.704,
+      "rho_ci90_high": -0.29,
+      "mae_util_pts": 15.756,
+      "rho_revenue": 0.744
+    },
+    {
+      "label": "utilisation",
+      "folds": "leave one city out",
+      "model": "Schema scorecard (weights from the Excel, no fitting)",
+      "rho_utilisation": 0.346,
+      "rho_ci90_low": 0.043,
+      "rho_ci90_high": 0.593,
+      "mae_util_pts": 13.201,
+      "rho_revenue": 0.789
+    },
+    {
+      "label": "utilisation",
+      "folds": "leave one city out",
+      "model": "Best-match analogs (4 most similar PlayAll venues)",
+      "rho_utilisation": 0.354,
+      "rho_ci90_low": 0.042,
+      "rho_ci90_high": 0.61,
+      "mae_util_pts": 13.174,
+      "rho_revenue": 0.777
+    },
+    {
+      "label": "utilisation",
+      "folds": "leave one city out",
+      "model": "Ridge regression, 31 PlayAll venues",
+      "rho_utilisation": 0.316,
+      "rho_ci90_low": -0.026,
+      "rho_ci90_high": 0.591,
+      "mae_util_pts": 13.643,
+      "rho_revenue": 0.789
+    },
+    {
+      "label": "utilisation",
+      "folds": "leave one city out",
+      "model": "Ridge, 31 PlayAll venues, shrunk toward the schema weights",
+      "rho_utilisation": 0.352,
+      "rho_ci90_low": 0.034,
+      "rho_ci90_high": 0.608,
+      "mae_util_pts": 12.781,
+      "rho_revenue": 0.779
+    },
+    {
+      "label": "utilisation",
+      "folds": "leave one city out",
+      "model": "Ridge regression, 31 PlayAll venues + 222 rivals",
+      "rho_utilisation": -0.053,
+      "rho_ci90_low": -0.347,
+      "rho_ci90_high": 0.272,
+      "mae_util_pts": 16.181,
+      "rho_revenue": 0.758
+    },
+    {
+      "label": "utilisation",
+      "folds": "leave one city out",
+      "model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
+      "rho_utilisation": 0.31,
+      "rho_ci90_low": 0.018,
+      "rho_ci90_high": 0.547,
+      "mae_util_pts": 14.49,
+      "rho_revenue": 0.797
+    }
+  ]
+}

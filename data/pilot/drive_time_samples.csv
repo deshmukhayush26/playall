@@ -1,0 +1,1 @@
+sample_id,city,origin_lat,origin_lon,dest_lat,dest_lon,departure_local,weekday,api_source,api_minutes,osrm_minutes,distance_km
