@@ -127,6 +127,11 @@ Run in this order after a new slot scrape (`playall_scraper.py`):
   Scores are always on the 32 PlayAll venues. A challenger replaces production only if it beats both
   its setup's Ridge and the production pick on 32-fold *and* leave-one-city-out rank correlation.
   Extra packages: `pip install -r requirements-pipelines.txt` (scikit-learn, lightgbm, interpret).
+- **Model selector in the dashboard:** `demand_model_options.csv` (each candidate's out-of-fold expected
+  utilisation per venue) and `demand_model_options_meta.csv` (its scores). In *Existing PlayAll venues*,
+  ranked by revenue, the sidebar's "Demand model" box switches the Expected / vs expected / Verdict
+  columns between all 28 candidates; ★ marks production. It does not change the production model,
+  which `choose()` in `demand_model.py` picks.
 
 ## Status: Delhi NCR pilot
 

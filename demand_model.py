@@ -809,6 +809,42 @@ def price_index(reg: pd.DataFrame, pa: pd.DataFrame) -> pd.Series:
     return reg["city"].map(city).fillna(overall)
 
 
+PLAYALL_ONLY = {Scorecard.name, Analogs.name, RidgePlayAll.name, RidgePlayAllPrior.name}   # ignore rival rows
+
+
+def export_options(pa: pd.DataFrame, cv: pd.DataFrame, oofs: dict, bm: pd.DataFrame, bm_oofs: dict,
+                   target: str, prod_key: str) -> None:
+    """Every candidate model's out-of-fold expected utilisation per PlayAll venue, plus its scores, for the
+    dashboard's demand-model selector: demand_model_options.csv (one column per model) and
+    demand_model_options_meta.csv (one row per model)."""
+    wide, meta = pd.DataFrame({"site_id": pa["loc_id"].to_numpy()}), []
+
+    def city_rho(t, r):
+        c = t[(t["label"] == target) & (t["folds"] == "leave one city out") & (t["features"] == r["features"])
+              & (t["rivals"] == r["rivals"]) & (t["model"] == r["model"])]
+        return float(c["rho_utilisation"].iat[0]) if len(c) else np.nan
+
+    def add(r, p, city, spatial, source):
+        key = f"{r['model']} · {r['features']} · rivals {r['rivals']}"
+        wide[key] = np.round(p, 4)
+        meta.append({"key": key, "source": source, "model": r["model"], "features": r["features"],
+                     "rivals": "none (PlayAll venues only)" if r["model"] in PLAYALL_ONLY else r["rivals"],
+                     "lovo_rho": r["rho_utilisation"], "lovo_ci90_low": r["rho_ci90_low"],
+                     "lovo_ci90_high": r["rho_ci90_high"], "lovo_mae_pts": r["mae_util_pts"],
+                     "city_out_rho": city, "spatial_rho": spatial, "production": key == prod_key})
+
+    g = cv[(cv["label"] == target) & (cv["folds"] == FOLDS_MAIN) & ~cv["model"].isin(BASELINES)]
+    for _, r in g.iterrows():
+        add(r, oofs[(target, r["features"], r["rivals"])][1][r["model"]], city_rho(cv, r), np.nan, "grid")
+    sp = bm[bm["folds"] == f"spatial blocks ({N_BLOCKS})"]
+    for _, r in bm[bm["folds"] == FOLDS_MAIN].iterrows():
+        s = sp.loc[(sp["rivals"] == r["rivals"]) & (sp["model"] == r["model"]), "rho_utilisation"]
+        add(r, bm_oofs[(r["rivals"], FOLDS_MAIN)][r["model"]], city_rho(bm, r),
+            float(s.iat[0]) if len(s) else np.nan, "benchmark")
+    wide.to_csv(PRED / "demand_model_options.csv", index=False)
+    pd.DataFrame(meta).round(3).to_csv(PRED / "demand_model_options_meta.csv", index=False)
+
+
 FEATURE_SETS = {"previous 8 location features": FEATURES_PREV,
                 "new: 10 location + host type + age": FEATURES_NEW}
 PREVIOUS_RUN = {"rho": 0.39, "mae": 13.6, "model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
@@ -917,6 +953,7 @@ def main() -> None:
         pa_oof, oof_all = oofs[(main_target, chosen_fs, chosen_rs)]
         oof_c = oof_all[chosen]
         print(f"\n→ KEPT: {chosen} · {chosen_fs} · rivals {chosen_rs} (no challenger met the rule; benchmark logged)")
+    export_options(pa, cv, oofs, bm, bm_oofs, main_target, f"{chosen} · {chosen_fs} · rivals {chosen_rs}")
     final = M().fit(pa, rv, main_target)
     sc = Scorecard().fit(pa, rv, main_target)
     resid = pa_oof[main_target].to_numpy() - oof_c
@@ -998,7 +1035,8 @@ def main() -> None:
     }
     (PRED / "demand_model.json").write_text(json.dumps(model_json, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nWrote demand_model_cv_{stamp}.csv, demand_model_summary_{stamp}.csv, demand_benchmark_{stamp}.csv, "
-          f"revenue_ranking_{stamp}.csv, demand_model.json, data/features/demand_prediction.csv")
+          f"revenue_ranking_{stamp}.csv, demand_model.json, data/features/demand_prediction.csv, "
+          f"demand_model_options.csv + _meta.csv (dashboard model selector)")
 
 
 if __name__ == "__main__":

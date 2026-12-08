@@ -2213,6 +2213,10 @@ RANK_BY = {"revenue": "Revenue (booked ₹, playall.in scrape)", "location": "Lo
            "volume": "Volume (modelled revenue)"}
 VENUE_PERF = Path(__file__).parent / "data" / "features" / "venue_performance.csv"
 VENUE_PERF_HIST = Path(__file__).parent / "data" / "features" / "venue_performance_hist.csv"
+# Every candidate demand model's out-of-fold expectation per venue (demand_model.py → export_options)
+DM_OPTIONS = sm.PRED_DIR / "demand_model_options.csv"
+DM_OPTIONS_META = sm.PRED_DIR / "demand_model_options_meta.csv"
+DM_VERDICT_PTS = 15            # demand_model.VERDICT_PTS: gaps smaller than this are within the model's error
 STABILITY_DRAWS = 500
 RANK_BAND_COLORS = [("Top third", REC_COLORS["High Priority"]), ("Middle third", REC_COLORS["Watchlist"]),
                     ("Bottom third", REC_COLORS["Low Priority"])]
@@ -2278,6 +2282,83 @@ def load_revenue(sig: tuple) -> pd.DataFrame | None:
     return v[[c for c in keep if c in v.columns]]
 
 
+@st.cache_data
+def load_model_options(sig: tuple) -> tuple[pd.DataFrame, pd.DataFrame] | None:
+    """(one row per candidate demand model with its out-of-sample scores, production first then by 32-fold rho;
+    expected utilisation per venue, one column per model, indexed by numeric site_id)."""
+    if not (DM_OPTIONS.exists() and DM_OPTIONS_META.exists()):
+        return None
+    meta = pd.read_csv(DM_OPTIONS_META)
+    meta["production"] = meta["production"].astype(str).str.lower().eq("true")
+    meta = meta.sort_values(["production", "lovo_rho"], ascending=False).reset_index(drop=True)
+    wide = pd.read_csv(DM_OPTIONS)
+    wide = wide[wide["site_id"].notna()].assign(site_id=lambda d: d["site_id"].str[1:].astype(int)).set_index("site_id")
+    return meta, wide
+
+
+def _dm_label(r: pd.Series) -> str:
+    return (f"{'★ ' if r['production'] else ''}ρ {r['lovo_rho']:+.2f} · {r['model']} · {r['features']}"
+            f" · rivals {r['rivals']}")
+
+
+def apply_demand_model(sub: pd.DataFrame, dm: tuple[pd.DataFrame, pd.DataFrame], key: str) -> pd.DataFrame:
+    """Swap the Expected / vs expected / Verdict columns to another candidate model's out-of-fold
+    expectation. The production model's values come straight from revenue_ranking_*.csv."""
+    meta, wide = dm
+    if key not in wide or meta.loc[meta["key"] == key, "production"].any():
+        return sub
+    sub = sub.copy()
+    exp = sub["site_id"].map(wide[key])
+    gap = ((sub["utilisation"] - exp) * 100).round(1)
+    sub["expected_utilisation_oos"] = exp
+    sub["utilisation_vs_expected_pts"] = gap
+    sub["verdict"] = np.select(
+        [sub["verdict"].eq("not trading yet"), exp.isna(), gap >= DM_VERDICT_PTS, gap <= -DM_VERDICT_PTS],
+        ["not trading yet", "no location model / no steady-state label", "well above its location",
+         "well below its location"], "within model error of its location")
+    return sub
+
+
+def render_dm_choice(q: dict) -> None:
+    """Which demand model fills the Expected / Verdict columns, its scores, and the full comparison."""
+    meta = q.get("dm_meta")
+    if meta is None or not q.get("dm_key"):
+        return
+    r = meta.set_index("key").loc[q["dm_key"]]
+    sp = "" if pd.isna(r["spatial_rho"]) else f" · spatial blocks ρ {r['spatial_rho']:+.2f}"
+    st.caption(f"**Expected / vs expected / Verdict** columns: {r['model']} · {r['features']} · rivals {r['rivals']}"
+               f"{' (**production model**)' if r['production'] else ' (not the production model)'}. "
+               f"Out of sample: 32-fold ρ {r['lovo_rho']:+.2f} (90% CI {r['lovo_ci90_low']:+.2f} to "
+               f"{r['lovo_ci90_high']:+.2f}) · error {r['lovo_mae_pts']:.1f} pts · leave-one-city-out ρ "
+               f"{r['city_out_rho']:+.2f}{sp}. ρ is the rank correlation between expected and actual utilisation: "
+               "+1 = same order, 0 = no relation.")
+    with st.expander(f"Compare all {len(meta)} demand models"):
+        st.dataframe(meta[["production", "lovo_rho", "lovo_ci90_low", "lovo_ci90_high", "lovo_mae_pts",
+                           "city_out_rho", "spatial_rho", "model", "features", "rivals", "source"]],
+                     hide_index=True, width="stretch", column_config={
+                         "production": st.column_config.CheckboxColumn("Prod."),
+                         "lovo_rho": st.column_config.NumberColumn(
+                             "32-fold ρ", format="%+.2f", help="Rank correlation, each venue predicted by a model "
+                                                                "that never saw it. Higher is better."),
+                         "lovo_ci90_low": st.column_config.NumberColumn("CI low", format="%+.2f"),
+                         "lovo_ci90_high": st.column_config.NumberColumn("CI high", format="%+.2f"),
+                         "lovo_mae_pts": st.column_config.NumberColumn(
+                             "Error (pts)", format="%.1f", help="Mean absolute error in utilisation points. "
+                                                                 "Predicting the average for every venue: 15.0."),
+                         "city_out_rho": st.column_config.NumberColumn(
+                             "City-out ρ", format="%+.2f", help="Each city predicted by a model trained on the others."),
+                         "spatial_rho": st.column_config.NumberColumn(
+                             "Spatial ρ", format="%+.2f", help="15 map blocks held out in turn (benchmark models only)."),
+                         "model": "Model", "features": "Features", "rivals": "Rival venues in training",
+                         "source": st.column_config.TextColumn("Run", help="grid: the selection grid · benchmark: "
+                                                                          "Ridge vs LightGBM / EBM run"),
+                     })
+        st.caption("Picking a model here changes this table only. The production model (★) is chosen by "
+                   "choose() in demand_model.py and writes demand_prediction.csv and revenue_ranking_*.csv. "
+                   "With 32 venues, differences in ρ below about 0.05 are noise, and picking the top scorer "
+                   "out of many overstates how well it will do on new venues.")
+
+
 def _short(venue: str) -> str:
     return venue.removeprefix("PlayAll ").strip()
 
@@ -2323,6 +2404,20 @@ def existing_sidebar(mkt: dict) -> dict:
                             "the model's revenue estimate before any bookings were seen.")
     sel = sb.multiselect("Cities in the ranking", cities, key="ex_cities", placeholder="All cities",
                          help="Venues are ranked against each other within this selection.")
+    dm = load_model_options(_files_sig([DM_OPTIONS, DM_OPTIONS_META]))
+    dm_key = None
+    if dm is not None and rank_by == "revenue":
+        keys = dm[0]["key"].tolist()
+        if st.session_state.get("ex_demand_model") not in keys:
+            kept = st.session_state.get("_keep_ex_demand_model")
+            st.session_state["ex_demand_model"] = kept if kept in keys else keys[0]
+        labels = {r["key"]: _dm_label(r) for _, r in dm[0].iterrows()}
+        dm_key = sb.selectbox("Demand model (Expected and Verdict columns)", keys, key="ex_demand_model",
+                              format_func=labels.get,
+                              help="★ = production model. ρ = rank correlation between each venue's expected and "
+                                   "actual utilisation, predicted without seeing that venue (higher is better). "
+                                   "Changes the Expected, vs expected and Verdict columns only.")
+        st.session_state["_keep_ex_demand_model"] = dm_key
 
     sb.subheader("Signal weights")
     raw = {}
@@ -2370,7 +2465,8 @@ def existing_sidebar(mkt: dict) -> dict:
     _ex_remember()
     return dict(rank_by=rank_by, cities=sel, raw=raw, weights=weights, catch_min=catch_min, radius=radius,
                 ignore_poi=ignore_poi, booking_city=booking_city, focus=focus, basemap=basemap,
-                show_iso=show_iso, show_rivals=show_rivals)
+                show_iso=show_iso, show_rivals=show_rivals, dm_key=dm_key,
+                dm_meta=dm[0] if dm is not None else None, dm=dm)
 
 
 def rank_stability(sub: pd.DataFrame, weights: dict, rank_by: str,
@@ -2496,6 +2592,8 @@ def render_ex_ranking(sub: pd.DataFrame, q: dict, frozen_name: str | None) -> No
     hist = t.get("revenue_basis", pd.Series(dtype=str)).eq("history").any()
     basis = ("last 12 months of past bookings, counted from 3 months after the venue's first booking "
              "(playall.in history)" if hist else "next 30 days (playall.in forward scrape)")
+    if q["rank_by"] == "revenue":
+        render_dm_choice(q)
     st.dataframe(t[cols], hide_index=True, width="stretch", height=min(38 + 35 * len(t), 760), column_config={
         rank_col: st.column_config.NumberColumn("Rank", format="%d"),
         "vs_frozen": st.column_config.TextColumn(
@@ -2844,6 +2942,8 @@ def render_existing_section() -> None:
         sub = sub.merge(rev, on="site_id", how="left")
         sub["rank_revenue"] = sub["booked_inr_month"].rank(ascending=False, method="min",
                                                            na_option="bottom").astype(int)
+        if q["dm_key"] and "verdict" in sub:
+            sub = apply_demand_model(sub, q["dm"], q["dm_key"])
     elif q["rank_by"] == "revenue":
         st.warning("No scraped revenue yet (run revenue.py). Ranking by volume instead.")
         q["rank_by"] = "volume"
