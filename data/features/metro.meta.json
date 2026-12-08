@@ -1,0 +1,13 @@
+{
+  "generated_utc": "2026-12-08T01:06:24+00:00",
+  "rows": 926,
+  "columns": [
+    "loc_id",
+    "metro_km",
+    "metro_station"
+  ],
+  "pipeline": "metro",
+  "stations": 600,
+  "cap_km": 20.0,
+  "tags": "railway=station + station=subway|light_rail|monorail, subway=yes, network~Metro"
+}

@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-04T19:14:44+00:00",
-  "rows": 5,
+  "generated_utc": "2026-12-07T20:33:04+00:00",
+  "rows": 542,
   "columns": [
     "loc_id",
     "avg_household_size",
@@ -59,8 +59,8 @@
     "res_m3_per_cap_car15"
   ],
   "pipeline": "rivals --source hudle",
-  "rivals": 5,
-  "with_features": 5,
+  "rivals": 542,
+  "with_features": 542,
   "label": "Hudle booked / offered hours, last 28 completed days (scrape_hudle.py)",
   "self_exclusion": "Playo listings within 200 m",
   "isochrones": "Valhalla auto [5, 10, 15] min (https://valhalla1.openstreetmap.de), snap residential"

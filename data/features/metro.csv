@@ -1,0 +1,927 @@
+loc_id,metro_km,metro_station
+S01,1.694,Koyambedu
+S02,20.0,
+S03,1.845,Rithala
+S04,0.61,North Pitampura - Prashant Vihar
+S05,0.874,Dwarka Sector 8
+S06,1.033,Azadpur (Yellow Line)
+S07,0.904,Deepali Chowk
+S08,1.886,Greater Kailash
+S09,0.438,Samaypur Badli
+S10,1.408,Tilak Nagar
+S11,2.421,Nehru Enclave
+S12,1.388,Jhilmil
+S13,0.454,South Extension
+S14,0.413,Dwarka Sector 12
+S15,4.314,Bata Chowk
+S16,2.673,Old Faridabad
+S17,4.385,Badhkal Mor
+S18,3.118,Shaheed Sthal (New Bus Adda)
+S19,5.722,Noida Sector 81
+S20,5.087,Noida Sector 62
+S21,0.278,Delta 1
+S22,1.182,Knowledge Park II
+S23,2.149,Sector 55–56
+S24,4.655,Yashobhoomi Dwarka Sector 25
+S25,0.053,Civil Lines
+S26,2.438,Noida Sector 101
+S27,2.943,Noida Sector 15
+S28,2.376,NSEZ
+S29,0.644,Noida Sector 142
+S30,0.465,Noida Sector 51
+S31,1.19,Noida Sector 34
+S32,20.0,
+H-delhi-dwarka,0.049,Dwarka Sector 10
+H-delhi-janakpuri,0.733,Dabri Mor - Janakpuri South
+H-delhi-punjabi-bagh,0.784,Shivaji Park
+H-delhi-rohini,0.35,Rohini West
+H-delhi-pitampura,0.59,Madhuban Chowk
+H-delhi-north-campus,1.498,Vishwa Vidyalaya
+H-delhi-laxmi-nagar,0.068,Laxmi Nagar
+H-delhi-mayur-vihar-ph-1,0.302,Mayur Vihar - I (Pink Line)
+H-delhi-lajpat-nagar,0.153,Lajpat Nagar (Pink Line)
+H-delhi-greater-kailash,0.112,Greater Kailash
+H-delhi-saket,0.537,Malviya Nagar
+H-delhi-vasant-kunj,2.15,Chhatarpur
+H-gurugram-dlf-phase-1-3,0.271,DLF Phase 2
+H-gurugram-golf-course-road,0.421,Sector 53/54 Metro Station
+H-gurugram-sushant-lok,0.408,Millennium City Centre Gurugram
+H-gurugram-sohna-road,5.488,Millennium City Centre Gurugram
+H-gurugram-golf-course-extension,0.406,Sector 55–56
+H-gurugram-dwarka-expressway,7.745,Yashobhoomi Dwarka Sector 25
+H-gurugram-palam-vihar,4.803,IFFCO Chowk
+H-gurugram-new-gurgaon-sec-82-90,13.3,Millennium City Centre Gurugram
+H-noida-sector-18,0.503,Noida Sector 18
+H-noida-sector-50-52,1.046,Noida City Centre
+H-noida-sector-62,0.986,Noida Electronic City
+H-noida-sector-76-78,0.776,Noida Sector 76
+H-noida-noida-expressway-sec-137,0.249,Noida Sector 137
+H-greater-noida-greater-noida-west,5.603,Noida Sector 59
+H-greater-noida-knowledge-park,1.964,Knowledge Park II
+H-greater-noida-alpha-beta-pari-chowk,0.291,Alpha 1
+H-ghaziabad-indirapuram,1.518,Noida Electronic City
+H-ghaziabad-vaishali,0.521,Vaishali
+H-ghaziabad-raj-nagar-extension,1.537,Guldhar
+H-ghaziabad-crossings-republik,5.056,Shaheed Sthal (New Bus Adda)
+H-faridabad-nit-faridabad,1.389,Bata Chowk
+H-faridabad-sector-15-16,0.77,Neelam Chowk Ajronda
+H-faridabad-greater-faridabad-sec-75-89,3.196,Neelam Chowk Ajronda
+H-faridabad-ballabgarh,0.365,Raja Nahar Singh
+H-indore-vijay-nagar,0.225,Vijay Nagar Square
+H-indore-palasia,3.175,Meghdoot Garden
+H-indore-rau,11.424,Gandhi Nagar
+H-indore-super-corridor,0.87,Super Corridor 1
+H-indore-nipania,2.607,Radisson Square
+H-jaipur-malviya-nagar,6.566,New Aatish Market
+H-jaipur-vaishali-nagar,3.243,Shyam Nagar
+H-jaipur-mansarovar,1.813,New Aatish Market
+H-jaipur-c-scheme,1.907,Sindhi Camp
+H-jaipur-jagatpura,11.6,New Aatish Market
+H-lucknow-gomti-nagar,2.326,Indira Nagar
+H-lucknow-hazratganj,0.437,Hazratganj
+H-lucknow-aliganj,2.36,IT College
+H-lucknow-indira-nagar,0.915,Indira Nagar
+H-lucknow-sushant-golf-city,9.578,Sachivalaya
+H-surat-vesu,2.867,
+H-surat-adajan,0.75,Performing Art Centre
+H-surat-piplod,3.748,
+H-surat-varachha,0.124,Labheshwar Chowk
+H-surat-pal,1.454,
+H-kochi-kakkanad,2.43,InfoPark I Station
+H-kochi-edappally,0.076,Edappally
+H-kochi-kadavanthra,0.087,Kadavanthra
+H-kochi-vyttila,0.284,Vyttila
+H-kochi-kaloor,0.364,JLN Stadium
+H-nagpur-dharampeth,0.188,Institute of Engineers
+H-nagpur-manish-nagar,0.753,Airport
+H-nagpur-wardhaman-nagar,0.373,Ambedkar Square
+H-nagpur-trimurti-nagar,1.014,Subhash Nagar
+H-nagpur-besa,4.167,Airport
+H-coimbatore-rs-puram,20.0,
+H-coimbatore-peelamedu,20.0,
+H-coimbatore-saravanampatti,20.0,
+H-coimbatore-race-course,20.0,
+H-coimbatore-vadavalli,20.0,
+H-bhubaneswar-patia,20.0,
+H-bhubaneswar-saheed-nagar,20.0,
+H-bhubaneswar-khandagiri,20.0,
+H-bhubaneswar-chandrasekharpur,20.0,
+H-chandigarh-sector-17,20.0,
+H-chandigarh-sector-35,20.0,
+H-chandigarh-manimajra,20.0,
+H-chandigarh-industrial-area-ph-1,20.0,
+H-visakhapatnam-mvp-colony,20.0,
+H-visakhapatnam-madhurawada,20.0,
+H-visakhapatnam-gajuwaka,20.0,
+H-visakhapatnam-dwaraka-nagar,20.0,
+H-visakhapatnam-rushikonda,20.0,
+H-nashik-college-road,20.0,
+H-nashik-indira-nagar,20.0,
+H-nashik-nashik-road,20.0,
+H-nashik-pathardi-phata,20.0,
+H-madurai-anna-nagar,20.0,
+H-madurai-tallakulam,20.0,
+H-madurai-ss-colony,20.0,
+H-madurai-thiruparankundram,20.0,
+H-mysuru-vijayanagar,20.0,
+H-mysuru-kuvempunagar,20.0,
+H-mysuru-gokulam,20.0,
+H-mysuru-hebbal,20.0,
+H-dehradun-rajpur-road,20.0,
+H-dehradun-ballupur,20.0,
+H-dehradun-prem-nagar,20.0,
+H-dehradun-clement-town,20.0,
+Z-delhi-1,0.877,Dabri Mor - Janakpuri South
+Z-delhi-2,0.368,Dwarka Mor
+Z-delhi-3,1.124,IP Extension
+Z-delhi-4,0.374,Maujpur-Babarpur
+Z-ghaziabad-1,2.56,Shiv Vihar
+Z-ghaziabad-2,1.39,Noida Electronic City
+Z-delhi-5,0.931,Shiv Vihar
+Z-ghaziabad-3,1.351,Raj Bagh
+Z-ghaziabad-4,0.861,Kaushambi
+Z-ghaziabad-5,2.766,Shaheed Sthal (New Bus Adda)
+Z-noida-1,1.061,Noida Sector 62
+Z-noida-2,0.468,Noida Sector 16
+Z-noida-3,0.823,Noida Sector 83
+Z-noida-4,0.972,Okhla Bird Sanctuary
+Z-noida-5,1.527,Noida City Centre
+Z-greater-noida-1,3.442,Delta 1
+Z-gurugram-1,5.627,IFFCO Chowk
+Z-greater-noida-2,3.912,Noida Sector 145
+Z-gurugram-2,1.684,Cyber City
+Z-greater-noida-3,2.936,Noida Sector 62
+Z-greater-noida-4,0.667,Alpha 1
+Z-gurugram-3,0.378,IFFCO Chowk
+Z-gurugram-4,3.108,Millennium City Centre Gurugram
+Z-greater-noida-5,3.154,NSEZ
+Z-gurugram-5,5.615,Yashobhoomi Dwarka Sector 25
+Z-faridabad-1,1.096,Neelam Chowk Ajronda
+Z-faridabad-2,4.17,Badarpur
+Z-faridabad-3,1.279,Sector 28
+Z-faridabad-4,2.196,Badarpur
+Z-faridabad-5,1.012,Escorts Mujesar
+R001,3.618,Koyambedu
+R002,3.664,Koyambedu
+R003,4.752,Anna Nagar West
+R004,0.218,Arumbakkam
+R005,0.283,Alwarthirunagar
+R006,0.402,Valasaravakkam
+R007,3.85,Koyambedu
+R008,1.27,Virugambakkam North
+R009,2.283,Koyambedu
+R010,4.247,Thelliyaragaram
+R011,5.651,Anna Nagar West
+R012,0.382,Valasaravakkam
+R013,0.263,Virugambakkam North
+R014,2.143,Valasaravakkam
+R015,0.707,Alapakkam
+R016,3.643,Koyambedu
+R017,0.28,Koyambedu
+R018,0.471,CMBT
+R019,4.925,Villivakkam CTH Road
+R020,0.193,Valasaravakkam
+R021,2.426,Porur Bypass
+R022,3.093,Koyambedu
+R023,3.227,Koyambedu
+R024,0.255,Karambakkam
+R025,0.949,Anna Nagar West
+R026,1.976,Thirumangalam Junction
+R027,2.209,Villivakkam CTH Road
+R028,3.368,Koyambedu
+R029,0.762,Alapakkam
+R030,0.452,Anna Nagar West
+R031,2.422,Karambakkam
+R032,5.216,Koyambedu
+R033,1.157,Alapakkam
+R034,2.2,Thirumangalam Junction
+R035,4.835,Villivakkam CTH Road
+R036,1.188,Virugambakkam North
+R037,0.615,Alwarthirunagar
+R038,1.656,Porur Bypass
+R039,0.925,Anna Nagar East
+R040,0.339,Virugambakkam South
+R041,0.674,Karambakkam
+R042,3.199,Karambakkam
+R043,3.419,Koyambedu
+R044,2.576,Koyambedu
+R045,0.436,Saligramam
+R046,0.187,Arumbakkam
+R047,0.398,Karambakkam
+R048,0.841,Anna Nagar West
+R049,0.62,Anna Nagar West
+R050,3.504,Koyambedu
+R051,6.147,Anna Nagar West
+R052,0.273,Virugambakkam North
+R053,2.243,Koyambedu
+R054,1.129,Arumbakkam
+R055,2.318,Porur Bypass
+R056,5.386,Kattupakkam
+R057,2.051,Porur Bypass
+R058,0.325,Koyambedu
+R059,4.149,Kolathur
+R060,3.687,Koyambedu
+R061,2.031,Kolathur
+R062,4.753,Anna Nagar West
+R063,1.891,Anna Nagar West
+R064,0.728,Srinivasa Nagar
+R065,1.08,Thirumangalam Junction
+R066,20.0,
+R067,20.0,
+R068,20.0,
+R069,20.0,
+R070,20.0,
+R071,20.0,
+R072,20.0,
+R073,20.0,
+R074,0.41,Rohini East
+R075,0.366,Dwarka Sector 12
+R076,3.289,Cyber City
+R077,1.921,Rithala
+R078,0.591,Krishna Park Extension
+R079,4.262,Samaypur Badli
+R080,0.954,East Azad Nagar
+R081,0.545,Nawada
+R082,3.035,Yashobhoomi Dwarka Sector 25
+R083,1.68,Peera Garhi
+R084,0.229,Janakpuri East
+R085,2.247,Samaypur Badli
+R086,0.875,Mayapuri
+R087,1.718,Peera Garhi
+R088,0.613,Sarita Vihar
+R089,1.811,Krishna Park Extension
+R090,1.323,Chirag Delhi
+R091,1.323,Dwarka Sector 21
+R092,0.779,Dwarka Sector 10
+R093,1.057,Shaheed Nagar
+R094,1.492,Deepali Chowk
+R095,1.48,Deepali Chowk
+R096,1.531,Naraina Vihar
+R097,3.522,Yashobhoomi Dwarka Sector 25
+R098,0.492,Jhilmil
+R099,1.828,Greater Kailash
+R100,1.331,Naraina Vihar
+R101,0.483,Tagore Garden
+R102,0.737,Dabri Mor - Janakpuri South
+R103,0.283,Karkarduma (Pink Line)
+R104,2.49,Yashobhoomi Dwarka Sector 25
+R105,1.546,Yashobhoomi Dwarka Sector 25
+R106,1.064,North Pitampura - Prashant Vihar
+R107,1.058,Deepali Chowk
+R108,0.092,Nawada
+R109,1.128,"Rohini Sector 18, 19"
+R110,0.541,Dwarka Sector 9
+R111,0.312,Deepali Chowk
+R112,0.705,Khan Market
+R113,3.388,Neelam Chowk Ajronda
+R114,4.562,Escorts Mujesar
+R115,5.097,Sant Surdas (Sihi)
+R116,4.934,Bata Chowk
+R117,5.883,Neelam Chowk Ajronda
+R118,5.938,Neelam Chowk Ajronda
+R119,3.968,Bata Chowk
+R120,5.091,Old Faridabad
+R121,5.197,Neelam Chowk Ajronda
+R122,5.022,Old Faridabad
+R123,2.363,Shaheed Sthal (New Bus Adda)
+R124,7.394,Shaheed Sthal (New Bus Adda)
+R125,0.639,Shaheed Sthal (New Bus Adda)
+R126,0.688,Hindon River
+R127,6.79,Shaheed Sthal (New Bus Adda)
+R128,1.911,Sahibabad
+R129,5.209,Noida Sector 62
+R130,7.05,Noida Sector 59
+R131,7.763,Shaheed Sthal (New Bus Adda)
+R132,1.761,Noida Sector 81
+R133,2.293,Noida Sector 51
+R134,1.669,Noida Sector 81
+R135,9.882,Noida Sector 81
+R136,6.185,Noida Sector 81
+R137,5.414,Noida Sector 81
+R138,5.995,Noida Sector 81
+R139,7.826,Noida Sector 81
+R140,0.24,Depot Station
+R141,2.125,Rainbow Metro Station
+R142,1.416,Noida Sector 51
+R143,1.347,Noida Sector 148
+R144,9.418,Noida Sector 81
+R145,2.041,Rainbow Metro Station
+R146,3.224,Noida Sector 101
+R147,0.691,Alpha 1
+R148,6.515,Noida Sector 51
+R149,2.783,Noida Sector 61
+R150,9.025,Rainbow Metro Station
+R151,4.984,NSEZ
+R152,4.656,Noida Sector 81
+R153,6.022,Sector 55–56
+R154,4.62,Sector 55–56
+R155,1.603,Sector 55–56
+R156,4.567,Millennium City Centre Gurugram
+R157,5.625,IFFCO Chowk
+R158,1.715,Sector 55–56
+R159,3.098,IFFCO Chowk
+R160,1.585,Sector 55–56
+R161,7.242,IFFCO Chowk
+R162,5.359,IFFCO Chowk
+R163,5.038,Sector 55–56
+R164,2.357,Sector 55–56
+R165,1.781,Sector 55–56
+R166,8.106,Yashobhoomi Dwarka Sector 25
+R167,3.639,Sector 55–56
+R168,1.552,Sector 55–56
+R169,6.62,Sector 55–56
+R170,6.01,Sector 55–56
+R171,2.072,Millennium City Centre Gurugram
+R172,4.954,IFFCO Chowk
+R173,3.685,Sector 55–56
+R174,2.931,IFFCO Chowk
+R175,3.187,M G Road
+R176,6.332,Yashobhoomi Dwarka Sector 25
+R177,4.202,Sector 55–56
+R178,3.661,Sector 55–56
+R179,3.186,M G Road
+R180,5.697,Sector 55–56
+R181,2.075,Sector 55–56
+R182,4.679,IFFCO Chowk
+R183,2.307,Sector 55–56
+R184,5.809,IFFCO Chowk
+R185,4.463,Millennium City Centre Gurugram
+R186,3.441,Millennium City Centre Gurugram
+R187,2.887,Sector 55–56
+R188,3.9,Sector 55–56
+R189,3.488,M G Road
+R190,2.912,Sector 55–56
+R191,4.986,Sector 55–56
+R192,3.461,Sector 55–56
+R193,4.84,IFFCO Chowk
+R194,2.865,Millennium City Centre Gurugram
+R195,0.786,Ram Nagar
+R196,1.933,Okhla Bird Sanctuary
+R197,2.376,NSEZ
+R198,2.1,Noida Sector 137
+R199,2.38,Noida Sector 15
+R200,2.115,Noida City Centre
+R201,0.176,Noida Sector 52
+R202,1.225,Noida Sector 143
+R203,1.172,Noida Sector 137
+R204,0.58,Noida Sector 144
+R205,0.774,Noida Sector 142
+R206,2.177,Trilokpuri Sanjay Lake
+R207,1.476,Noida Sector 81
+R208,3.614,Okhla Bird Sanctuary
+R209,0.468,Kaushambi
+R210,1.866,Noida Electronic City
+R211,1.216,Noida Sector 142
+R212,2.469,Trilokpuri Sanjay Lake
+R213,2.378,NSEZ
+R214,1.847,Noida Golf Course
+R215,1.525,Noida Sector 137
+R216,2.046,Noida Sector 101
+R217,0.724,Noida Sector 142
+R218,0.325,Rainbow Metro Station
+R219,2.173,Noida Sector 81
+R220,20.0,
+R221,20.0,
+R222,20.0,
+H001,3.072,Brigadier Hoshiyar Singh
+H002,2.748,Brigadier Hoshiyar Singh
+H003,1.661,Brigadier Hoshiyar Singh
+H004,1.95,Brigadier Hoshiyar Singh
+H005,1.82,Brigadier Hoshiyar Singh
+H006,0.365,Nawada
+H007,0.56,Ghitorni
+H008,1.133,Krishna Park Extension
+H009,0.879,Paschim Vihar West
+H010,0.525,Udyog Nagar
+H011,0.192,Durgabai Deshmukh South Campus
+H012,1.938,Ghitorni
+H013,2.121,Moulsari Avenue Station
+H014,1.643,Saket
+H015,2.446,Rithala
+H016,0.622,East Azad Nagar
+H017,0.613,Dilshad Garden
+H018,1.382,Panchsheel Park
+H019,0.946,Udyog Nagar
+H020,0.273,Preet Vihar
+H021,0.379,Jhilmil
+H022,3.125,Chhatarpur
+H023,0.152,Sukhdev Vihar
+H024,0.95,Qutab Minar
+H025,2.205,Uttam Nagar East
+H026,0.674,Netaji Subhash Place (Red Line)
+H027,1.54,Samaypur Badli
+H028,0.209,Kirti Nagar (Blue Line)
+H029,1.686,Rithala
+H030,1.385,Nangloi Railway Station
+H031,0.971,Shadipur
+H032,0.499,Green Park
+H033,0.9,Dhansa Bus Stand
+H034,3.019,Yashobhoomi Dwarka Sector 25
+H035,0.836,Udyog Nagar
+H036,4.019,Ghitorni
+H037,0.568,Dilshad Garden
+H038,0.847,Dhansa Bus Stand
+H039,0.377,Janakpuri West
+H040,0.734,Kirti Nagar (Green Line)
+H041,0.664,Janakpuri East
+H042,0.911,Mandawali - West Vinod Nagar
+H043,0.7,Saket
+H044,10.676,Samaypur Badli
+H045,0.561,Kalindi Kunj
+H046,0.229,Shivaji Stadium
+H047,0.906,Nirman Vihar
+H048,0.582,Sultanpur
+H049,1.186,Deepali Chowk
+H050,0.293,Jhandewalan
+H051,0.534,Uttam Nagar East
+H052,1.291,Delhi Aerocity
+H053,0.33,Patel Nagar
+H054,0.447,Shivaji Park
+H055,0.83,Lajpat Nagar (Pink Line)
+H056,1.001,Dabri Mor - Janakpuri South
+H057,1.057,Supreme Court
+H058,5.285,Samaypur Badli
+H059,1.012,Palam
+H060,1.966,Nangloi
+H061,0.965,IP Extension
+H062,0.926,Khan Market
+H063,2.123,Rithala
+H064,1.625,Paschim Vihar West
+H065,4.773,Burari
+H066,0.591,Kirti Nagar (Blue Line)
+H067,3.091,Delhi Aerocity
+H068,0.935,Anand Vihar (Blue Line)
+H069,0.295,GTB Nagar
+H070,3.526,Yashobhoomi Dwarka Sector 25
+H071,0.854,Chhatarpur
+H072,0.704,Rohini East
+H073,0.532,Jhandewalan
+H074,0.439,Chirag Delhi
+H075,0.349,Karkarduma Court
+H076,0.278,Munirka
+H077,0.361,Nirman Vihar
+H078,1.187,Deepali Chowk
+H079,3.706,Yashobhoomi Dwarka Sector 25
+H080,2.985,Yashobhoomi Dwarka Sector 25
+H081,2.188,Trilokpuri Sanjay Lake
+H082,2.893,Rithala
+H083,0.615,Paschim Vihar West
+H084,0.565,Saket
+H085,0.48,Nehru Enclave
+H086,1.603,Sultanpur
+H087,0.796,Yashobhoomi Dwarka Sector 25
+H088,0.75,Saket
+H089,0.499,Green Park
+H090,0.995,Rithala
+H091,2.198,Naraina Vihar
+H092,1.054,Satguru Ramsingh Marg
+H093,1.397,Deepali Chowk
+H094,0.797,Mayapuri
+H095,1.371,Krishna Park Extension
+H096,0.993,Arjan Garh
+H097,0.963,Palam
+H098,0.668,Jhilmil
+H099,1.912,Burari
+H100,0.82,Janakpuri East
+H101,1.001,ESI - Basaidarapur
+H102,0.447,Shivaji Park
+H103,1.314,Tagore Garden
+H104,0.523,Shivaji Park
+H105,0.723,Janakpuri East
+H106,0.955,Karkarduma (Pink Line)
+H107,0.482,Netaji Subhash Place (Red Line)
+H108,1.234,Dwarka Sector 10
+H109,0.648,Kailash Colony
+H110,0.534,Chhatarpur
+H111,0.897,Mayapuri
+H112,0.523,Shivaji Park
+H113,0.814,Paschim Vihar East
+H114,0.855,Dwarka Sector 21
+H115,0.892,Azadpur (Yellow Line)
+H116,0.834,Lajpat Nagar (Violet Line)
+H117,0.597,Nawada
+H118,0.266,Jangpura
+H119,1.134,Deepali Chowk
+H120,0.851,Najafgarh
+H121,0.447,Shivaji Park
+H122,1.384,North Pitampura - Prashant Vihar
+H123,2.079,Delhi Aerocity
+H124,0.548,Nawada
+H125,4.484,Rithala
+H126,0.964,ESI - Basaidarapur
+H127,0.645,Shalimar Bagh Metro Station
+H128,0.058,Jasola Apollo
+H129,0.813,GTB Nagar
+H130,0.449,Rohini West
+H131,0.936,Shadipur
+H132,3.998,Saket
+H133,1.727,Rithala
+H134,0.87,Shalimar Bagh
+H135,0.645,Tilak Nagar
+H136,1.422,Rithala
+H137,0.872,Rithala
+H138,0.209,Kirti Nagar (Blue Line)
+H139,1.09,Shakurpur
+H140,0.466,Lajpat Nagar (Violet Line)
+H141,0.871,Vasant Vihar
+H142,0.27,Lajpat Nagar (Violet Line)
+H143,0.508,Model Town
+H144,2.517,Trilokpuri Sanjay Lake
+H145,0.201,Bhikaji Cama Place
+H146,1.213,Mohan Estate
+H147,2.398,Dhansa Bus Stand
+H148,1.651,Chhatarpur
+H149,0.375,Karol Bagh
+H150,0.721,North Pitampura - Prashant Vihar
+H151,1.305,Yashobhoomi Dwarka Sector 25
+H152,1.144,Majlis Park
+H153,0.931,Shakurpur
+H154,0.274,Preet Vihar
+H155,2.072,Delhi Aerocity
+H156,1.525,Uttam Nagar East
+H157,2.928,Chhatarpur
+H158,0.734,Jharoda Majra
+H159,0.32,Patel Nagar
+H160,2.05,Krishna Park Extension
+H161,0.894,Okhla NSIC
+H162,2.382,Dhansa Bus Stand
+H163,0.947,Udyog Nagar
+H164,1.029,Green Park
+H165,3.929,Yashobhoomi Dwarka Sector 25
+H166,0.262,Janakpuri East
+H167,6.319,Ghitorni
+H168,1.368,Azadpur (Pink Line)
+H169,5.81,Ghevra
+H170,2.757,Rithala
+H171,3.179,Yashobhoomi Dwarka Sector 25
+H172,1.466,Deepali Chowk
+H173,0.931,Shakurpur
+H174,0.704,Vasant Vihar
+H175,1.701,Peera Garhi
+H176,1.304,Peera Garhi
+H177,3.004,Yashobhoomi Dwarka Sector 25
+H178,0.934,Shadipur
+H179,5.477,Samaypur Badli
+H180,0.465,ESI - Basaidarapur
+H181,0.989,Shadipur
+H182,1.002,Greater Kailash
+H183,0.256,Mandawali - West Vinod Nagar
+H184,1.528,Rithala
+H185,1.203,GTB Nagar
+H186,0.635,Keshav Puram
+H187,0.546,Shalimar Bagh Metro Station
+H188,15.221,Samaypur Badli
+H189,0.348,IP Extension
+H190,0.346,Hauz Khas (Yellow Line)
+H191,0.782,Janakpuri West
+H192,1.422,Rithala
+H193,3.11,Bhalaswa
+H194,6.463,Ghitorni
+H195,1.186,Deepali Chowk
+H196,3.195,Saket
+H197,0.173,Mahashrishi Dayanand Park
+H198,1.541,Dhansa Bus Stand
+H199,2.009,Chhatarpur
+H200,0.539,Punjabi Bagh West
+H201,1.372,Saket
+H202,3.352,Yashobhoomi Dwarka Sector 25
+H203,0.829,Panchsheel Park
+H204,0.879,Paschim Vihar West
+H205,2.509,Moulsari Avenue Station
+H206,1.933,Vasant Vihar
+H207,0.443,Pul Bangash
+H208,0.701,Ramakrishna Ashram Marg
+H209,1.151,Shastri Nagar
+H210,2.665,Saket
+H211,3.944,Yashobhoomi Dwarka Sector 25
+H212,0.57,Janakpuri East
+H213,0.293,Deepali Chowk
+H214,0.248,Krishna Park Extension
+H215,0.777,Ashram
+H216,3.242,Cyber City
+H217,7.018,Rithala
+H218,0.923,Ramakrishna Ashram Marg
+H219,3.245,Dwarka Mor
+H220,1.813,Dhansa Bus Stand
+H221,2.313,Krishna Park Extension
+H222,1.306,Paschim Vihar West
+H223,2.541,Krishna Park Extension
+H224,0.756,Ghitorni
+H225,2.265,Mundka
+H226,0.532,Shivaji Park
+H227,0.614,Satguru Ramsingh Marg
+H228,1.672,Rithala
+H229,0.871,Paschim Vihar West
+H230,1.005,Najafgarh
+H231,0.701,Ramakrishna Ashram Marg
+H232,2.536,Rithala
+H233,16.749,Samaypur Badli
+H234,1.419,Dwarka Sector 11
+H235,0.523,Rohini East
+H236,0.397,Deepali Chowk
+H237,2.816,Yashobhoomi Dwarka Sector 25
+H238,1.352,Krishna Park Extension
+H239,1.05,Shakurpur
+H240,2.455,Sultanpur
+H241,0.964,Dwarka Sector 8
+H242,1.359,Deepali Chowk
+H243,0.988,Deepali Chowk
+H244,2.998,Yashobhoomi Dwarka Sector 25
+H245,0.692,Ghitorni
+H246,0.536,Shivaji Park
+H247,1.392,Rithala
+H248,0.704,Deepali Chowk
+H249,1.635,Old Faridabad
+H250,1.29,Badhkal Mor
+H251,4.082,Bata Chowk
+H252,5.634,Escorts Mujesar
+H253,5.887,Escorts Mujesar
+H254,1.877,Neelam Chowk Ajronda
+H255,4.791,Escorts Mujesar
+H256,5.931,Neelam Chowk Ajronda
+H257,3.556,Neelam Chowk Ajronda
+H258,1.048,Badhkal Mor
+H259,5.902,Escorts Mujesar
+H260,0.567,Mewala Maharajpur
+H261,0.614,Badhkal Mor
+H262,5.019,Bata Chowk
+H263,5.898,Escorts Mujesar
+H264,0.371,Sarai Metro Station
+H265,0.996,Neelam Chowk Ajronda
+H266,1.529,Raja Nahar Singh
+H267,0.939,Badhkal Mor
+H268,4.721,Neelam Chowk Ajronda
+H269,2.37,Old Faridabad
+H270,8.042,Noida Sector 146
+H271,1.361,Tughlakabad
+H272,0.367,Sarai Metro Station
+H273,5.795,Old Faridabad
+H274,3.143,Old Faridabad
+H275,1.154,Badarpur
+H276,5.024,Old Faridabad
+H277,5.927,Neelam Chowk Ajronda
+H278,4.163,Sector 28
+H279,4.64,Bata Chowk
+H280,0.974,Escorts Mujesar
+H281,1.737,Sarai Metro Station
+H282,3.169,Old Faridabad
+H283,2.966,Sant Surdas (Sihi)
+H284,3.676,Neelam Chowk Ajronda
+H285,1.731,Arthala
+H286,0.978,Guldhar
+H287,1.597,Vaishali
+H288,2.111,Noida Electronic City
+H289,2.38,Noida Electronic City
+H290,1.208,Kaushambi
+H291,2.186,Guldhar
+H292,1.021,Sahibabad
+H293,1.542,Guldhar
+H294,1.318,Guldhar
+H295,2.498,Guldhar
+H296,4.026,Guldhar
+H297,1.703,Noida Electronic City
+H298,1.94,Sahibabad
+H299,1.964,Noida Electronic City
+H300,2.72,Shaheed Sthal (New Bus Adda)
+H301,4.354,Duhai
+H302,0.951,Raj Bagh
+H303,3.139,Guldhar
+H304,4.832,Guldhar
+H305,3.317,Guldhar
+H306,1.237,Raj Bagh
+H307,1.746,Sahibabad
+H308,3.889,Arthala
+H309,2.111,Noida Electronic City
+H310,0.48,Shaheed Sthal (New Bus Adda)
+H311,9.321,Guldhar
+H312,0.932,Guldhar
+H313,5.86,Guldhar
+H314,12.573,Shiv Vihar
+H315,1.299,Guldhar
+H316,3.225,Guldhar
+H317,1.448,Guldhar
+H318,8.058,Duhai
+H319,2.451,Mohan Nagar
+H320,0.949,Raj Bagh
+H321,1.524,Arthala
+H322,1.621,Sahibabad
+H323,3.051,Shiv Vihar
+H324,1.886,Noida Electronic City
+H325,1.672,Vaishali
+H326,1.672,Vaishali
+H327,5.85,Guldhar
+H328,1.097,Sahibabad
+H329,1.473,Noida Electronic City
+H330,3.688,Guldhar
+H331,1.366,Sahibabad
+H332,5.492,Guldhar
+H333,4.71,Guldhar
+H334,2.747,Guldhar
+H335,7.744,Noida Sector 81
+H336,2.708,Depot Station
+H337,0.709,GNIDA Office
+H338,8.488,Noida Sector 81
+H339,7.333,Shaheed Sthal (New Bus Adda)
+H340,6.448,Shaheed Sthal (New Bus Adda)
+H341,1.083,GNIDA Office
+H342,1.109,Noida Sector 148
+H343,5.347,Noida Electronic City
+H344,5.386,Noida Sector 81
+H345,3.36,Knowledge Park II
+H346,9.659,Depot Station
+H347,1.875,Pari Chowk
+H348,7.433,Shaheed Sthal (New Bus Adda)
+H349,0.184,Knowledge Park II
+H350,9.139,Noida Sector 81
+H351,4.962,Noida Electronic City
+H352,0.713,Delta 1
+H353,3.135,Noida Sector 101
+H354,9.138,Rainbow Metro Station
+H355,9.315,Rainbow Metro Station
+H356,1.986,GNIDA Office
+H357,4.916,Noida Sector 81
+H358,1.302,Pari Chowk
+H359,1.29,Depot Station
+H360,6.825,Noida Sector 51
+H361,9.791,Depot Station
+H362,2.414,Knowledge Park II
+H363,6.448,Shaheed Sthal (New Bus Adda)
+H364,7.162,Noida Sector 51
+H365,1.121,Knowledge Park II
+H366,8.384,IFFCO Chowk
+H367,0.761,Sector 42-43
+H368,5.561,Sector 55–56
+H369,8.091,Sector 55–56
+H370,1.026,Moulsari Avenue Station
+H371,1.131,Millennium City Centre Gurugram
+H372,9.589,Sector 55–56
+H373,7.932,Yashobhoomi Dwarka Sector 25
+H374,2.062,Sector 53/54 Metro Station
+H375,2.414,Sector 55–56
+H376,14.25,Millennium City Centre Gurugram
+H377,9.482,Millennium City Centre Gurugram
+H378,10.8,IFFCO Chowk
+H379,6.688,Sector 55–56
+H380,13.129,Millennium City Centre Gurugram
+H381,1.776,Sector 55–56
+H382,0.542,DLF Phase 1
+H383,1.932,Sector 55–56
+H384,6.737,Sector 55–56
+H385,6.229,Millennium City Centre Gurugram
+H386,3.898,Yashobhoomi Dwarka Sector 25
+H387,11.316,Sector 55–56
+H388,2.802,Cyber City
+H389,2.629,Sector 55–56
+H390,15.152,Millennium City Centre Gurugram
+H391,5.153,Sector 55–56
+H392,2.059,Sector 55–56
+H393,5.922,Sector 55–56
+H394,4.957,IFFCO Chowk
+H395,3.934,Sector 55–56
+H396,8.025,Sector 55–56
+H397,15.116,Millennium City Centre Gurugram
+H398,0.5,Sector 42-43
+H399,4.621,Yashobhoomi Dwarka Sector 25
+H400,1.485,Sector 55–56
+H401,1.859,Sector 53/54 Metro Station
+H402,7.336,Yashobhoomi Dwarka Sector 25
+H403,6.954,Millennium City Centre Gurugram
+H404,12.007,Millennium City Centre Gurugram
+H405,16.028,Millennium City Centre Gurugram
+H406,10.345,Millennium City Centre Gurugram
+H407,2.181,Millennium City Centre Gurugram
+H408,18.071,Sector 55–56
+H409,15.524,Millennium City Centre Gurugram
+H410,10.994,Sector 55–56
+H411,9.028,Sector 55–56
+H412,10.602,IFFCO Chowk
+H413,10.852,IFFCO Chowk
+H414,3.297,Sector 55–56
+H415,0.233,DLF Phase 1
+H416,13.851,Millennium City Centre Gurugram
+H417,3.78,Sector 55–56
+H418,2.323,Sector 55–56
+H419,2.868,Sector 55–56
+H420,8.312,Millennium City Centre Gurugram
+H421,0.652,Sector 53/54 Metro Station
+H422,2.06,Millennium City Centre Gurugram
+H423,1.832,IFFCO Chowk
+H424,4.185,Sector 55–56
+H425,9.287,Millennium City Centre Gurugram
+H426,2.198,Millennium City Centre Gurugram
+H427,11.165,Millennium City Centre Gurugram
+H428,8.026,Sector 55–56
+H429,9.472,Millennium City Centre Gurugram
+H430,3.81,IFFCO Chowk
+H431,1.464,Sector 55–56
+H432,1.726,Sector 55–56
+H433,3.552,Sector 55–56
+H434,0.391,Sector 42-43
+H435,1.831,Sector 55–56
+H436,6.632,Yashobhoomi Dwarka Sector 25
+H437,7.526,Yashobhoomi Dwarka Sector 25
+H438,1.476,Sector 55–56
+H439,1.908,Sector 53/54 Metro Station
+H440,13.774,Millennium City Centre Gurugram
+H441,1.383,Sector 55–56
+H442,12.064,Millennium City Centre Gurugram
+H443,4.48,Sector 55–56
+H444,5.247,IFFCO Chowk
+H445,1.736,Sector 55–56
+H446,6.465,Millennium City Centre Gurugram
+H447,9.423,Millennium City Centre Gurugram
+H448,0.757,Sector 42-43
+H449,3.088,Sector 55–56
+H450,4.984,Sector 55–56
+H451,6.393,Millennium City Centre Gurugram
+H452,8.351,Millennium City Centre Gurugram
+H453,0.48,Phase 3 Station
+H454,5.097,Sector 55–56
+H455,11.612,Sector 55–56
+H456,5.752,Sector 55–56
+H457,2.535,Sector 55–56
+H458,2.534,Sector 55–56
+H459,0.327,DLF Phase 1
+H460,10.109,IFFCO Chowk
+H461,4.144,Sector 55–56
+H462,2.121,Cyber City
+H463,7.957,Millennium City Centre Gurugram
+H464,12.395,Millennium City Centre Gurugram
+H465,14.482,Sector 55–56
+H466,8.29,Yashobhoomi Dwarka Sector 25
+H467,2.15,Sector 55–56
+H468,3.067,Yashobhoomi Dwarka Sector 25
+H469,7.277,Millennium City Centre Gurugram
+H470,8.907,Yashobhoomi Dwarka Sector 25
+H471,15.966,Millennium City Centre Gurugram
+H472,9.758,Millennium City Centre Gurugram
+H473,0.761,Sector 42-43
+H474,3.555,Sector 55–56
+H475,8.194,Sector 55–56
+H476,1.749,Sector 55–56
+H477,3.456,Millennium City Centre Gurugram
+H478,10.111,Millennium City Centre Gurugram
+H479,6.253,Millennium City Centre Gurugram
+H480,0.806,Sector 42-43
+H481,2.198,Millennium City Centre Gurugram
+H482,2.156,Millennium City Centre Gurugram
+H483,1.994,Millennium City Centre Gurugram
+H484,3.347,Sector 55–56
+H485,2.19,Sector 55–56
+H486,0.993,Millennium City Centre Gurugram
+H487,1.145,IFFCO Chowk
+H488,4.672,Millennium City Centre Gurugram
+H489,17.65,Millennium City Centre Gurugram
+H490,2.152,Sector 55–56
+H491,1.03,Millennium City Centre Gurugram
+H492,1.826,Rainbow Metro Station
+H493,1.407,Noida Sector 137
+H494,2.39,Noida City Centre
+H495,0.435,Noida Golf Course
+H496,1.24,Noida Sector 83
+H497,0.951,Noida Sector 76
+H498,0.745,Noida Sector 18
+H499,1.023,Noida Sector 76
+H500,2.033,Noida Golf Course
+H501,1.269,Noida Sector 34
+H502,2.562,Noida Sector 51
+H503,2.139,Noida Sector 101
+H504,2.374,Noida Sector 15
+H505,2.337,Noida City Centre
+H506,0.517,Rainbow Metro Station
+H507,2.367,Noida Sector 61
+H508,1.417,Noida Sector 51
+H509,0.53,Ghaziabad
+H510,4.193,Noida Sector 83
+H511,2.159,Noida Sector 101
+H512,4.326,Noida Sector 83
+H513,0.624,Noida Sector 16
+H514,3.443,Noida Sector 51
+H515,3.758,Noida Sector 148
+H516,1.238,Noida City Centre
+H517,2.052,Noida Sector 83
+H518,2.326,Noida Sector 51
+H519,0.725,Rainbow Metro Station
+H520,1.635,Noida Sector 137
+H521,0.943,Noida Sector 76
+H522,0.724,Noida Sector 34
+H523,0.337,Noida Sector 34
+H524,2.826,Okhla Bird Sanctuary
+H525,1.205,Noida Sector 142
+H526,0.616,Okhla Bird Sanctuary
+H527,1.659,Noida Sector 81
+H528,2.329,Noida Sector 51
+H529,0.509,Noida Electronic City
+H530,1.767,Noida Sector 81
+H531,0.425,Rainbow Metro Station
+H532,3.978,Noida Sector 59
+H533,2.189,Noida Sector 83
+H534,0.751,Noida City Centre
+H535,4.642,Noida Sector 59
+H536,1.575,Noida Sector 81
+H537,0.49,Noida Sector 34
+H538,1.648,Noida Sector 81
+H539,0.553,Noida Sector 101
+H540,1.096,Noida Sector 101
+H541,1.275,Noida Golf Course
+H542,2.885,Noida Sector 61

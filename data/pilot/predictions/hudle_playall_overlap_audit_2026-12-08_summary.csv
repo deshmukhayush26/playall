@@ -1,0 +1,5 @@
+pairs,n_listing_sports,n_playall_venues,rho_same_dates,mean_hudle_same_pct,mean_playall_same_pct,rho_full_total,rho_full_oneoff,mean_hudle_full_pct,mean_playall_full_pct,mean_playall_oneoff_pct,hudle_zero_while_playall_10pct+
+all matched listings,1,1,,5.6818,57.9365,,,3.155,44.8889,8.3175,0
+PlayAll-branded only,0,0,,,,,,,,,0
+other name at the site,1,1,,5.6818,57.9365,,,3.155,44.8889,8.3175,0
+is_hudle_exclusive = True,1,1,,5.6818,57.9365,,,3.155,44.8889,8.3175,0

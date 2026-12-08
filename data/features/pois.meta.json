@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-04T19:16:06+00:00",
-  "rows": 389,
+  "generated_utc": "2026-12-08T00:55:57+00:00",
+  "rows": 926,
   "columns": [
     "loc_id",
     "osm_schools_car15",
@@ -9,7 +9,7 @@
     "osm_offices_car10"
   ],
   "pipeline": "pois",
-  "points": 12068,
+  "points": 12119,
   "schools": "amenity=school|college|university",
   "offices": "office=* or amenity=coworking_space",
   "areas": [

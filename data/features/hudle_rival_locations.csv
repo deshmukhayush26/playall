@@ -1,6 +1,543 @@
 loc_id,hudle_venue_uuid,name,city,hudle_city,state,sports,booked_hours,bookable_hours,released_share,booked_inr_month,host_type,created_at,rating_count,lat,lon
-H001,919ac9e4-4189-4586-932f-35a5fe3dffa9,Champions Badminton Academy | Bahadurgarh,Bahadurgarh,Bahadurgarh,Haryana,"Badminton, Box Cricket",74.0,2937.0,0.6684,40929.0,standalone,2025-06-12 11:23:08,0,28.7013708,76.9027681
-H002,06cb1033-5751-4361-9709-ffc238eef7b4,Play Vault Arena Box Cricket,Delhi,East Delhi,,Box Cricket,66.0,260.0,0.5159,88286.0,school,2025-07-31 13:39:04,51,28.6616959,77.2794445
-H003,8bc23cb2-01df-4b4b-b770-8f99667dd061,Elite Sports Club | Dwarka,Delhi,Dwarka,,Badminton,629.0,1212.0,0.8016,311196.0,standalone,2026-02-27 17:12:18,12,28.5615162,77.0508445
-H004,14f09fa3-be4f-4e76-beec-e528955e302b,Manav Rachna Sports Academy,Faridabad,Faridabad,,"Football, Pickleball",23.5,887.5,0.4126,32643.0,standalone,2026-02-18 17:08:49,1,28.3994954,77.3314303
-H005,3c2d67cd-e35b-479b-b4e6-b3748807416e,Knovex Box Arena  | Ghaziabad,Ghaziabad,Ghaziabad,,Box Cricket,1.5,472.0,0.7024,1929.0,school,2026-06-09 16:25:42,0,28.6844916,77.3411753
+H001,092d6ba3-d881-4d6e-882d-baa41fb651c3,Winner Sports Arena | Bahadurgarh,Bahadurgarh,Bahadurgarh,Haryana,"Box Cricket, Pickleball",101.0,3096.0,0.77,116893.0,standalone,2026-02-24 11:24:13,0,28.6828024,76.8925034
+H002,7c57ee92-545c-4b43-a1e7-e24f531d96ad,Street Style Box Cricket,Bahadurgarh,Bahadurgarh,Haryana,Box Cricket,0.0,672.0,1.0,0.0,school,2025-07-09 14:44:01,0,28.6867834,76.8937934
+H003,919ac9e4-4189-4586-932f-35a5fe3dffa9,Champions Badminton Academy | Bahadurgarh,Bahadurgarh,Bahadurgarh,Haryana,"Badminton, Box Cricket",74.0,2937.0,0.6684,40929.0,standalone,2025-06-12 11:23:08,0,28.7013708,76.9027681
+H004,b7a208ae-6bf7-4aeb-8fed-a5917d6ee499,Shree Balaji Sports Arena,Bahadurgarh,Bahadurgarh,Haryana,Cricket,4.0,1820.0,0.9978,5143.0,standalone,2026-11-16 14:55:55,0,28.68942,76.9014363
+H005,f19a0f7d-913f-4161-b3cc-61a5b44718e6,SRBPS Sports Arena,Bahadurgarh,Bahadurgarh,Haryana,"Badminton, Basketball, Football",203.0,565.0,0.4204,80679.0,school,2024-06-14 11:53:54,24,28.7022636,76.9013649
+H006,00923d69-a53e-4ec2-ab9c-1ddff7038cfc,Sanya Badminton Academy,Delhi,Dwarka,,Badminton,0.0,432.0,0.3214,0.0,standalone,2023-11-10 11:47:57,10,28.6235564,77.0449207
+H007,00c703cf-f158-42ca-9c94-e500be758578,Rex Field | Ghitorni,Delhi,South Delhi,,Football,32.5,448.0,0.8889,104464.0,standalone,2026-10-23 16:32:49,0,28.4984765,77.1511789
+H008,01137710-63ce-4513-8ce3-d0cf27fac5fb,RS Badminton Academy | Vikaspuri,Delhi,West Delhi,,Badminton,90.0,708.0,0.4436,48214.0,school,2026-03-11 13:08:20,22,28.6453597,77.0730655
+H009,01d3b1c9-03b6-4af1-bc1b-2b2002fb74cb,Drive Or Kick | DHSSS,Delhi,West Delhi,,"Box Cricket, Football",82.0,604.0,0.5677,136071.0,standalone,2024-01-10 13:57:20,15,28.6713876,77.0985418
+H010,0265e3db-99a0-4382-a4d9-705efc388946,Pickle At The Top | Peeragarhi Paschim Vihar,Delhi,West Delhi,,Pickleball,0.5,466.0,0.8759,214.0,standalone,2025-08-12 15:53:07,4,28.683495,77.0854853
+H011,029db126-a421-4c3c-a9a9-b275fc09da0f,GT Pickleball,Delhi,South Delhi,,Pickleball,1.0,504.0,1.0,750.0,school,2026-08-04 11:26:47,0,28.5890184,77.1674667
+H012,02d291ba-d15f-4056-b6a4-36888b624d3a,GT Pickleball | Vasant Kunj,Delhi,South Delhi,,Pickleball,1.0,476.0,1.0,1069.0,standalone,2026-09-08 15:24:25,2,28.5110105,77.1463952
+H013,02d39cc4-206c-4293-98c7-35da2cddde0d,Shambhu Playing Arena,Delhi,Dwarka,,Box Cricket,24.0,1592.0,0.7897,42429.0,standalone,2025-06-12 15:25:30,7,28.5195736,77.0909199
+H014,06782d87-cc00-45d7-abb1-40480c4c7257,Pickle Point By The Paddle Zone,Delhi,South Delhi,,Pickleball,22.0,1008.0,1.0,22669.0,standalone,2025-03-17 13:20:34,7,28.5094949,77.2125269
+H015,06b03863-9817-4a73-beaa-8e18a0ae4176,S4 Sports Academy,Delhi,North Delhi,,Badminton,1.0,228.0,0.5089,321.0,standalone,2023-06-05 17:12:08,4,28.7062199,77.0884125
+H016,06cb1033-5751-4361-9709-ffc238eef7b4,Play Vault Arena Box Cricket,Delhi,East Delhi,,Box Cricket,66.0,260.0,0.5159,88286.0,school,2025-07-31 13:39:04,51,28.6616959,77.2794445
+H017,07499b4f-c4f2-4e8d-a2c2-0cf3137eb657,Elite Grounds | Dilshad Garden,Delhi,East Delhi,,Box Cricket,140.0,1084.0,0.4839,270000.0,school,2026-08-18 15:28:55,0,28.6801558,77.317492
+H018,081061ce-f637-418c-b5d3-0851581a2707,MGF Metropolitan Mall | Rally At The Terrace,Delhi,South Delhi,,Pickleball,0.0,216.0,1.0,0.0,mall,2026-04-28 12:45:09,1,28.5300704,77.2191253
+H019,0a59ffa1-b2f2-48eb-9585-fade3c1e5187,CoPlay | Paschim Vihar,Delhi,West Delhi,,"Box Cricket, Pickleball",161.0,1122.0,0.5273,164532.0,school,2024-11-21 19:30:03,69,28.6736401,77.085501
+H020,0ab7c354-db9d-4132-a5e5-19b19597b24c,Club | Preet Vihar,Delhi,East Delhi,,Pickleball,276.0,476.0,0.9444,207000.0,standalone,2025-04-24 17:01:07,148,28.6391375,77.2963281
+H021,0ae42f87-7fe3-4f7a-91ab-5d19f68ab62d,Smashing Arena | Dilshad Garden,Delhi,East Delhi,,"Badminton, Pickleball",690.0,1824.0,0.7944,349843.0,standalone,2024-05-10 15:53:20,1623,28.6778805,77.3153984
+H022,0c676615-2652-4da2-a21e-16cd5a8f4521,HSBC CoPlay | Vasant Kunj,Delhi,South Delhi,,Pickleball,133.0,610.0,0.4034,162480.0,school,2023-11-24 12:58:12,106,28.5285097,77.1547904
+H023,0cb6ae92-36ab-4703-a5ab-89427ea29c13,Ardee Racquet Club | ARC | New Friends Colony,Delhi,South Delhi,,Pickleball,65.0,938.5,0.6207,76607.0,school,2024-05-09 17:24:47,242,28.5608151,77.2758671
+H024,0d56c373-a9df-46fd-8beb-513993c67944,Shorlax Sports Arena | Saket,Delhi,South Delhi,,"Box Cricket, Pickleball",14.0,2427.0,0.985,31071.0,standalone,2026-10-08 18:23:22,3,28.52044,77.1911272
+H025,0d90e3e4-dae0-4176-ba34-52a46dcdd2d4,Dugout Box Cricket Turf | Vikaspuri,Delhi,West Delhi,,Box Cricket,96.5,657.5,0.9784,156000.0,standalone,2024-09-13 14:09:58,20,28.6441654,77.0601797
+H026,0ef8ea91-ada2-4eec-9d05-5d8a798fad3e,Skyball Club,Delhi,North Delhi,,"Box Cricket, Pickleball",12.5,803.0,0.2987,18321.0,standalone,2025-07-31 13:54:22,871,28.6918972,77.1474539
+H027,0f62e194-1408-4dfc-bd70-e8912aa89f62,Vyom Luxury Gym and Club,Delhi,North Delhi,,Badminton,0.0,2325.0,0.9226,0.0,standalone,2026-08-12 10:36:37,0,28.7431299,77.1225678
+H028,107699ac-903d-4b3a-b8f6-4f188f2c45d0,Pick N Play | Indoor Pickleball Arena,Delhi,West Delhi,,Pickleball,47.5,1738.0,0.8621,49446.0,standalone,2025-05-19 19:09:39,151,28.6556707,77.1485201
+H029,10a62a04-c477-45a3-898a-044532fe9a14,PowerSmash Badminton,Delhi,North Delhi,,Badminton,15.0,335.0,0.7038,4821.0,standalone,2019-06-13 08:23:15,67,28.7217149,77.0899247
+H030,10f6194f-c7a0-4cf9-94b4-78bc7a2652c5,The Sports Freak Site | Nangloi,Delhi,West Delhi,,"Box Cricket, Pickleball",382.0,4704.0,1.0,328071.0,standalone,2026-06-09 11:53:04,5,28.6700987,77.0528924
+H031,1196862a-984a-4e2a-bbdb-885439b6e5fb,Pentagon Sports | Patel Nagar,Delhi,West Delhi,,Box Cricket,134.0,984.0,0.9248,236759.0,standalone,2025-08-25 12:56:23,15,28.6570993,77.1659789
+H032,12bc16ea-51fd-4d4f-ad40-6af56ddb98dd,Gulmohar Centre | Members Only Court | The Pad,Delhi,South Delhi,,Pickleball,8.5,250.0,0.9804,5196.0,standalone,2026-11-20 12:20:24,0,28.5579074,77.2119017
+H033,13910358-265d-4ac5-b989-b76bf07cfb1b,Flying Feathers Badminton Academy,Delhi,West Delhi,,Badminton,0.0,900.0,0.5952,0.0,standalone,2025-05-03 18:09:01,0,28.604326,76.9752923
+H034,15b38441-6940-4772-8a87-be990887bb26,Challengers Dugout Box Cricket | Bijwasan,Delhi,Dwarka,,Box Cricket,1.0,462.0,0.9167,1500.0,standalone,2021-11-22 11:39:53,8,28.5239065,77.0492824
+H035,16bdb2da-b003-4922-9567-df098c69aadc,Js International Pickleball Academy,Delhi,West Delhi,,Pickleball,0.0,760.0,0.754,0.0,standalone,2026-01-27 15:13:22,0,28.6743602,77.0846436
+H036,1726115e-bd17-44b2-84b3-b4aea24bd704,Sideout Indoor Arena | Chhattarpur,Delhi,South Delhi,,"Badminton, Box Cricket, Pickleball",8.5,1230.0,0.6833,9161.0,standalone,2026-11-02 13:50:28,0,28.4605462,77.1654359
+H037,1842a4f0-ce8f-412f-b48b-2495e72b710e,DMS Multisports Arena | Vivek Vihar,Delhi,East Delhi,,"Box Cricket, Pickleball",301.0,2551.5,0.6852,782625.0,school,2025-01-29 13:40:47,60,28.6709792,77.319747
+H038,1aa7a6aa-79be-448b-9bb0-49320bb8a1df,Gurukul Badminton Academy,Delhi,Dwarka,,Badminton,0.0,196.0,0.3889,0.0,standalone,2021-12-27 15:13:21,0,28.6117214,76.9698507
+H039,1ce17d16-7580-4ca1-a87f-ad826f1b301b,HOS Arena | Vikaspuri,Delhi,West Delhi,,"Box Cricket, Football",232.0,408.0,0.4048,509571.0,school,2026-03-26 14:03:15,3,28.632103,77.0754946
+H040,1d0f488b-8063-4e76-a8f8-d7cea55e7a2a,Sky Serve | Kirti Nagar,Delhi,West Delhi,,Pickleball,34.0,1064.0,0.6667,27628.0,standalone,2025-08-05 17:14:43,8,28.6513536,77.144771
+H041,1ddff957-097e-4a02-82d3-0f3c9f7d254d,Smash Cricket Zone | Tilak Nagar,Delhi,West Delhi,,Box Cricket,283.5,4293.0,0.9464,422839.0,school,2026-06-30 11:01:56,2,28.6389842,77.0870561
+H042,1f18e30f-9d48-480b-870c-9e98caed8a45,Plato Sports Arena | IP Extension,Delhi,East Delhi,,Box Cricket,238.0,922.0,0.4333,380571.0,school,2024-09-04 12:36:57,25,28.6326532,77.3011847
+H043,1fe979e3-7755-4104-aca1-1884809b245a,Pick A Ball x SportVot |  Saket,Delhi,South Delhi,,Pickleball,115.0,729.0,0.5105,114107.0,standalone,2024-12-19 14:04:19,42,28.5237532,77.2087618
+H044,203f9517-2789-468e-bd68-b788ac57a5f2,Shri Krishan Sports Arena,Delhi,North Delhi,,Box Cricket,48.0,2128.0,1.0,51429.0,standalone,2024-08-01 12:47:10,6,28.8334242,77.1799693
+H045,21e22d34-09ea-46ca-8aaa-7e005ef40d13,The Wisdom Sports Club | Box Cricket Turf,Delhi,South Delhi,,Box Cricket,3.5,672.0,1.0,5571.0,standalone,2025-09-18 14:26:29,0,28.5449804,77.3048749
+H046,21fd876c-5803-459f-80d9-dfad17eb4293,Smash2Play Box Cricket | Connaught Place,Delhi,South Delhi,,Box Cricket,84.0,407.0,0.7268,151661.0,school,2025-11-25 13:50:48,14,28.6306135,77.2126161
+H047,22cd4b15-9acb-4c6d-afbc-27a6febf0b0b,Ishita Badminton Academy,Delhi,East Delhi,,Badminton,82.0,595.0,0.3728,39536.0,standalone,2025-04-17 15:25:41,55,28.641164,77.2792347
+H048,2355988a-49b5-4cc9-bd8c-c4f6728d21cb,Axell Skydeck,Delhi,South Delhi,,Pickleball,8.5,476.0,1.0,9107.0,standalone,2026-02-03 13:53:25,7,28.4998364,77.1672748
+H049,240530d7-5be4-4481-8190-db68e4a660d4,GameOnn,Delhi,North Delhi,,"Box Cricket, Football",33.0,392.0,0.3684,63643.0,school,2026-10-24 12:37:39,0,28.6994501,77.1062215
+H050,24ef9cde-e61d-42a2-84c8-6fe8710ec5e8,Smash2Play Multisports Arena | Karol Bagh,Delhi,East Delhi,,"Badminton, Box Cricket, Pickleball",819.5,2699.5,0.6247,1138741.0,school,2025-01-06 15:17:34,92,28.6469371,77.1995392
+H051,255602c6-77a3-4828-9606-1c653af390db,Young Masters Cricket & Pickleball Arena | Vikaspuri,Delhi,West Delhi,,"Box Cricket, Pickleball",5.5,865.5,0.5423,6536.0,school,2024-08-28 16:53:38,6,28.629386,77.0670673
+H052,268ae0b3-7266-4b78-a1c1-c7c9ee2cdc10,PlayRage x Casa Dunes Pickleball Club | Vasant Kunj,Delhi,South Delhi,,Pickleball,8.0,717.0,0.6739,8571.0,standalone,2026-10-19 16:37:41,0,28.5444053,77.1330429
+H053,27139729-c3da-420a-8db7-ad756a6c725c,Playcube Pickleball Arena | Patel Nagar,Delhi,West Delhi,,Pickleball,8.0,1082.0,0.9661,6000.0,school,2026-02-02 14:15:57,2,28.6477022,77.167849
+H054,2714b140-e599-4dca-8fb7-f5a48793a491,Playcube Badminton Arena | Punjabi Bagh,Delhi,West Delhi,,Badminton,240.0,910.0,0.5702,128571.0,school,2025-09-29 13:15:56,61,28.6723087,77.1338457
+H055,2778004d-c75e-43af-96a9-68552dfadd8d,CoPlay | Lajpat Nagar,Delhi,South Delhi,,Pickleball,80.0,621.0,0.4349,105906.0,school,2024-11-20 00:26:03,459,28.5751072,77.2442254
+H056,2ad04c2c-a7f3-414f-91b2-da9a9d922f38,Ace Pickleball | Janak Cinema,Delhi,West Delhi,,Pickleball,5.0,1652.0,0.9833,3429.0,standalone,2025-04-25 15:03:05,136,28.6109304,77.0938778
+H057,2b10bdba-8452-408b-903c-42c296a2e6e6,Euphoria Sports | India Gate | Connaught Place,Delhi,South Delhi,,"Box Cricket, Pickleball",155.5,2472.0,0.5518,269143.0,school,2026-02-24 11:47:06,24,28.6158155,77.2361067
+H058,2bca8474-ef02-491c-a95a-6c723b4d6db1,Dugturf Box Cricket,Delhi,North Delhi,,Box Cricket,0.0,588.0,0.875,0.0,standalone,2024-11-06 11:54:44,0,28.7908384,77.1510044
+H059,2c3f509b-cb1c-43b4-b288-8f8842de61d0,PLAY YARD | Dwarka Sector 7,Delhi,Dwarka,,"Box Cricket, Pickleball",103.5,954.0,0.9464,150643.0,standalone,2026-02-25 12:31:44,13,28.5829496,77.0752425
+H060,2d0a5093-ab25-43dc-bc4d-bf120745ab65,James Sports Arena,Delhi,West Delhi,,Box Cricket,16.0,392.0,0.7,20571.0,standalone,2024-05-09 18:09:14,6,28.6647206,77.0645169
+H061,2e313bbf-795c-4005-886c-2a38197f9202,Smash2Play Turf | Anand Vihar,Delhi,East Delhi,,Box Cricket,171.5,2006.0,0.995,249536.0,standalone,2026-06-08 17:53:14,2,28.6360671,77.3193916
+H062,2ea07800-8b73-4ea1-87ad-1edc1ed2d316,Wellbeing Nutrition X The Blue Court | Khan Market,Delhi,South Delhi,,"Badminton, Pickleball",48.0,1298.0,0.42,46941.0,school,2025-11-19 16:31:44,38,28.5945018,77.2256372
+H063,304bb0f3-bad1-4021-9bf2-e953666870eb,DB Club | Rohini,Delhi,North Delhi,,Box Cricket,8.0,2688.0,1.0,12000.0,standalone,2026-06-02 16:30:13,2,28.7356273,77.0934515
+H064,31e24b4f-9159-476a-af73-e5cc9b2f8cbe,Cielo Disparo Sports | Paschim Vihar,Delhi,West Delhi,,Badminton,299.0,987.0,0.6184,156482.0,school,2025-06-26 11:44:02,84,28.6648685,77.0965315
+H065,32023180-f56e-4192-a57c-10a75ebc1736,Signature Football Academy And Cricket Ground,Delhi,North Delhi,,Cricket,0.0,196.0,1.0,0.0,standalone,2023-06-30 16:52:03,1,28.772364,77.206169
+H066,32a7a280-410d-489b-bfef-909b3e59c33f,DinkIt Delhi | Rooftop Pickleball,Delhi,West Delhi,,Pickleball,38.5,2016.0,1.0,37848.0,standalone,2025-07-29 11:53:11,488,28.660951,77.1494392
+H067,33723a3d-1acf-47a1-8aef-4cabccf0373e,Shot | Cricket Ground,Delhi,South Delhi,,"Box Cricket, Cricket",209.0,1782.5,0.9362,402643.0,school,2025-08-22 14:30:15,4,28.5310666,77.1451858
+H068,3443eb64-0a65-4cc7-bee2-f5a683f5bbd9,Turf Titans,Delhi,East Delhi,,Box Cricket,72.0,1210.0,0.6002,192857.0,school,2025-02-04 17:16:40,69,28.6550639,77.3139057
+H069,34e463a4-2213-4813-be1d-96aeacdc3598,Smash N Serve Pickle Club | GTB Nagar,Delhi,North Delhi,,Pickleball,160.5,935.5,0.6187,137228.0,school,2025-12-17 16:09:01,928,28.695521,77.2058731
+H070,36d0ffc7-1627-4ae4-99bf-c9dfd4566e40,Champs Battlefield,Delhi,Dwarka,,Football,0.0,1204.0,0.7544,0.0,standalone,2024-06-10 11:11:53,4,28.5664111,77.013857
+H071,36ea11a9-8046-4f05-92a7-bc64abc07297,Conscient Sports | Vasant Kunj,Delhi,South Delhi,,"Basketball, Football",167.5,472.5,0.3125,342188.0,school,2018-08-02 05:15:42,157,28.5086098,77.1665344
+H072,373c2ba2-26c6-419d-8661-83e83fc0c08b,Cielo Disparo Sports | Rohini,Delhi,North Delhi,,Badminton,451.0,870.0,0.5451,211179.0,school,2024-03-13 16:12:55,219,28.7053217,77.1192531
+H073,378111fa-20d4-4156-8b86-705787938363,The Blue Court x Dugout,Delhi,West Delhi,,Pickleball,2.0,609.0,0.4028,1607.0,school,2026-08-21 11:39:12,0,28.644607,77.1944798
+H074,38f48678-438f-43b7-8af3-4c602b53e309,RULO Pickleball | Holiday Club,Delhi,South Delhi,,Pickleball,177.0,923.0,0.9695,210193.0,standalone,2025-05-16 15:56:41,130,28.544586,77.228191
+H075,396a4861-8f9e-4d1a-9889-9efb4755180a,Euphoria Sports | Karkardooma,Delhi,East Delhi,,"Box Cricket, Pickleball",291.5,2652.5,0.6767,361929.0,school,2026-03-26 08:47:09,35,28.6504642,77.2955463
+H076,39e41aac-5a43-4bde-8f1a-8dc74446e145,Dace Athletic Club | RK Puram,Delhi,South Delhi,,"Box Cricket, Pickleball",288.5,2329.5,0.5943,1103786.0,standalone,2026-07-07 13:32:11,41,28.5573755,77.1778539
+H077,3b4335c3-d3ab-4b60-a4dc-61112f0b9497,Bharti Sports Excellence,Delhi,East Delhi,,"Basketball, Football, Pickleball",110.5,283.5,0.1875,112714.0,school,2022-09-16 12:55:42,14,28.6394882,77.2881361
+H078,3b5324d1-855f-4111-8de7-14f07eb0ee63,PIBOX | Pitampura,Delhi,North Delhi,,Pickleball,0.0,672.0,1.0,0.0,school,2025-11-12 10:28:06,1,28.6918967,77.1083784
+H079,3bae60f1-2f45-4524-874a-07737cc4e770,Khel Kood Sports Arena,Delhi,Dwarka,,"Box Cricket, Cricket, Pickleball",0.0,5060.0,0.9768,0.0,school,2020-09-03 12:25:30,1,28.5180724,77.0522878
+H080,3cb1b783-5a12-4170-81e7-95e7b278781f,The Shuttle House | Palam Vihar,Delhi,Dwarka,,Badminton,67.0,1596.0,1.0,43714.0,standalone,2026-07-09 14:21:33,3,28.5242304,77.0493858
+H081,3e1ee1c4-8582-45c9-a58f-36a0bda0e131,NCB Ace Arena | Mayur Vihar,Delhi,East Delhi,,Box Cricket,2.0,84.0,1.0,2571.0,school,2024-07-04 15:12:34,2,28.6086219,77.3305813
+H082,3edf442a-c7b6-431b-9025-814ae10ad655,Delight Shuttlers,Delhi,North Delhi,,Badminton,395.0,1279.0,0.8014,119309.0,standalone,2021-02-06 13:51:55,66,28.7095659,77.0804245
+H083,3f771920-3b80-440c-98f9-247446f929fa,Dynamic Shuttlers Badminton Academy,Delhi,West Delhi,,Badminton,26.0,291.0,0.2735,12536.0,standalone,2022-12-26 15:45:39,0,28.6736952,77.0993057
+H084,412d8493-20a0-4013-8c87-7e7ce82a842c,Smash2Play Turf | Saket,Delhi,South Delhi,,Box Cricket,769.5,2050.0,0.7707,1751973.0,school,2026-07-17 10:35:52,17,28.5238583,77.2071287
+H085,42d44395-553f-424b-a856-df0991d0dfb9,CAMP 048 | GK 1,Delhi,South Delhi,,"Box Cricket, Football, Pickleball",248.5,1600.0,0.6015,669509.0,standalone,2026-08-04 17:15:24,17,28.5478634,77.2470384
+H086,43a75264-5bef-4c70-84e1-457d3beeaa0e,Olympic Tennis and Badminton Academy,Delhi,South Delhi,,Badminton,310.0,952.0,0.9444,323571.0,standalone,2024-07-18 15:47:58,20,28.5087247,77.1491392
+H087,44b0f61b-e03b-46e9-8446-3593e26b6421,The Blue Court x Dual Court | New Era,Delhi,Dwarka,,Pickleball,74.0,906.5,0.568,59464.0,school,2026-08-10 18:14:39,1,28.5558681,77.0395177
+H088,4586c157-52cc-4416-a041-33563f0a3586,Smash2Play Badminton Academy | Saket,Delhi,South Delhi,,Badminton,268.0,362.0,0.6805,179876.0,school,2022-06-16 10:45:40,137,28.5234806,77.2094377
+H089,45db31c5-7520-4eb2-8677-5ce3290eb240,The Pad | Gulmohar Centre,Delhi,South Delhi,,Pickleball,359.0,760.0,0.8482,349500.0,standalone,2025-08-04 12:35:04,64,28.5579074,77.2119017
+H090,45fd1d2e-1032-424f-b50d-0f5213dec6bb,PLAY HAUS | Rohini,Delhi,North Delhi,,"Box Cricket, Pickleball",596.5,4029.0,0.9993,1228286.0,standalone,2026-01-20 16:12:02,32,28.7271793,77.1143447
+H091,4745070a-9c85-4b28-8122-adf53ad14764,Bobby Badminton Academy,Delhi,West Delhi,,Badminton,6.0,290.0,0.5754,2829.0,standalone,2024-02-27 13:23:22,19,28.6215335,77.1587292
+H092,475965c9-c607-4b09-8e3a-87ab6c40c477,Smash2Play Turf | Patel Nagar,Delhi,West Delhi,,Box Cricket,538.0,1810.0,0.7883,745393.0,standalone,2024-02-08 16:57:47,50,28.657604,77.1672374
+H093,477fd474-b131-4702-81f3-ed96982a05e3,Neelachal Pickleball Academy | Pitampura,Delhi,North Delhi,,Pickleball,2.0,180.0,0.4286,643.0,school,2024-09-16 17:16:04,9,28.6906822,77.1067216
+H094,48ebd2dc-bd84-406d-ac40-d1a42ab882c5,Lets Pickle | The Pickleball Club,Delhi,West Delhi,,Pickleball,18.0,1680.0,1.0,15429.0,standalone,2025-04-30 14:28:17,88,28.6370695,77.1379002
+H095,4b5f8c9f-f0c8-4590-8ee3-01b3799f22a5,CricPRO,Delhi,West Delhi,,Box Cricket,33.0,217.0,0.4306,39000.0,school,2025-02-26 14:19:36,21,28.6531783,77.0717007
+H096,4b68cdd5-272f-4bc4-a8aa-1358bb52e839,Shiv Hansa Badminton Academy,Delhi,South Delhi,,Badminton,9.0,734.0,0.5461,3848.0,standalone,2025-08-19 12:40:12,2,28.4723889,77.1293889
+H097,4bf9383d-79e9-4e42-af99-0e21e60ae5d8,AXR Sports | Dwarka,Delhi,Dwarka,,Box Cricket,132.5,564.0,0.9592,255536.0,standalone,2024-05-29 11:33:27,1,28.5837317,77.0751706
+H098,4c6854de-3992-4969-bdd2-da2947bdca83,QGIS Multisports Arena | Dilshad Garden,Delhi,East Delhi,,"Box Cricket, Pickleball",306.5,2276.5,0.6664,644116.0,school,2024-07-24 12:58:54,46,28.6814193,77.310215
+H099,4d1c69df-3199-4896-90c5-ba6e7b6c6b74,SR Shuttlers,Delhi,North Delhi,,Badminton,3.0,114.0,0.2545,964.0,standalone,2022-10-17 12:41:47,1,28.7469375,77.1976406
+H100,4d34c9fa-f4f3-4253-b378-ef2c63f3bfd9,Ethical Tennis Academy | Janakpuri,Delhi,West Delhi,,"Box Cricket, Pickleball",32.5,550.0,0.6138,30321.0,school,2021-07-29 12:56:16,1,28.6256849,77.0875757
+H101,4dbf5a10-69b8-432b-b37e-98925983fd2b,Mark Sports Badminton Academy,Delhi,West Delhi,,Badminton,2.0,301.5,0.5667,857.0,standalone,2024-01-10 12:40:53,14,28.65779,77.1170091
+H102,4e32cd81-5747-4d3d-a002-cf2bb7409fc7,Playcube Pickleball Arena | Punjabi Bagh,Delhi,West Delhi,,Pickleball,8.5,957.0,0.5996,9089.0,school,2025-09-29 13:13:37,38,28.6723087,77.1338457
+H103,5168f6ed-c6a9-44ae-abfd-ad2fa22ccf42,Nova Arena,Delhi,West Delhi,,"Box Cricket, Pickleball",50.0,240.0,0.1158,107143.0,school,2025-11-25 15:53:06,0,28.6321953,77.1157683
+H104,51e016d7-b888-4f32-9afa-6d437c0e8a53,Mark Sports Badminton Academy,Delhi,West Delhi,,Badminton,22.0,89.0,0.106,11786.0,school,2024-09-03 17:18:28,3,28.6709947,77.1332177
+H105,533f371b-50cc-402e-a0d1-8ff0a60f1158,Racket Rebels Badminton Academy | Janakpuri,Delhi,West Delhi,,Badminton,380.0,881.0,0.5827,206946.0,school,2024-06-18 15:36:36,239,28.6265656,77.0858452
+H106,55d88df5-881b-4b1c-8728-d8172e303fd0,Net Positive Sports Arena,Delhi,East Delhi,,Pickleball,1.5,48.0,1.0,964.0,standalone,2026-11-23 14:23:18,0,28.6578661,77.3073112
+H107,5896f7c7-a2ab-4aed-9752-df1126e85450,RallyO | Pitampura,Delhi,North Delhi,,Pickleball,78.5,770.5,0.4828,45991.0,school,2025-09-03 14:55:46,19,28.697119,77.1476961
+H108,58db4e48-629b-47b6-a301-443f2ed41f34,CASC Pickleball,Delhi,Dwarka,,Pickleball,9.5,480.0,0.3175,5625.0,school,2026-06-26 12:43:01,0,28.5901263,77.064784
+H109,5b11738d-dff2-495c-83c6-eb2c66640941,Players Arena,Delhi,South Delhi,,Cricket,41.5,170.0,0.3917,122196.0,school,2026-03-31 11:17:41,0,28.5611436,77.2414684
+H110,5e3e8704-1c5f-40a1-b508-54969696c47f,The Smash Lab | Radisson MG Road,Delhi,South Delhi,,Pickleball,4.0,591.0,0.5863,3857.0,standalone,2026-03-26 11:17:31,6,28.5030278,77.1715164
+H111,60c472b9-9336-4e3e-9702-4abd594429b3,The Racket Club | Mayapuri (Indoor),Delhi,West Delhi,,"Badminton, Pickleball",72.5,1745.0,0.7855,43879.0,standalone,2025-12-11 02:53:43,44,28.6297652,77.1261125
+H112,61ac75b8-f2ea-4125-aea7-4b1849002ba9,D3 Sports Badminton | Punjabi Bagh,Delhi,West Delhi,,Badminton,213.0,707.5,0.6016,114107.0,school,2023-07-06 15:17:49,62,28.6709947,77.1332177
+H113,62bc5add-06e0-4f4e-946d-c618466e3c81,Pikl Pro Arena | Paschim Vihar,Delhi,West Delhi,,Pickleball,24.5,126.0,0.075,17732.0,school,2025-06-13 15:41:52,34,28.6721293,77.1064362
+H114,63de594a-3cc4-4b06-91ed-99208a5126c1,Aim Olympic Badminton Academy | Dwarka,Delhi,Dwarka,,Badminton,193.0,338.0,0.6706,82714.0,school,2024-11-29 12:43:28,89,28.5595347,77.0573148
+H115,63ed6d7c-4089-409a-810f-92f4b7eabe64,Sports Verse,Delhi,North Delhi,,"Badminton, Pickleball",46.5,715.5,0.3549,30000.0,school,2026-04-17 11:30:14,5,28.7133331,77.1860469
+H116,6448d591-8b2b-419d-bfdf-1586b2340143,RSSA Pickleball Academy | Defence Colony,Delhi,South Delhi,,Pickleball,62.0,1528.0,0.9574,44411.0,standalone,2024-08-13 12:35:16,99,28.5764095,77.2310012
+H117,646e50e7-b173-48ed-a50f-27ff3d7afc74,Apex Arenaa,Delhi,Dwarka,,Box Cricket,0.0,672.0,1.0,0.0,standalone,2025-08-26 12:31:55,0,28.6255394,77.0462639
+H118,667a03e8-60a5-42c7-886b-26ad6632213d,CoPlay | Lodhi Road,Delhi,South Delhi,,Badminton,610.5,918.0,0.9107,456567.0,standalone,2025-02-04 17:22:37,578,28.583892,77.2367718
+H119,66e57193-e981-4eb9-bfec-a6fcd6733b7e,D3 Sports | Pitampura,Delhi,North Delhi,,Box Cricket,71.5,318.0,0.5408,121500.0,school,2022-06-24 13:04:11,30,28.6924958,77.1085612
+H120,67dea9cb-4aca-4aba-9236-76abf91e3cba,Krishna Sports Academy | Najafgarh,Delhi,Dwarka,,"Badminton, Box Cricket",230.0,4476.0,0.8669,251250.0,standalone,2025-06-04 11:56:36,9,28.6175265,76.9930365
+H121,69013a73-294f-4d4b-a423-d60665a2022c,Playcube Box Cricket | Punjabi Bagh,Delhi,West Delhi,,Box Cricket,40.5,296.0,0.5564,75857.0,school,2025-09-29 13:11:03,58,28.6723087,77.1338457
+H122,692290e7-663a-4a5c-b79e-682d7a896e56,The Sports Yard,Delhi,North Delhi,,"Box Cricket, Football, Pickleball",14.0,1439.0,0.4319,27000.0,school,2025-11-10 12:27:55,2,28.7106358,77.1526489
+H123,69d656ab-7484-4eaf-8804-42ed0352df9a,Wellbeing Nutrition x The Blue Court (Excellence Sports)| Pickleball/Padel | Vasant Kunj,Delhi,South Delhi,,Pickleball,31.5,764.0,0.5053,40432.0,school,2025-09-25 15:02:34,36,28.5383791,77.1384783
+H124,6a7c0f6f-7518-4987-9c25-ddeb6a60101d,R2 Box Cricket | Uttam Nagar,Delhi,West Delhi,,Box Cricket,0.0,672.0,1.0,0.0,standalone,2025-11-10 13:35:23,0,28.6156318,77.0469564
+H125,6ac304b2-4027-4bd2-97a8-df5230ee2a6d,BS Badminton Academy,Delhi,North Delhi,,Badminton,4.0,172.0,0.5119,1714.0,standalone,2022-04-01 12:30:57,2,28.7332561,77.0634442
+H126,6b039855-97c4-4ed1-8c75-0ea91b17662f,Punjabi Bagh Club | Fusion Play Arena Pickleball,Delhi,West Delhi,,Pickleball,102.0,980.0,0.9722,121875.0,standalone,2024-10-15 15:55:28,41,28.6659736,77.1313473
+H127,6f0fa2a4-19be-4d87-a3dc-d475dcddce13,City Pickleball Centre,Delhi,North Delhi,,Pickleball,43.0,1266.0,0.8373,21536.0,mall,2025-12-23 13:24:16,7,28.7029553,77.158374
+H128,7014c198-1987-4c05-bc5e-aaabe8a1a193,RULO Indoor Pickleball | Pacific Jasola,Delhi,South Delhi,,Pickleball,57.0,880.0,0.873,53462.0,mall,2025-09-13 13:27:51,308,28.5376955,77.2830443
+H129,705cd662-e3af-4292-b0c0-dd0b927c3fde,Pickies | GTB Nagar,Delhi,North Delhi,,Pickleball,189.5,420.0,0.8824,101518.0,school,2025-10-22 10:36:01,34,28.7048774,77.2096105
+H130,71cdfa9c-03e4-44f0-b52c-79c394496087,M10 Box Cricket and Football,Delhi,North Delhi,,Box Cricket,154.0,1556.0,0.7312,271286.0,mall,2024-12-20 13:38:26,128,28.7150839,77.1199818
+H131,73fa1664-b0dd-479f-81e7-ff93ada33840,Aventrix Sports | Patel Nagar,Delhi,West Delhi,,Pickleball,98.0,1003.5,0.9955,76755.0,standalone,2025-10-15 14:55:15,121,28.6567007,77.1658776
+H132,75cb791a-fe94-4c16-981d-df3cc1b46d1b,Narayana Singh Sports Club,Delhi,South Delhi,,Box Cricket,272.5,3360.0,1.0,315321.0,standalone,2024-06-07 15:17:51,10,28.505765,77.239198
+H133,7814ed07-2256-4b48-9369-5e15c68c2461,SN Badminton Academy ll Rohini Sec 24,Delhi,North Delhi,,Badminton,7.0,526.0,0.3479,2992.0,standalone,2025-07-15 16:46:16,21,28.7229389,77.0896372
+H134,7b1772e2-9e2b-4866-9764-44b6de1f1aad,Aim Olympic Badminton Academy | Ashok Vihar,Delhi,North Delhi,,Badminton,136.0,275.0,0.5169,64821.0,school,2024-10-09 12:41:54,74,28.6975792,77.1728237
+H135,7b39979a-f3a3-4296-9eba-4e75e7ef76e9,Mira Sports Centre,Delhi,West Delhi,,Pickleball,29.0,409.5,0.457,30474.0,school,2025-12-09 12:59:38,12,28.6312214,77.0938728
+H136,7c4d80c0-9db0-4dfa-a2a0-7f057b7a60c5,Titiksha Box Cricket,Delhi,North Delhi,,Box Cricket,12.0,508.0,0.6414,19286.0,mall,2026-11-25 18:04:41,0,28.7330225,77.1115085
+H137,7ce38d22-b2f5-4d49-a897-21424ee23aff,Shri Durga Badminton Academy,Delhi,North Delhi,,Badminton,86.0,818.0,0.4058,36857.0,standalone,2024-05-29 11:45:23,256,28.714024,77.10269
+H138,7cefe1ff-1b49-4157-b40f-cdde307a89db,Delhi Champion Badminton Academy | Kirti Nagar,Delhi,West Delhi,,Badminton,149.5,1193.5,0.888,80089.0,standalone,2026-09-23 15:49:35,5,28.6556707,77.1485201
+H139,7fe8cdd4-569a-4996-8334-43f6264ed565,Flora Convent Pickleball Arena,Delhi,North Delhi,,Pickleball,1.0,308.0,0.6471,857.0,school,2025-10-29 11:11:16,6,28.6869252,77.1385123
+H140,7ffd5668-25c7-459d-8a57-50a92672b934,Grow Pickleball | Defence Colony Sports Complex,Delhi,South Delhi,,Pickleball,8.0,1344.0,1.0,450.0,standalone,2024-06-16 14:59:55,37,28.571328,77.231702
+H141,81fa91ff-40ad-4e8f-aed6-429501629709,Vasant Vihar Club | Members Only,Delhi,South Delhi,,"Badminton, Basketball, Pickleball",252.75,2913.0,0.9908,722.0,standalone,2024-04-22 12:55:20,4,28.564104,77.155786
+H142,83574028-aa7f-40cf-a657-7c5d27af8a0c,PickleJoy,Delhi,South Delhi,,Pickleball,75.0,1496.0,0.9894,49007.0,standalone,2024-12-23 11:24:36,29,28.5683103,77.2354646
+H143,838fa8ac-f8f6-4c95-9b5a-240560ad4c29,Smash and Spin | Model Town,Delhi,North Delhi,,Pickleball,271.0,883.0,0.8299,279643.0,standalone,2025-06-04 17:04:35,10,28.6984198,77.1922225
+H144,8395fd88-cd0c-4552-9b35-b14a8debf00c,Club 8 Pickleball | Mayur Vihar III,Delhi,East Delhi,,Pickleball,1.0,504.0,0.5,536.0,standalone,2025-12-05 13:21:37,0,28.6059968,77.3331969
+H145,83b1fbf4-f71b-4e25-9555-a892ac7072c4,The Pickle Club | Dirty Good,Delhi,South Delhi,,Pickleball,107.5,1036.0,0.9737,129643.0,standalone,2025-04-11 16:13:15,330,28.570656,77.1858638
+H146,8518a371-5c08-4426-b3bb-e892db265465,Kalindi Public School | Badminton Courts,Delhi,South Delhi,,Badminton,0.0,328.0,0.4505,0.0,school,2026-08-04 11:35:18,0,28.5162326,77.3064238
+H147,8592d948-1a89-4e50-a031-f81e361779d9,NSA Sports Arena,Delhi,Dwarka,,Football,0.0,1008.0,0.7059,0.0,standalone,2023-01-10 16:28:16,1,28.6097133,76.9540896
+H148,85bc477b-b706-4072-a917-ac24efebc4b6,RAPPA Akshya Pratisthan | Pickleball Courts,Delhi,South Delhi,,Pickleball,1.0,364.0,1.0,1071.0,standalone,2026-11-10 14:57:26,0,28.5156056,77.1614639
+H149,8972a2bb-f02b-422f-8b5b-7f1bb302d174,Janki Devi Pickleball,Delhi,West Delhi,,Pickleball,2.0,520.0,0.5159,1714.0,school,2026-02-12 12:47:19,1,28.6420028,77.1916048
+H150,8a515959-7cca-4859-a4b3-b08aaa304b4d,DTA Badminton Academy | Pitampura,Delhi,North Delhi,,Badminton,60.0,301.0,0.5375,31607.0,school,2025-04-18 13:35:57,7,28.7175367,77.1440905
+H151,8bc23cb2-01df-4b4b-b770-8f99667dd061,Elite Sports Club | Dwarka,Delhi,Dwarka,,Badminton,629.0,1212.0,0.8016,311196.0,standalone,2026-02-27 17:12:18,12,28.5615162,77.0508445
+H152,91220764-5868-4e14-88eb-68accf186cf4,Viva Sports,Delhi,North Delhi,,"Badminton, Box Cricket, Football",50.0,2105.0,0.8795,33321.0,standalone,2021-02-22 16:52:10,160,28.734603,77.1833447
+H153,92ea9dae-ddf9-4161-af4f-95900319d7b4,Pickleball by Rising Star Sports Academy,Delhi,North Delhi,,Pickleball,3.0,616.0,0.6111,2143.0,school,2025-11-28 13:33:41,0,28.6876647,77.1403184
+H154,94b3adc8-9ba7-4130-b05d-964e9395905d,Box Arena | Preet Vihar,Delhi,East Delhi,,Box Cricket,89.5,208.0,0.391,168321.0,school,2026-02-27 14:15:18,7,28.6417257,77.2924947
+H155,9897cd66-61a4-4798-be96-a3f340b3852c,Wellbeing Nutrition x The Blue Court x SportVot (Excellence Sports) | Football/Box Cricket | Vasant Kunj,Delhi,South Delhi,,Box Cricket,75.0,426.5,0.2821,308143.0,school,2025-12-02 16:54:20,42,28.5385346,77.1385159
+H156,99173ea9-4246-4eeb-b8f8-3de541b504e0,Cielo Disparo Sports | Vikaspuri,Delhi,West Delhi,,Badminton,495.0,987.0,0.6184,233518.0,school,2024-09-21 14:53:00,118,28.638032,77.060985
+H157,9954cb85-fc1a-4c62-9763-b938202e07dd,Outplay | Chhatarpur,Delhi,South Delhi,,Box Cricket,36.0,2682.0,0.9978,57857.0,standalone,2026-10-29 16:55:23,0,28.481849,77.1848289
+H158,99d0b841-c8c4-4c1f-9057-64a19fa84491,Galaxy Arena | Wazirabad,Delhi,North Delhi,,Box Cricket,66.0,1344.0,0.75,66429.0,standalone,2026-08-07 12:34:18,0,28.7290822,77.2195965
+H159,9b19303a-f6be-4324-bfd6-100b0965a183,Playcube Box Cricket | Patel Nagar,Delhi,West Delhi,,Box Cricket,68.0,541.0,0.9661,111482.0,school,2026-02-02 14:12:40,11,28.6475798,77.1677954
+H160,9d474f78-282b-4daa-8d51-ce520966ce7a,Iconic Cricket Turf Sports Arena,Delhi,West Delhi,,Box Cricket,60.5,529.0,0.7872,101062.0,standalone,2025-08-27 17:10:46,18,28.6579471,77.0668058
+H161,9d75dfed-b90b-4ce4-9ec5-cc4dc34bcf21,New Friends Club,Delhi,South Delhi,,Badminton,53.5,292.0,0.6518,22929.0,standalone,2024-04-28 11:52:13,59,28.56247,77.265975
+H162,9e02e39e-f964-44c0-a16b-730f49f85989,Unique Box Cricket | Indoor Cricket Arena,Delhi,West Delhi,,Box Cricket,0.0,484.0,0.9603,0.0,standalone,2026-05-26 11:34:31,0,28.6037628,76.9559588
+H163,9e77b1dd-2296-4607-9165-8e09cb855774,SN Badminton Academy | Paschim Vihar,Delhi,West Delhi,,Badminton,59.0,499.0,0.4455,27530.0,standalone,2024-02-27 16:22:46,40,28.6736699,77.0855844
+H164,9fd8e449-210a-4f21-9382-5fe6ccaeb28c,HSBC CoPlay | Basecamp KNC,Delhi,South Delhi,,Pickleball,30.0,496.0,0.369,27749.0,school,2026-04-14 17:23:41,31,28.556044,77.2170861
+H165,a07c6141-bf7f-45e5-8236-43b047322611,Stumps & Stories Box Cricket | Dwarka,Delhi,Dwarka,,Box Cricket,0.0,672.0,1.0,0.0,standalone,2026-10-12 14:06:03,0,28.5562337,77.005548
+H166,a0b735b8-506f-4553-bca7-fc0040c0a20a,Go Pickle | Janakpuri,Delhi,West Delhi,,Pickleball,0.0,504.0,1.0,0.0,standalone,2025-08-05 15:51:21,1,28.6338021,77.0892929
+H167,a11daf2f-17ce-455e-8944-03c358bc0bba,Offside,Delhi,South Delhi,,Football,12.0,672.0,1.0,25714.0,standalone,2020-11-23 14:28:05,5,28.4409438,77.1730785
+H168,a2b3ac62-e9f2-4b12-9238-8f0e7059cfb0,Cielo Disparo Sports | Ashok Vihar,Delhi,North Delhi,,Badminton,721.0,1122.0,0.703,422036.0,school,2023-12-14 16:01:25,150,28.6935707,77.180216
+H169,a5542e71-b263-45d2-a7fe-d5de66a67f90,Perfect Smash Badminton Academy,Delhi,North Delhi,,Badminton,0.0,941.0,0.6224,0.0,standalone,2026-05-13 16:55:28,3,28.7357372,77.0114474
+H170,a67c89fd-95b3-4879-891d-24db6c0cac18,RG Game Zone,Delhi,North Delhi,,Box Cricket,0.0,672.0,1.0,0.0,standalone,2026-10-12 13:43:51,0,28.707443,77.0833645
+H171,a9433842-09f7-4a6e-be24-49a40ca9fa82,Frontier FC Ground,Delhi,Dwarka,,Football,1.0,257.0,0.2914,1607.0,school,2024-10-17 15:29:00,0,28.5623891,77.0155391
+H172,a97783a8-7eb1-4e09-b242-7c0ca90b2ad0,PlayPlex Turf | Brilliant Convent School,Delhi,North Delhi,,Box Cricket,120.0,1352.0,0.7101,231429.0,school,2023-05-23 09:26:48,7,28.69204,77.1049286
+H173,abad230c-df0e-48f9-a7c5-f6c69f37f238,Rising Star Sports Academy | Pitampura,Delhi,North Delhi,,"Basketball, Football",205.0,265.0,0.2156,220179.0,school,2025-10-07 11:49:26,1,28.6876647,77.1403184
+H174,acf36111-4d24-4861-96ba-c0834fd79e0b,Rebound Ace Pickleball Academy,Delhi,South Delhi,,Pickleball,26.0,1257.0,0.7876,26839.0,standalone,2023-05-12 12:09:25,14,28.561973,77.155665
+H175,acfda09a-7883-45c1-aafc-9020876dfd01,CoverDrive Cricket Ground,Delhi,West Delhi,,Box Cricket,33.0,364.0,0.6842,56571.0,school,2020-03-01 12:12:13,30,28.665472,77.0866013
+H176,ad1e8ba4-f70a-4266-a276-5e21462f4185,Resonate Pickleball | Paschim Vihar,Delhi,West Delhi,,Pickleball,0.0,1008.0,1.0,0.0,standalone,2025-11-18 13:22:58,0,28.668197,77.0945777
+H177,ad8d2b88-9a39-4355-bfbf-8b939f37a467,Dwarka Smaash Box,Delhi,Dwarka,,Box Cricket,416.0,2688.0,1.0,534857.0,standalone,2025-11-07 14:23:19,1,28.5598074,77.0162992
+H178,aeb9e3f2-428b-4d73-bb2e-9e065565b272,Aventrix 360 | Patel Nagar,Delhi,West Delhi,,Box Cricket,199.5,532.0,1.0,399166.0,standalone,2026-10-27 18:29:02,22,28.6566728,77.1658702
+H179,af79b580-ab6f-4b69-93e2-3f19404f6b3f,RK Sports Club,Delhi,North Delhi,,Badminton,0.0,672.0,1.0,0.0,standalone,2025-06-25 09:13:55,3,28.7934799,77.1455278
+H180,b11383c4-36e2-48f0-8b19-e6e7c1b77d55,Big Box Cricket | Punjabi Bagh,Delhi,West Delhi,,Box Cricket,116.0,479.0,0.9504,198857.0,school,2022-04-07 11:55:03,19,28.66125,77.1241601
+H181,b22289cf-9262-4495-8bc7-698354cb0f1b,DRIC Turf Cricket | Patel Nagar,Delhi,West Delhi,,Box Cricket,15.5,236.0,0.4436,23571.0,standalone,2024-03-18 16:23:23,109,28.6571103,77.1662016
+H182,b27a5ec7-c4a6-48f2-83bc-d3efe02d8390,GOAT Pickleball GK2 | E Block Gurdwara Rd,Delhi,South Delhi,,Pickleball,209.0,504.0,1.0,266722.0,standalone,2025-11-14 16:11:39,242,28.5354829,77.2456845
+H183,b33d4992-3d45-4b4e-bb37-d24f849bf2c6,The Pickle Lane | I.P Extension,Delhi,East Delhi,,Pickleball,3.5,238.0,0.5312,3161.0,school,2026-07-01 14:41:02,0,28.627077,77.3055368
+H184,b39f74ae-1950-420d-9144-72b0d8e996fe,The Paddock x Sportvot | Rohini 11,Delhi,North Delhi,,Box Cricket,356.0,798.0,0.3958,704700.0,school,2026-04-15 14:23:35,12,28.7344174,77.1093342
+H185,b4ae83bc-d541-4386-b779-e076baee266f,Dugout Sports | Roop Nagar,Delhi,North Delhi,,"Box Cricket, Pickleball",112.5,566.0,0.5945,159107.0,school,2024-10-10 15:21:27,17,28.6878694,77.2025082
+H186,b4d6687b-d8f3-4e20-8c75-5212b75dee5d,Mansi Goel Badminton Academy,Delhi,North Delhi,,Badminton,67.0,258.0,0.2194,40875.0,school,2026-08-25 16:57:04,40,28.6921807,77.1670297
+H187,b52d4918-28f2-4712-b847-d693d92a3041,Pickle Gallery,Delhi,North Delhi,,"Badminton, Pickleball",25.5,1982.0,0.9831,14893.0,standalone,2026-05-22 14:11:34,1,28.7047071,77.1601167
+H188,b87fb479-63f9-48b0-b82f-12cf954c504b,QuickShot Box Arena | Narela,Delhi,North Delhi,,Box Cricket,0.0,416.0,0.8739,0.0,school,2026-05-07 17:32:06,0,28.8719332,77.0808048
+H189,b9452159-df62-4e23-9dc0-add652d01a9f,The Cricket Zone | IP Extension,Delhi,East Delhi,,Box Cricket,0.0,272.0,0.4857,0.0,school,2025-09-29 16:09:01,4,28.6319061,77.3142843
+H190,b9fbdc6c-4ff8-42d8-8fdd-bc3c1a1b50db,RULO Pickleball and Padel | Panchshila Club,Delhi,South Delhi,,Pickleball,202.0,952.0,1.0,238774.0,standalone,2024-07-10 12:11:07,315,28.543572,77.210163
+H191,ba4c1d9a-2343-49b1-980e-fc43cbf89512,BS7 Sports | Vikaspuri,Delhi,West Delhi,,Box Cricket,8.0,732.0,0.5027,8571.0,school,2026-09-08 11:46:01,0,28.6331588,77.0711907
+H192,bb9c306f-8f7e-4822-b051-8dc2d855f6cd,Anshul Badminton Academy,Delhi,North Delhi,,Badminton,23.0,411.0,0.2718,9857.0,mall,2021-03-31 12:35:23,206,28.7330225,77.1115085
+H193,bbb6273a-5af3-4dfe-98b6-80c6c149e3df,The Batting Room,Delhi,North Delhi,,Box Cricket,0.0,76.0,0.7917,0.0,standalone,2026-11-23 16:24:54,0,28.7584931,77.1884488
+H194,bbb6ff75-c9fa-4828-9f8a-9a347fe2b8d7,Raju Dhamaka Gaming Cricket Box,Delhi,South Delhi,,Box Cricket,0.0,672.0,1.0,0.0,standalone,2025-11-18 12:45:43,0,28.4414113,77.1779483
+H195,c19744c6-5c00-4b98-b6dd-b8f866753deb,Racket Rebels Badminton Academy | Rohini,Delhi,North Delhi,,Badminton,50.5,807.0,0.5056,27054.0,school,2026-09-25 12:06:31,0,28.6994501,77.1062215
+H196,c3cbdadf-ce63-4a93-b474-e2158dde2b2b,Ch Deepchand Sports Complex,Delhi,South Delhi,,Box Cricket,289.5,2446.0,0.728,364179.0,standalone,2025-01-23 15:00:49,5,28.5035601,77.228064
+H197,c69367d3-d135-41c3-8329-7c03bf289544,The Toss Club X Smash,Delhi,North Delhi,,"Badminton, Basketball, Box Cricket, Pickleball",817.0,4136.0,0.7068,610037.0,school,2024-11-13 13:05:19,383,28.6869821,77.1621
+H198,c73df48c-2016-4fa0-8f8f-f59f393aa182,Chaitanya Badminton Academy,Delhi,Dwarka,,Badminton,2.0,576.0,0.5714,536.0,school,2022-07-14 13:52:23,0,28.5982545,76.9758397
+H199,c7e99a43-a8c2-45ec-ac24-eb7036959bc8,Smash2Play Badminton Academy | Vasant Kunj,Delhi,South Delhi,,Badminton,365.0,806.0,0.505,252148.0,school,2023-10-30 13:38:37,116,28.5211578,77.162629
+H200,c883291e-e7e7-47ed-b87b-a4f26d375588,PlaySphere Badminton Academy | Punjabi Bagh,Delhi,West Delhi,,Badminton,322.0,877.0,0.5495,178875.0,standalone,2026-08-19 16:43:07,58,28.6679214,77.1389465
+H201,cb3ed03c-fb47-41a8-b21a-4f219ce7c05e,Shivram Box Cricket,Delhi,South Delhi,,Box Cricket,12.5,484.5,0.9353,12054.0,standalone,2024-11-29 16:07:20,5,28.5088382,77.2026206
+H202,cc63b005-e0ad-4e70-9e02-77657555573a,360 Cricket Arena,Delhi,Dwarka,,Box Cricket,99.0,672.0,1.0,146679.0,standalone,2026-01-22 15:37:31,0,28.5580915,77.0119978
+H203,cd8df58b-b6a6-455c-9351-bf2a8031f55e,Peak Fitness Badminton,Delhi,South Delhi,,Badminton,35.0,427.0,0.8971,13570.0,standalone,2024-08-05 11:09:37,23,28.5349568,77.2219611
+H204,cd93c9ec-098c-4d68-be96-f3b2d522b816,TSS Badminton Arena | Paschim Vihar,Delhi,West Delhi,,Badminton,238.0,1128.0,0.7068,152143.0,school,2026-09-16 12:43:52,5,28.6713876,77.0985418
+H205,cddfe14d-edae-419c-a785-9e552d5f3b0f,RP Academy,Delhi,Dwarka,,Box Cricket,52.0,2632.0,0.9792,78000.0,standalone,2026-10-21 16:00:34,1,28.5188746,77.0792986
+H206,cdf2e4c6-16df-4666-a694-ffe0d0664593,"Super Sport Park | Ambience Mall, Vasant Kunj",Delhi,South Delhi,,Box Cricket,692.0,2016.0,1.0,1295893.0,mall,2020-10-27 08:45:28,154,28.5412464,77.1551666
+H207,cee197d1-020d-40fe-991d-5b7e77e33910,Cielo Disparo Sports | Kamla Nagar,Delhi,North Delhi,,"Box Cricket, Pickleball",439.0,2860.5,0.695,762429.0,school,2025-08-23 15:14:49,22,28.6703915,77.2074781
+H208,cff65d35-fbdf-40b9-af91-76b301d67f97,Raisina Pickleball Arena,Delhi,North Delhi,,Pickleball,7.0,882.0,0.5833,6000.0,school,2026-07-27 13:03:26,0,28.6369185,77.2018971
+H209,d082d750-3f44-4223-a85a-61fd8fe96ebd,Ark Sportify Arena | Gulabi Bagh,Delhi,North Delhi,,"Box Cricket, Pickleball",278.0,1704.0,0.5583,409821.0,school,2020-12-30 14:19:59,25,28.6772989,77.1903186
+H210,d1351d15-f20b-42ec-ad40-6e9d5a7d2c2c,Sportz N More,Delhi,South Delhi,,"Box Cricket, Football, Pickleball",59.0,3216.0,0.9571,137143.0,standalone,2022-03-28 16:02:26,13,28.5013292,77.2175238
+H211,d16b1cd0-fad0-465c-b414-e7f0c3ae32d3,Fitso Palam Vihar Swiss Cottage,Delhi,Dwarka,,Pickleball,81.0,783.0,0.5483,44357.0,school,2025-03-19 13:20:36,63,28.5156499,77.0504614
+H212,d1e894d5-c548-481a-a371-99fa068b422a,Janakpuri CricArena | Happy Model School,Delhi,West Delhi,,Box Cricket,30.0,256.0,0.5079,51429.0,school,2025-06-25 15:23:57,3,28.6306742,77.0919509
+H213,d1f84c21-5bee-4b51-a409-546c2a188b37,Drive Sports | Rohini,Delhi,North Delhi,,Badminton,10.0,236.0,0.4683,4393.0,school,2025-06-12 11:28:19,6,28.7006508,77.1190265
+H214,d261e01f-6fa3-4da5-8791-017d97be20b6,Mr. Box,Delhi,West Delhi,,Box Cricket,0.0,504.0,1.0,0.0,standalone,2026-01-20 11:56:45,0,28.6490833,77.0822664
+H215,d43e24ca-3522-4106-91f6-09f0b80d1061,Sportspyre | SSBA Kalindi Colony,Delhi,South Delhi,,Badminton,186.0,492.0,0.3445,87551.0,school,2019-07-01 08:54:12,100,28.5759449,77.2654724
+H216,d62ec8b0-9cdd-4081-a53e-d5f33708c1bb,Drop Shot Box Cricket,Delhi,Dwarka,,Box Cricket,7.5,414.0,1.0,10232.0,school,2026-11-12 11:59:38,1,28.5237842,77.0736193
+H217,d63309a2-08a7-4bc3-a3e9-67d4f5ed205d,SS Pickleball,Delhi,North Delhi,,Pickleball,3.0,952.0,1.0,1500.0,standalone,2026-07-01 18:57:37,0,28.7702658,77.0624707
+H218,d687e70f-94d9-4014-a18c-1c4cd63d9587,Airliner Playstation,Delhi,West Delhi,,Box Cricket,26.0,1226.0,0.6081,50571.0,school,2026-08-24 13:45:25,1,28.634951,77.2004832
+H219,d68fb1f1-d89b-4b69-aa5d-9f9991ca12f4,RK Shuttlers,Delhi,West Delhi,,Badminton,57.5,519.0,0.5979,24643.0,standalone,2026-08-10 18:07:32,0,28.6477171,77.0256653
+H220,d724639a-6c8b-4905-8ce1-2f2ff6aa14b2,Summer Smash | Najafgarh,Delhi,Dwarka,,Box Cricket,164.0,2240.0,1.0,136286.0,standalone,2026-07-21 15:42:10,2,28.6242046,76.966328
+H221,d72db17b-03a4-4df9-ba87-68f95552b090,Arena Box Cricket,Delhi,West Delhi,,Box Cricket,2.0,552.0,0.8214,2143.0,school,2026-05-25 14:37:21,0,28.6486071,77.0606623
+H222,d882c22b-18a5-4305-be40-209651176427,SN Badminton Academy | Maxfort Pitampura | Altura,Delhi,North Delhi,,Badminton,331.0,853.0,0.5077,177901.0,standalone,2024-06-18 17:41:44,163,28.68923,77.1079253
+H223,d88fe4b5-e387-4722-aa8b-611b434f038b,Dugout Sports Arena | Pickleball and Turf,Delhi,West Delhi,,"Box Cricket, Pickleball",332.0,4658.0,0.9902,539143.0,standalone,2025-09-19 16:36:34,2,28.651651,77.0586735
+H224,d8973590-983f-4bbe-a6c4-ae8be12230a2,The Den,Delhi,South Delhi,,"Box Cricket, Football",521.0,3360.0,1.0,2242500.0,standalone,2022-06-28 10:37:13,18,28.499732,77.1454975
+H225,d967fa52-df12-4fce-bd9c-83e9999fbda4,HOWZAT,Delhi,West Delhi,,Box Cricket,208.0,2444.0,0.9092,274714.0,standalone,2024-11-18 11:21:00,86,28.6623523,77.0344741
+H226,dae3125d-2ad9-4180-9553-a7578b93cd56,D3 Sports | Punjabi Bagh,Delhi,West Delhi,,"Box Cricket, Football",562.5,1872.5,0.5573,978696.0,school,2021-11-06 17:54:41,38,28.6712342,77.1337934
+H227,dc547014-c317-4b65-b620-1cbeb577b56a,The Skydeck 24,Delhi,West Delhi,,Pickleball,9.5,1347.5,0.8443,12107.0,standalone,2025-12-05 12:38:13,0,28.6621772,77.151415
+H228,dc9cdc24-9a66-4ffd-b75a-41acc35bfd3f,The Paddock x Sportvot Pickleball | Rohini 11,Delhi,North Delhi,,Pickleball,24.0,648.0,0.4538,17252.0,school,2026-04-23 16:42:16,7,28.7356156,77.1101368
+H229,dec52593-d7d2-42e5-94b8-ba4be813674a,Mukul Sports Arena,Delhi,West Delhi,,"Box Cricket, Pickleball",57.5,1188.0,0.5583,103768.0,school,2023-07-10 14:15:19,19,28.6707903,77.1029065
+H230,dfa9133c-216e-4bdf-be3a-f7ac47d7dc9c,Bashers Box Arena | Najafgarh,Delhi,West Delhi,,Box Cricket,0.0,612.0,0.9107,0.0,standalone,2026-07-22 12:44:35,0,28.6212816,76.984306
+H231,e0efc011-ad6f-4360-aff7-c36d9336f1a5,SN Badminton Academy | Mandir Marg,Delhi,West Delhi,,Badminton,118.0,685.0,0.453,63054.0,school,2026-06-15 17:56:27,27,28.6369185,77.2018971
+H232,e1b8891a-b908-470c-8243-604f2ad75861,Rohini Cricket Bowling Machine Arena,Delhi,North Delhi,,Box Cricket,0.0,406.0,0.9667,0.0,standalone,2025-02-28 19:07:43,3,28.7316682,77.0843091
+H233,e521086c-9d55-4fc8-b8d0-efca1f01390d,Santosh Devi Badminton Academy | Narela,Delhi,North Delhi,,Badminton,0.0,1440.0,0.7143,0.0,standalone,2022-05-27 17:54:04,0,28.866981,77.0379837
+H234,e69e7556-35dd-4f6a-afce-fabf7a3d96c6,Drive Or Kick | OPG World School,Delhi,Dwarka,,"Box Cricket, Football",387.0,1196.0,0.4746,777804.0,school,2025-08-01 18:19:10,11,28.5750384,77.0429177
+H235,e85c8a82-807b-4883-8a47-16fdcb739707,SN Badminton & Pickleball Academy I Sector 9 Rohini,Delhi,North Delhi,,"Badminton, Pickleball",254.0,665.0,0.3725,135911.0,standalone,2025-06-30 15:34:27,242,28.7117826,77.123605
+H236,ec98840d-8c23-4c38-8a8a-09a99352d644,VK Sports Academy | Nav Bharti School,Delhi,North Delhi,,"Badminton, Box Cricket, Pickleball",53.5,2259.5,0.4803,102180.0,school,2025-10-28 14:56:25,1,28.6952044,77.1158915
+H237,ed7b54e7-413f-415f-b0fb-7159c3a779c7,Play 360 Football and Cricket,Delhi,Dwarka,,"Box Cricket, Football",206.5,2016.0,1.0,356196.0,school,2025-09-04 10:45:26,0,28.5562702,77.0171477
+H238,ee73bc3f-36a9-4914-8154-883b0dbd2e21,Drive Or Kick @ Mamta Modern Senior Secondary School,Delhi,West Delhi,,Box Cricket,7.5,364.0,0.5417,12429.0,school,2020-11-18 12:04:41,17,28.6435432,77.0713577
+H239,f1890809-6513-45da-a392-381be2623baa,Kricket Kings | Pitampura,Delhi,North Delhi,,Box Cricket,23.0,287.5,0.5134,36964.0,school,2022-05-12 16:35:12,44,28.688633,77.139358
+H240,f4dc16a3-52b2-4d66-b229-f0cc037d1816,D9 Vasant Kunj,Delhi,South Delhi,,Pickleball,128.5,1576.0,0.7817,141964.0,standalone,2026-07-21 14:10:28,240,28.5190076,77.1504624
+H241,f63144d0-2720-49a0-a17c-a9ca0c2b8231,Drive Or Kick | Dwarka,Delhi,Dwarka,,"Box Cricket, Football",219.0,775.5,0.4616,382018.0,standalone,2025-03-26 15:37:09,14,28.5634163,77.0574832
+H242,f898ad9b-bff3-4481-9bac-2503a2c21aac,DTA Badminton academy | Rohini,Delhi,North Delhi,,Badminton,55.0,663.0,0.4154,29464.0,school,2026-04-02 12:11:58,0,28.7033911,77.1057144
+H243,f8e38c6d-4ce2-4d3e-8ba1-23840544f10d,Pickle | Pitampura Club,Delhi,North Delhi,,Pickleball,9.0,816.0,0.8571,6750.0,standalone,2026-03-30 16:02:23,2,28.689295,77.1169518
+H244,f975d37a-f05e-4352-a203-32a1c3c968e3,Bharat Pickleball Academy | Palam Vihar,Delhi,Dwarka,,Pickleball,2.0,1822.0,0.9038,1500.0,standalone,2024-05-28 13:06:02,6,28.5241413,77.049675
+H245,f9ab516f-8152-43e4-a922-5345c19709e8,Elite Cricket and Sports Arena,Delhi,South Delhi,,"Box Cricket, Cricket",2.0,1411.5,0.9335,3000.0,standalone,2026-09-16 14:59:11,2,28.4970977,77.1432134
+H246,fc5e2038-32ff-4b83-ba99-743ee8ce096c,RAHA Pickleball | Punjabi Bagh,Delhi,West Delhi,,Pickleball,56.5,887.5,0.5561,60536.0,school,2026-04-07 17:06:45,8,28.6708778,77.1332501
+H247,fd6dc746-3a41-49a5-908b-86c812ea5ef6,Athlex Pickleball | Rohini,Delhi,North Delhi,,Pickleball,5.0,496.0,0.5536,2679.0,school,2026-10-26 11:22:02,0,28.7326958,77.1116609
+H248,ffe08ebb-052e-4d12-9139-53cd70bc2abe,Picklezone | Crescent Public School,Delhi,North Delhi,,Pickleball,9.5,897.0,0.562,6800.0,school,2025-06-27 11:05:09,2,28.6931203,77.1227304
+H249,0319df05-d14a-4858-b2a2-8a2062dace1f,Mantor Beyond Sports | Sector 17,Faridabad,Faridabad,,"Box Cricket, Football",62.5,776.0,0.5132,98277.0,school,2024-12-30 14:40:09,130,28.4135002,77.3278505
+H250,06c4f536-b099-4819-a2f0-0c47462b5b93,Mantor Just Sports | 21 A,Faridabad,Faridabad,,Badminton,25.0,525.0,0.3472,10479.0,school,2026-06-08 17:01:35,0,28.4215077,77.2972248
+H251,0a3c3bce-49ca-4ea0-9d55-50bf5c8ec061,Sports Ami Indoors,Faridabad,Faridabad,,Pickleball,7.0,1026.0,0.5089,857.0,standalone,2024-11-11 12:23:47,6,28.3886024,77.3550561
+H252,10cb400d-0eb8-46b8-a2ea-11c65221ada7,Mantor Sports | Sector 77,Faridabad,Faridabad,,"Badminton, Box Cricket",5.0,776.0,0.551,3750.0,school,2026-06-30 13:45:12,0,28.3680752,77.3724587
+H253,12a7529d-f298-4ec2-9d36-2e1dc5acad5e,NavAarambh Sports,Faridabad,Faridabad,,"Basketball, Football",0.0,1176.0,0.8235,0.0,standalone,2021-11-30 14:43:10,0,28.3683936,77.3750655
+H254,14f09fa3-be4f-4e76-beec-e528955e302b,Manav Rachna Sports Academy,Faridabad,Faridabad,,"Football, Pickleball",23.5,887.5,0.4126,32643.0,standalone,2026-02-18 17:08:49,1,28.3994954,77.3314303
+H255,1e0e9251-9801-4cf3-9a59-c5427c18e0ff,SportSense | Faridabad 79,Faridabad,Faridabad,,"Box Cricket, Football, Pickleball",49.0,2438.0,0.9041,38836.0,standalone,2025-07-03 14:15:00,38,28.3814724,77.3621578
+H256,220ffa67-425c-4eb8-8860-4a0cfd3a2839,Flying Feather Badminton Academy | Sector 84,Faridabad,Faridabad,,Badminton,196.0,1624.0,0.8056,90000.0,standalone,2026-03-26 10:39:14,0,28.3967921,77.3729862
+H257,2a4c4629-d785-480a-a6fb-605cb8c67690,Adian Sports | Sector 81 Faridabad,Faridabad,Faridabad,,Pickleball,192.0,584.0,0.4345,66857.0,school,2024-05-30 16:28:34,14,28.396627,77.3486968
+H258,34709809-a00e-47db-8e60-6d0742edfc95,Homerton Grammar Academy | Sec 21A,Faridabad,Faridabad,,Badminton,185.0,488.0,0.4586,79286.0,standalone,2026-02-09 17:40:40,1,28.4242357,77.2997735
+H259,39ca9cfc-e069-46cc-a0f0-b15f7a4adc9f,Northstar Box Cricket And Badminton,Faridabad,Faridabad,,"Badminton, Box Cricket",19.0,1804.0,0.8782,7160.0,school,2024-03-08 18:14:43,27,28.3810051,77.3739599
+H260,49e5386f-d15f-4ca9-8aeb-d44b13b732ca,Highstreet Sports Arena | Faridabad,Faridabad,Faridabad,,"Badminton, Box Cricket, Football",40.0,732.0,0.2784,29946.0,standalone,2026-11-20 13:50:05,0,28.4499898,77.3027592
+H261,6fa2daff-b223-45a0-b904-5171f0114a3e,Sai Sports x SPS Badminton Academy | Sec 21 A,Faridabad,Faridabad,,Badminton,306.0,845.0,0.5589,138846.0,standalone,2025-12-31 10:07:47,2,28.425205,77.30474
+H262,7283586c-75b9-441c-9c04-a3321878ad87,93 Sports Arena,Faridabad,Faridabad,,"Box Cricket, Pickleball",339.0,3390.0,0.9603,337607.0,standalone,2026-01-14 11:51:55,8,28.3885688,77.3646529
+H263,74e9b10f-b207-44dd-a89b-64e698d5026b,Urban Cage | Sector 78,Faridabad,Faridabad,,Box Cricket,267.0,2010.0,0.997,340468.0,standalone,2024-07-30 15:27:05,142,28.3800104,77.3741451
+H264,757186b3-85da-4ffa-99f0-13d4401dc9ef,Infinity Smashers Badminton Academy,Faridabad,Faridabad,,Badminton,41.0,519.0,0.5149,17314.0,standalone,2025-12-03 13:57:07,18,28.4803617,77.3075997
+H265,7daa5140-0fdb-4704-b1fb-3559937334b6,KheloBharat Sports Academy,Faridabad,Faridabad,,Box Cricket,20.0,1936.0,0.9603,25714.0,standalone,2022-12-21 15:25:53,37,28.3960077,77.3223695
+H266,7ef569f3-27d7-45d0-86a9-d9adc45721f3,Pradhan Box Cricket,Faridabad,Faridabad,,Box Cricket,0.0,632.0,0.9405,0.0,standalone,2024-05-28 18:59:34,0,28.345545,77.302153
+H267,8400aee0-533c-4faa-b479-74128cb05b98,Wellbeing Nutrition x The Blue Court | Faridabad,Faridabad,Faridabad,,Pickleball,31.5,753.0,0.498,16929.0,school,2025-11-10 12:38:36,24,28.4246646,77.3010087
+H268,88b76d73-255f-47ac-b19d-e14f330fed29,Achiever Sports Centre,Faridabad,Faridabad,,"Badminton, Box Cricket",128.5,3851.0,0.8812,80464.0,standalone,2025-01-07 11:16:50,48,28.3910275,77.2646917
+H269,8c8cffbb-60c4-4c9c-8746-8a36c74ed56e,Kirti Badminton Academy,Faridabad,Faridabad,,Badminton,119.0,382.0,0.718,38250.0,school,2020-03-18 13:02:05,2,28.4119822,77.3356051
+H270,9230631d-5326-4f69-9906-585e70cf92e4,KN Sports Arena,Faridabad,Faridabad,,Box Cricket,0.0,1904.0,1.0,0.0,standalone,2026-09-23 15:32:28,0,28.4132554,77.4025568
+H271,92abab86-cb6b-4222-bd15-880478c4f915,MRIS Charmwood Turf,Faridabad,Faridabad,,Box Cricket,223.0,550.5,0.3855,377629.0,standalone,2022-01-21 15:17:23,293,28.4951975,77.2880854
+H272,96904056-655b-4192-92a6-0b14e7f04706,RBA Badminton and Pickleball Academy | Sector 34,Faridabad,Faridabad,,"Badminton, Pickleball",2.0,886.0,0.6007,964.0,standalone,2021-12-09 15:33:34,2,28.4809259,77.3067305
+H273,9aca51fa-83e3-48e1-9f42-e36cf92cf79b,Club 7 | Sector 89,Faridabad,Faridabad,,"Box Cricket, Pickleball",251.5,3954.0,0.979,284571.0,standalone,2025-10-30 12:04:37,283,28.4121664,77.370636
+H274,c16d5b19-97bb-4585-9a41-7906c793a4d4,Mantor Sports | Sector 87,Faridabad,Faridabad,,"Box Cricket, Football",21.0,850.5,0.5625,20089.0,school,2026-06-30 13:47:22,1,28.4110144,77.3435385
+H275,cc097e86-68cc-4961-9900-0c10996a81c5,Morello Badminton Academy | Charmwood,Faridabad,Faridabad,,Badminton,6.0,503.0,0.4727,3471.0,school,2026-06-22 15:32:48,0,28.4908071,77.2915553
+H276,d1570991-afab-477b-b805-5105194fcd6d,Pinaka Sports Academy,Faridabad,Faridabad,,"Badminton, Box Cricket, Football, Pickleball",95.0,3073.5,0.8197,37864.0,standalone,2024-06-03 18:42:09,125,28.4162187,77.3624116
+H277,d63f1ae4-cbef-4472-b605-0ceb7612f02c,Play Box | Faridabad,Faridabad,Faridabad,,"Box Cricket, Pickleball",413.5,3645.5,0.775,478339.0,standalone,2026-01-14 17:14:06,3,28.3970178,77.3729523
+H278,dd6e9274-35af-47e3-bf98-35de22412646,HYH Play Zone,Faridabad,Faridabad,,"Badminton, Box Cricket, Pickleball",13.5,1704.0,0.6339,4875.0,standalone,2026-07-21 17:27:11,0,28.4382491,77.3516354
+H279,e206e119-9c8c-4e19-9a55-5ec89ccf6443,Pro Star Badminton Academy,Faridabad,Faridabad,,Badminton,7.0,1124.0,0.7434,2839.0,standalone,2023-03-14 17:32:25,11,28.3883364,77.3607892
+H280,e8f10d74-4252-4a82-93b0-41ee5353125b,Mantor Beyond Sports | Sector 11,Faridabad,Faridabad,,Box Cricket,53.5,1512.0,1.0,68893.0,school,2021-12-27 16:00:02,141,28.3775779,77.3201126
+H281,eec36c99-b87c-4bc6-a312-b4daf0a1e70a,The Shree Ji School,Faridabad,Faridabad,,Pickleball,1.0,592.0,0.5873,643.0,school,2026-01-14 13:13:16,4,28.479938,77.2871755
+H282,f3b8a8ed-0a19-423c-bfdd-2d3df94a6017,Victory Sports Club | Sector 86,Faridabad,Faridabad,,Box Cricket,9.0,1654.0,0.9986,6871.0,school,2025-12-16 16:58:18,0,28.4064683,77.3434242
+H283,f87952c0-9a91-455d-962e-e3c5f363f053,NKM Box Cricket & Football,Faridabad,Faridabad,,Box Cricket,17.0,946.0,0.8891,14679.0,standalone,2024-11-04 13:02:21,13,28.3588455,77.3461911
+H284,fafeeea4-4bee-4402-b7d2-f60a910828d3,Tarun Badminton Academy,Faridabad,Faridabad,,Badminton,49.0,1270.0,0.8399,15771.0,standalone,2026-08-13 18:11:18,2,28.4052247,77.3489425
+H285,00539afc-4792-48a8-ba19-bba388a6910e,SportsCatcher,Ghaziabad,Ghaziabad,,"Box Cricket, Football",385.5,2505.0,0.9417,1040464.0,standalone,2025-04-17 20:04:30,50,28.6614301,77.3918896
+H286,00f2cceb-e003-457c-b44c-20c5f4a242ef,Sports Mechanics Box Cricket | Raj Nagar Extension,Ghaziabad,Ghaziabad,,Box Cricket,2.0,672.0,1.0,3214.0,standalone,2024-10-17 15:32:42,17,28.7047259,77.437648
+H287,06452cea-97cf-4168-9ebd-ade4c2e9f384,CoPlay Spuddy | Nyay Khand,Ghaziabad,Ghaziabad,,Badminton,442.0,878.0,0.5807,189169.0,standalone,2019-08-16 12:00:03,422,28.6389751,77.350502
+H288,08a9f246-a6cb-457f-be6d-661ab651b93a,PickleSocial by Smashtress,Ghaziabad,Ghaziabad,,Pickleball,112.0,386.0,0.2894,66000.0,school,2025-10-08 13:18:44,12,28.646367,77.3684943
+H289,0cd66361-e687-4e19-8606-d13278ebb08c,CoPlay Spuddy | Ahinsa Khand 2,Ghaziabad,Ghaziabad,,Badminton,172.0,872.0,0.5767,70262.0,standalone,2022-02-22 10:26:56,113,28.648403,77.383267
+H290,0f46dfe0-5f6e-49a8-a56e-e42226cdff0b,"Surjit Singh Badminton Academy, Vaishali",Ghaziabad,Ghaziabad,,Badminton,138.66666666666669,341.33333333333337,0.6772,78000.0,standalone,2019-10-31 05:16:24,67,28.6378117,77.3333206
+H291,12355685-6823-46a0-b254-f1b66d0b6418,MCG Arena | Raj Nagar Extension,Ghaziabad,Ghaziabad,,Box Cricket,6.5,557.0,0.8289,9000.0,standalone,2023-11-06 17:11:04,10,28.7135609,77.430039
+H292,1564d47c-ab65-4d24-b41e-a2ef57313731,Pickleball Club by The Active Co. | Vasundhara,Ghaziabad,Ghaziabad,,Pickleball,44.0,936.0,0.9832,31071.0,mall,2026-05-29 12:11:57,8,28.6585299,77.3668331
+H293,16206eee-3fdd-45a2-bbe1-955761b188fd,SCG Arena Box | Rajnagar Extension,Ghaziabad,Ghaziabad,,Box Cricket,24.5,664.0,0.9881,31393.0,standalone,2026-09-30 18:11:41,1,28.7097682,77.4350762
+H294,179cd93d-d13b-43ca-9555-e934841ce412,Clutch Point Club | Sanjay Nagar,Ghaziabad,Ghaziabad,,Pickleball,37.0,1512.0,1.0,26893.0,standalone,2026-07-01 13:20:32,0,28.6984449,77.4592002
+H295,17bdbff3-530b-415e-bf85-2abb18d0bb13,Kanha Box Cricket,Ghaziabad,Ghaziabad,,Cricket,2.0,528.0,1.0,1500.0,standalone,2026-11-13 13:42:09,0,28.7098457,77.4229879
+H296,268b2ae3-e47d-4002-851f-fb367d880b1b,Baller Sports Academy | DDPS,Ghaziabad,Ghaziabad,,"Badminton, Basketball",1.0,224.0,0.2939,107.0,school,2022-04-19 13:09:27,2,28.683045,77.4824865
+H297,273e1dda-3043-4641-81fd-5e1d6c4350c9,Striker Sports Indoor Academy,Ghaziabad,Ghaziabad,,Badminton,105.0,1236.0,0.8175,43393.0,standalone,2020-01-06 07:11:38,53,28.6340828,77.3588638
+H298,2e5f0e06-6eae-4b0d-8808-da3063b9dc2a,Striker Sports Village,Ghaziabad,Ghaziabad,,Box Cricket,28.0,672.0,1.0,37607.0,standalone,2024-02-20 18:13:17,109,28.6583809,77.384985
+H299,366091d2-568d-4016-b7c5-fb68c937328a,SAM Badminton Academy | Indirapuram,Ghaziabad,Ghaziabad,,Badminton,536.0,560.0,0.8333,278709.0,standalone,2019-03-11 08:26:02,76,28.632773,77.355551
+H300,383ef83c-571a-4cc1-aa67-b70d19b48003,Beamer Box Cricket,Ghaziabad,Ghaziabad,,Box Cricket,29.5,518.0,0.9737,25571.0,standalone,2025-11-03 15:59:26,8,28.6458046,77.4163801
+H301,39b9ec56-f8e8-48d4-a622-803644590c61,Arena1 | Govindpuram,Ghaziabad,Ghaziabad,,"Box Cricket, Pickleball",268.0,2196.0,0.9227,282268.0,standalone,2026-08-18 16:50:24,4,28.6928464,77.493197
+H302,3c2d67cd-e35b-479b-b4e6-b3748807416e,Knovex Box Arena  | Ghaziabad,Ghaziabad,Ghaziabad,,Box Cricket,1.5,472.0,0.7024,1929.0,school,2026-06-09 16:25:42,0,28.6844916,77.3411753
+H303,3ceaee55-639c-495b-937b-e984d50aae72,Play Maximus | Raj Nagar Extension,Ghaziabad,Ghaziabad,,Box Cricket,58.0,901.5,0.5366,182036.0,school,2026-07-03 13:45:39,10,28.7017231,77.4136642
+H304,437460fb-09db-4901-bc3f-a85f159c5d7e,Sparta Shuttlers Badminton Academy,Ghaziabad,Ghaziabad,,Badminton,2.0,768.0,0.5079,1071.0,standalone,2023-01-16 13:27:42,2,28.678585,77.489147
+H305,5372eb0b-5d1c-4a03-8b8a-3a066426a4f0,Ashwin Badminton Academy,Ghaziabad,Ghaziabad,,Badminton,124.0,204.0,0.4048,66429.0,standalone,2023-02-10 15:38:18,2,28.7048841,77.4122918
+H306,5b231041-f18b-4671-85f0-99d8eef89c6a,Darbari Lal Sports Arena | DLF PS Ghaziabad,Ghaziabad,Ghaziabad,,"Badminton, Box Cricket, Pickleball",312.0,2023.5,0.5926,342729.0,school,2024-12-17 16:28:07,21,28.6880823,77.3495152
+H307,621dffc9-5cd9-4f15-80d9-b2355ea7d1cc,The Games Saga | Vasundhara,Ghaziabad,Ghaziabad,,Pickleball,148.5,684.0,0.479,111375.0,school,2026-04-08 16:45:39,19,28.6534796,77.3603915
+H308,62290144-91eb-4ad1-8626-0850da2268a0,NSS Sports Arena | Raj Nagar Extension,Ghaziabad,Ghaziabad,,Box Cricket,0.0,2410.0,0.8966,0.0,standalone,2026-06-15 15:43:41,0,28.7093277,77.4070951
+H309,67c54aa3-74f0-4180-9492-36dd518843f6,Smashtress Badminton School- JKG,Ghaziabad,Ghaziabad,,Badminton,96.0,212.0,0.4454,29196.0,school,2025-10-08 13:34:20,8,28.646367,77.3684943
+H310,6a9a5b78-7b1d-4273-80d0-8395dc2fac4d,Sri M CSE Badminton Club @CCDPS,Ghaziabad,Ghaziabad,,Badminton,0.0,392.0,1.0,0.0,standalone,2022-01-11 13:54:48,5,28.6729494,77.4200981
+H311,6d784272-1d80-4b56-99c7-29dd7b3fa853,Kakx Arena | Wave City,Ghaziabad,Ghaziabad,,"Badminton, Box Cricket, Pickleball",104.5,3549.0,0.6602,80143.0,standalone,2026-01-09 11:16:17,11,28.6408296,77.5139332
+H312,76ae639a-6489-4aec-9b53-4ca218f35d92,AP Sports Arena,Ghaziabad,Ghaziabad,,Box Cricket,44.0,2650.0,0.9859,69763.0,mall,2026-04-20 17:20:12,0,28.6985409,77.4362613
+H313,81010068-b8e0-47a4-b180-7612d63ebdc7,MCG Arena | Wave City,Ghaziabad,Ghaziabad,,Box Cricket,80.0,2909.5,0.8659,125786.0,school,2024-12-03 12:33:29,17,28.6704802,77.4958572
+H314,8842e39e-4307-4f2b-b31c-310e3ccf00af,District Sports Arena,Ghaziabad,Ghaziabad,,Box Cricket,0.0,864.0,0.6429,0.0,school,2026-04-28 14:28:05,0,28.8328992,77.2681437
+H315,98a1a0b8-ddf2-4b58-a0f2-7790a0e464a0,VT Badminton Academy,Ghaziabad,Ghaziabad,,Badminton,3.0,378.0,0.75,964.0,school,2026-04-13 17:36:40,0,28.7038358,77.4581361
+H316,9d354579-4d21-4592-ad0b-8e1f02a8da89,Smashtress Raj Nagar Extension,Ghaziabad,Ghaziabad,,"Badminton, Box Cricket, Pickleball",229.5,5013.0,0.9416,124607.0,standalone,2026-08-11 13:09:13,1,28.7066516,77.4136915
+H317,a05b6c14-5e6b-4780-8e82-3045508f7021,The Goal Plaza,Ghaziabad,Ghaziabad,,Box Cricket,386.0,2448.0,0.9107,597000.0,standalone,2021-10-25 15:38:59,48,28.687099,77.450119
+H318,a275eef8-aa28-4900-93f4-6b0b26e66f4c,The Lord's 360 Box Cricket,Ghaziabad,Ghaziabad,,Box Cricket,1.0,456.0,1.0,1286.0,standalone,2026-11-16 14:51:28,1,28.690666,77.5428849
+H319,a8867d25-eaef-4d6a-968a-fd98ef3f2d4f,Smash Arena | Ghaziabad,Ghaziabad,Ghaziabad,,Badminton,3.0,1512.0,1.0,964.0,standalone,2026-10-28 12:16:58,0,28.7003103,77.3879359
+H320,aab6cc03-3cd6-489a-9fdf-4ca99ff30c08,Apex Arena,Ghaziabad,Ghaziabad,,Box Cricket,1.0,100.5,0.5234,1393.0,school,2026-11-24 12:18:56,0,28.6848488,77.34191
+H321,acdbb34f-e1d7-4297-97be-00d43f38f152,SSJ Sports Excellence Arena,Ghaziabad,Ghaziabad,,"Badminton, Basketball, Box Cricket, Pickleball",92.5,3807.5,0.6506,53009.0,school,2026-10-08 15:40:04,8,28.6642706,77.386093
+H322,afb9b485-8dcc-4f97-98ee-63ef25daf8e7,UBCA Sports Nexus,Ghaziabad,Ghaziabad,,Box Cricket,39.0,538.0,0.9607,41786.0,standalone,2025-08-26 14:48:02,3,28.6532836,77.3709994
+H323,b10fc87e-e8c7-432e-b6df-9c8e022baad5,Kairav's Sports Village,Ghaziabad,Ghaziabad,,"Basketball, Box Cricket",6.0,1295.0,0.9635,5464.0,school,2024-11-29 16:33:52,1,28.7333882,77.3175978
+H324,ca42deb3-ad3e-4e23-8691-7d6f5432725b,NexGen Sports | Indirapuram,Ghaziabad,Ghaziabad,,Box Cricket,31.5,462.0,0.9167,33643.0,standalone,2026-09-23 15:55:57,5,28.6444689,77.3693187
+H325,d4c2d471-2018-4a3e-8a28-b13f2d37d0d6,Smashtress Badminton School- IPS,Ghaziabad,Ghaziabad,,Badminton,273.0,442.0,0.3095,108255.0,school,2022-06-20 16:47:38,102,28.6410851,77.3536448
+H326,d5f5c1ce-81b2-4ff2-8f5d-9adfdacc2430,Smashtress Turf Retreat,Ghaziabad,Ghaziabad,,"Box Cricket, Football",242.5,643.5,0.2016,354429.0,standalone,2023-11-01 12:04:18,28,28.6410851,77.3536448
+H327,d9d7d804-c50a-4ba7-9606-110b06213258,OCG Arena | Ghaziabad,Ghaziabad,Ghaziabad,,Box Cricket,0.0,519.0,0.7723,0.0,school,2025-12-02 11:53:47,0,28.6718515,77.4967438
+H328,dd9f6900-5b07-45fe-a09c-ab4b50b4017d,Pureplay,Ghaziabad,Ghaziabad,,Box Cricket,416.0,1360.0,0.6071,716571.0,school,2024-10-24 16:11:40,20,28.6662638,77.3792667
+H329,e56a7100-6d6f-4b94-ab81-ec74aaae9ed8,Play Maximus | Indirapuram,Ghaziabad,Ghaziabad,,"Box Cricket, Pickleball",351.0,1214.0,0.4536,610179.0,school,2024-11-25 12:49:03,164,28.6406092,77.3695317
+H330,e5aefcc8-933a-42a3-b913-57300c4b2304,Turfit | Pickleball And RC Gaming Arena,Ghaziabad,Ghaziabad,,Pickleball,96.5,476.0,0.9444,75107.0,standalone,2025-10-13 12:56:38,4,28.6677699,77.4566108
+H331,f3fbe62c-d980-4d03-8386-06b8cfc2ed19,Smash2Play Turf | Vasundhara,Ghaziabad,Ghaziabad,,Box Cricket,352.0,1270.0,0.5968,567857.0,school,2023-07-03 12:37:39,92,28.6553532,77.3682864
+H332,f96e58c7-52bc-4cc0-97e2-f9f3b97fc095,Lord's Ground | Ghaziabad,Ghaziabad,Ghaziabad,,Box Cricket,0.0,2688.0,1.0,0.0,standalone,2026-09-28 15:23:28,0,28.6700836,77.4909389
+H333,fbb77cd9-ef0f-457e-b8ea-7c150e641cca,RallyClub Pickleball | Govindpuram,Ghaziabad,Ghaziabad,,Pickleball,1.0,473.0,0.9937,750.0,standalone,2026-07-09 11:49:03,1,28.6839199,77.49063
+H334,fda62761-525c-4558-8e34-1fc2163d0781,VPA Badminton Academy,Ghaziabad,Ghaziabad,,Badminton,144.0,144.0,0.3025,46286.0,standalone,2022-09-21 14:15:15,0,28.712567,77.4218123
+H335,0025548b-9543-49ac-99d3-d393875364e6,The Games Saga,Greater Noida,Noida Extension,,Pickleball,0.0,828.0,0.5798,0.0,school,2026-03-13 10:53:37,0,28.5792807,77.4615206
+H336,017cb22e-4eaa-47b3-b8f9-d1b8f80676c4,Darbari Lal Sports Arena | DLF WS G Noida,Greater Noida,Greater Noida,,"Basketball, Box Cricket, Pickleball",0.0,3008.0,0.6631,0.0,school,2024-12-17 13:13:52,8,28.508942,77.5280854
+H337,11e98592-d0cd-462d-b05e-572b68eacdf4,Six Sphere Turf & Academy | Greater Noida,Greater Noida,Greater Noida,,Cricket,0.0,2688.0,1.0,0.0,standalone,2026-06-24 14:31:07,0,28.478415,77.5351449
+H338,192bd21a-c293-4054-8758-51dc4dbac39e,Ignite Squad Sports Academy,Greater Noida,Noida Extension,,"Badminton, Basketball",44.0,404.0,0.4509,25286.0,school,2024-08-23 13:39:43,3,28.5822405,77.468354
+H339,1b3b3b24-ca10-48b0-92f6-30879ed97b42,Noida Badminton Club,Greater Noida,Noida Extension,,Badminton,87.0,959.0,0.4757,40179.0,school,2022-07-19 12:47:25,44,28.6145731,77.4564719
+H340,1c7a80ff-e5dc-4cfd-aba0-049805ed8504,Kirney Bharat Box Cricket,Greater Noida,Noida Extension,,Box Cricket,8.0,2688.0,1.0,8571.0,standalone,2023-11-01 12:09:56,5,28.616641,77.441378
+H341,2f94b7d1-cf34-45ef-9388-8750fb652452,SVA Sports Arena x Squarecut,Greater Noida,Greater Noida,,Box Cricket,4.0,1946.0,0.9929,5143.0,school,2025-12-16 16:05:21,3,28.4753824,77.5397836
+H342,458fa651-f0ec-4964-95ae-155b29d5b163,Turf 360 | Pickleball & Turf,Greater Noida,Greater Noida,,"Box Cricket, Pickleball",21.0,3096.0,0.8694,26357.0,standalone,2025-06-24 15:52:36,11,28.4434643,77.4866755
+H343,4a3ddd1d-a919-4e56-9001-8aedad065180,Kick.N.Hit | Gaur City 2,Greater Noida,Greater Noida,,Box Cricket,1.0,670.5,0.9978,1286.0,standalone,2026-09-08 12:48:54,0,28.6190309,77.4287696
+H344,4b22ca1c-90b1-43bf-b587-05d9ec98fe3c,SEDRA Badminton Academy | Greater Noida West,Greater Noida,Greater Noida,,Badminton,39.0,955.0,0.6316,17036.0,standalone,2025-06-08 17:45:15,1,28.5753428,77.4364469
+H345,4d43cffb-7dcb-408d-a37b-f2d0ecb43321,GoPlay Turf | Greater Noida (CHI V),Greater Noida,Greater Noida,,Box Cricket,128.0,2072.0,0.7708,180429.0,standalone,2026-03-03 13:31:31,0,28.4269446,77.5037595
+H346,51bd3742-98b5-4481-a95f-f5a9713f9925,Dishu Box Cricket,Greater Noida,Noida Extension,,"Box Cricket, Pickleball",0.0,1344.0,1.0,0.0,standalone,2024-12-26 15:43:26,0,28.5623761,77.4910606
+H347,53e30d54-7b54-4cd9-b2ab-ffcd6fd8b557,PitchPlex | Knowledge Park 3,Greater Noida,Greater Noida,,Box Cricket,4.0,804.0,0.4223,4929.0,school,2025-10-29 13:13:44,83,28.4742726,77.4937062
+H348,7d66cf93-8e38-4858-8643-c007567d29f5,TurfHQ 2.0 | Pickleball Arena,Greater Noida,Noida Extension,,Pickleball,0.0,1337.0,0.9948,0.0,standalone,2025-12-09 11:37:59,0,28.6157373,77.4602909
+H349,80443060-2a81-49d9-9ff3-53d53541389e,Galgotias Sporting Arena 2.0,Greater Noida,Greater Noida,,Basketball,0.0,336.0,1.0,0.0,school,2022-07-12 16:06:21,0,28.4571716,77.498378
+H350,87ca90d3-08e4-45fb-b4db-559fef5fda7e,KS Box Cricket and Futsal,Greater Noida,Noida Extension,,Box Cricket,9.0,440.0,0.873,9643.0,school,2025-01-30 12:49:30,2,28.5925141,77.4695484
+H351,8f53ea47-a239-4111-9946-14e86dd28fa3,PEFI Badminton Courts | Manthan School,Greater Noida,Noida Extension,,Badminton,107.0,500.0,0.372,57321.0,school,2024-01-02 17:15:04,226,28.6222366,77.4253747
+H352,94808f04-16c9-48ca-9d56-278971d0a8d7,Jaypee Atlantic The Club | Sports Complex,Greater Noida,Greater Noida,,"Badminton, Cricket, Football, Pickleball",371.0,1888.0,0.5878,312310.0,standalone,2020-02-17 11:00:16,10,28.4720936,77.5264359
+H353,99ac0e35-77b6-4f06-a464-90ab6db99aea,Baca Box Cricket,Greater Noida,Noida Extension,,Box Cricket,22.0,2688.0,1.0,25286.0,standalone,2025-08-22 14:40:06,16,28.5695833,77.4131111
+H354,b4758bf8-4cb6-4d8f-9cea-48fdb47f9c5a,CrowdFit Badminton Academy,Greater Noida,Greater Noida,,Badminton,66.0,1379.0,0.912,28286.0,school,2019-06-20 11:22:33,199,28.5937443,77.4691772
+H355,c8667e2d-a6bb-4d16-829a-a283f742f659,Sanskar Sports Complex,Greater Noida,Greater Noida,,"Box Cricket, Pickleball",9.5,913.0,0.6793,9643.0,standalone,2026-05-26 11:37:39,0,28.5975495,77.4699084
+H356,cbdab5b5-e23d-4e07-b6aa-0413748c0a6d,Phoenix Badminton Arena | Greater Noida,Greater Noida,Greater Noida,,Badminton,26.0,1078.0,0.7549,9750.0,standalone,2026-08-17 17:43:59,0,28.4987042,77.5239135
+H357,cf1efef1-bf0d-4790-afc1-467849f36069,TURF CRICKET BB,Greater Noida,Noida Extension,,Box Cricket,0.0,1904.0,1.0,0.0,standalone,2025-04-04 15:42:12,2,28.5727444,77.4326256
+H358,d1b2f4c4-9a15-4737-ac00-1f72a8e2dd58,Appetito Sports,Greater Noida,Greater Noida,,Pickleball,11.0,264.0,0.4286,7071.0,standalone,2024-12-04 13:00:30,2,28.4683665,77.4962115
+H359,d1bd7cb5-a00d-44f3-bdd3-d2c5e7ce6d95,NCR Cricket Arena,Greater Noida,Greater Noida,,Box Cricket,0.0,453.5,0.9945,0.0,standalone,2026-11-16 14:43:48,0,28.4805625,77.5530469
+H360,d22d3fff-56ef-438f-acae-660d28acbae8,Excellence Sports (ProSports Catalyst),Greater Noida,Noida Extension,,"Basketball, Box Cricket, Pickleball",4.0,1418.0,0.3751,8143.0,school,2026-08-25 17:07:28,1,28.5956349,77.4442517
+H361,d5754c61-910a-4555-9976-bf03dc38388b,JBBS Box Cricket,Greater Noida,Noida Extension,,Box Cricket,0.0,672.0,1.0,0.0,standalone,2026-08-27 15:16:29,0,28.564956,77.4932878
+H362,d578de09-9d03-4641-9de5-18fdba44226a,XScape Arena,Greater Noida,Greater Noida,,"Badminton, Box Cricket, Pickleball",31.5,6448.0,0.9969,34286.0,standalone,2026-09-08 11:22:51,4,28.4352962,77.4999535
+H363,f63d486a-d96c-4995-a28b-531a94c45ab0,Kirney Bharat Badminton & Sports Academy,Greater Noida,Noida Extension,,Badminton,62.5,768.0,0.7619,26116.0,standalone,2021-02-15 14:01:18,457,28.6166401,77.4413757
+H364,f84be7a6-ace0-4cae-b84f-b7f92bbde25b,AfterrMatch,Greater Noida,Greater Noida,,Pickleball,2.5,2005.5,0.9948,2036.0,standalone,2026-06-22 12:18:30,0,28.602746,77.4460293
+H365,fe7ab30b-f66f-49c4-9eb4-cdd108a3c05a,Galacticos Sports Arena,Greater Noida,Greater Noida,,Box Cricket,24.0,714.0,0.3036,26786.0,standalone,2025-01-23 17:00:37,11,28.4533519,77.5109409
+H366,0086ae77-0f4c-44ce-9b21-01adeaa2114a,Ch. Dalip Singh Box Cricket and Net Practice,Gurugram,Gurgaon,,Box Cricket,0.0,456.0,1.0,0.0,standalone,2026-11-30 19:04:53,0,28.464818,76.987083
+H367,04f8b183-b890-4a28-95f5-ae4479d0d361,RULO Padel | EAS Gurgaon,Gurugram,Gurgaon,,Pickleball,10.5,248.0,0.521,1125.0,school,2025-08-25 14:13:40,40,28.4562619,77.0892832
+H368,0623c186-4485-45f4-ab4a-c53366dcf50e,Sports Box 2.0,Gurugram,Gurgaon,,"Badminton, Box Cricket, Pickleball",11.0,3585.0,0.8891,22286.0,standalone,2025-09-23 13:10:40,0,28.3952888,77.058069
+H369,078e03df-f26d-4974-81f3-8c3ee6c8e414,CRD Turf Pro,Gurugram,Gurgaon,,Box Cricket,177.5,3305.0,0.9836,213080.0,standalone,2024-11-25 14:43:24,19,28.3831007,77.0362286
+H370,07ae56db-4359-4ab4-8fe7-669b09b0f993,Radisson Elite Pickleball | Udyog Vihar,Gurugram,Gurgaon,,Pickleball,17.0,1173.0,0.7758,17143.0,standalone,2026-02-09 14:15:04,6,28.5097521,77.0922015
+H371,0c312750-21de-4930-9168-ab3a87642a13,Pickle At The Top | Sector 43 Gurgaon,Gurugram,Gurgaon,,Pickleball,41.5,581.0,0.8646,39929.0,standalone,2025-08-07 12:13:55,39,28.453024,77.081717
+H372,0db06cfa-aee3-47b6-a487-92e0cc70a063,Pickleball Kingdom Gurugram,Gurugram,Gurgaon,,Pickleball,8.0,1297.5,0.8581,11679.0,standalone,2026-09-01 15:43:32,0,28.3890239,77.0151974
+H373,1940c078-ff4d-4287-9211-08f42f5337ed,Winner Sports Academy | Palam Vihar,Gurugram,Gurgaon,,Badminton,0.0,1512.0,1.0,0.0,standalone,2025-04-02 12:19:38,2,28.5048951,76.9831963
+H374,198857a1-411d-402d-8e18-225dafec7eb8,Gurgaon Badminton Club,Gurugram,Gurgaon,,Badminton,287.0,1444.0,0.7163,130407.0,standalone,2019-07-05 06:16:55,284,28.4365734,77.0825181
+H375,199d7101-9809-4171-9724-493d856a0382,Hozhyo Sports,Gurugram,Gurgaon,,"Badminton, Box Cricket",13.0,3997.0,0.9913,19929.0,standalone,2024-11-06 11:44:17,22,28.4038723,77.0942373
+H376,1dc11b59-d303-4187-b8a6-0bc7a0d417cf,JB Sports Pickleball | Sector 86,Gurugram,Gurgaon,,Pickleball,4.0,504.0,1.0,1706.0,standalone,2026-07-14 13:28:16,1,28.3940851,76.9472414
+H377,1ff91acf-27a7-4bc2-b42c-8319f014376f,Suneja Play Arena | Sector 75,Gurugram,Gurgaon,,Box Cricket,0.0,2688.0,1.0,0.0,standalone,2026-10-12 16:09:12,0,28.3918534,77.0133914
+H378,20c63388-87ec-44c2-ad8c-452a383356c9,Aradhya Turf Pro,Gurugram,Gurgaon,,Box Cricket,0.0,588.0,0.875,0.0,school,2024-12-30 15:53:51,2,28.4764805,76.9620288
+H379,20c67c74-c93b-4972-947c-5658e74489c4,Big Box Sports Turf,Gurugram,Gurgaon,,Box Cricket,165.0,3191.0,0.9497,258214.0,standalone,2025-06-17 13:18:12,7,28.3808064,77.056804
+H380,214a2b65-f6ee-4eac-99b8-8b5931a4d4e1,The Playground | Turf & Pickleball,Gurugram,Gurgaon,,"Box Cricket, Pickleball",174.0,4632.0,0.9805,259714.0,standalone,2025-04-24 11:23:33,9,28.3982953,76.9577353
+H381,22a9ac74-c0cd-4d8d-9c29-4af7fe54f94e,Turf X Arena by FYNX Sports,Gurugram,Gurgaon,,Box Cricket,0.0,2016.0,1.0,0.0,standalone,2026-09-14 18:14:19,0,28.4170468,77.1218182
+H382,22d3d7ce-11d6-469b-8879-fd117aa97a34,Pickle Pals | Sector 27,Gurugram,Gurgaon,,Pickleball,11.5,980.0,0.9722,11036.0,standalone,2025-09-25 11:22:48,16,28.4673013,77.0910013
+H383,23770917-3e9f-4eeb-b8e1-8d8916714d94,Lakeside Turf | Gurgaon,Gurugram,Gurgaon,,Football,455.0,1320.5,0.8274,1344954.0,standalone,2022-08-30 14:55:53,74,28.4110007,77.0912463
+H384,261ff006-2614-4a84-8904-dde6e4dd798f,BLAAST | Sector 67,Gurugram,Gurgaon,,Box Cricket,0.0,308.0,0.6111,0.0,standalone,2025-12-05 15:25:50,0,28.381956,77.0548421
+H385,29a63954-abf8-48d9-b24a-161d22bd33f7,Indoor Pickleball FitBaddy Club | Gurgaon,Gurugram,Gurgaon,,Pickleball,153.5,2006.0,0.995,124332.0,standalone,2026-02-26 12:56:23,9,28.4153853,77.0331719
+H386,2aa05772-9b0e-4713-9975-c7772d3578a4,The Grove Arena,Gurugram,Gurgaon,,"Badminton, Basketball, Box Cricket, Pickleball",119.5,3167.5,0.6734,98143.0,standalone,2026-09-29 12:18:26,4,28.5159551,77.0492999
+H387,2d3aed08-f5d3-430d-823f-d504ab3d3c05,V-Box,Gurugram,Gurgaon,,Box Cricket,0.0,1700.0,0.9838,0.0,standalone,2026-11-17 17:46:17,0,28.3743269,77.0037551
+H388,2dbffe61-1850-4104-ae8a-efbd41342310,Shambhu Covered Playing Arena 2.0,Gurugram,Gurgaon,,Box Cricket,5.5,435.0,0.6473,10071.0,standalone,2026-08-12 12:39:57,1,28.5205288,77.0762418
+H389,2f6888a2-6e5f-492f-991e-eba09596ef6e,The Dome Box Arena | Sector 59,Gurugram,Gurgaon,,Box Cricket,124.0,2680.0,0.997,153429.0,standalone,2026-01-31 17:22:57,22,28.3999208,77.1086822
+H390,334aba20-7daa-4006-a31c-756c77f090b2,Freehit Arena,Gurugram,Gurgaon,,Box Cricket,0.0,2688.0,1.0,0.0,standalone,2024-12-09 19:08:02,0,28.45976,76.91766
+H391,33cc718f-d1ba-4579-a1c1-9bcd2eb34702,Sports Box,Gurugram,Gurgaon,,Box Cricket,22.5,2866.5,0.8531,75557.0,standalone,2021-03-05 15:52:31,28,28.3905048,77.0679711
+H392,383acf86-b95a-4684-8568-f090d6ee1686,Gurukulam Sports Academy,Gurugram,Gurgaon,,Badminton,24.0,268.0,0.2659,12857.0,standalone,2025-12-18 13:16:47,3,28.419247,77.0846033
+H393,3913f4f7-106d-4d39-8880-0f63df3fd13a,Aravali Sports Academy,Gurugram,Gurgaon,,Basketball,0.0,840.0,0.8333,0.0,standalone,2022-01-06 17:47:30,3,28.410492,77.0463719
+H394,3ad2d01e-8925-4f0c-93c9-4d4aa88ef2d5,InfinityS Badminton Academy Gurgaon,Gurugram,Gurgaon,,Badminton,8.0,187.0,0.131,4286.0,standalone,2018-07-24 10:34:25,16,28.4837773,77.0234047
+H395,3b266653-c24b-4cb7-a47a-d7d2657b417b,Players Den Rackonnect Sports Turf,Gurugram,Gurgaon,,Box Cricket,50.0,2800.0,0.8333,101786.0,standalone,2023-03-23 15:50:09,33,28.3898149,77.0923415
+H396,3d9f0668-673c-40e1-897e-18c9ecc4b237,Court Haus                                                                                                                                     Co powered by 1011 sports,Gurugram,Gurgaon,,Pickleball,112.0,1428.0,0.9444,104357.0,standalone,2025-09-11 17:11:37,1,28.3936572,77.0303542
+H397,3f66f244-3bd6-454b-bae3-04da8932f246,Honda Samajik Vikas Kendra | Gurugram,Gurugram,Gurgaon,,Badminton,211.0,461.0,0.9685,22607.0,standalone,2025-10-15 12:20:22,5,28.3599798,76.9671752
+H398,409754e5-24bd-46ae-bad6-0435acdbad27,Fitso Gallant Sports,Gurugram,Gurgaon,,Box Cricket,118.5,324.0,0.2269,593036.0,school,2022-04-18 17:44:32,103,28.4534071,77.0946553
+H399,427ebaa9-7835-4834-b60c-3d8cf56dafb7,Bellator Sports Arena,Gurugram,Gurgaon,,"Badminton, Box Cricket, Pickleball",10.0,3023.0,0.9997,12750.0,standalone,2026-04-22 13:46:27,2,28.5190446,77.0148366
+H400,45415045-66ca-4820-84bf-88daa5343d86,Champions Cave Box Cricket,Gurugram,Gurgaon,,Box Cricket,37.0,540.0,0.9643,68571.0,standalone,2025-01-09 12:14:35,27,28.4162239,77.1179722
+H401,47211f49-3af3-4a24-a030-d1704e92ca7e,The Box Arena | Sector 52,Gurugram,Gurgaon,,Box Cricket,120.0,2470.0,0.9189,164571.0,standalone,2026-10-06 13:53:32,0,28.441267,77.082293
+H402,4c5b0497-75f3-40ab-841b-9c751642201f,Challengers Dugout | Gurgaon 106,Gurugram,Gurgaon,,Box Cricket,3.0,1262.0,0.626,6750.0,standalone,2024-09-09 20:40:54,2,28.499408,76.9982682
+H403,4cfe7253-c392-4171-8b71-a8494af45e90,The Social Court | Sector 10,Gurugram,Gurgaon,,Pickleball,2.0,828.0,0.5798,1714.0,school,2026-08-12 16:50:51,1,28.4435439,77.0038307
+H404,4e1f2f30-ca7f-45b9-acac-a71e2b4802b2,Drive or Kick | Sector 83,Gurugram,Gurgaon,,"Box Cricket, Football",10.0,1118.5,0.9987,17143.0,standalone,2026-06-08 17:37:26,0,28.3923886,76.9763224
+H405,4f0d86bc-39c2-441a-bcf6-1913e308b2d7,Proud Sports Arena | PSA,Gurugram,Gurgaon,,"Badminton, Pickleball",0.0,1896.0,0.9405,0.0,standalone,2026-06-15 16:08:47,0,28.4154503,76.9165221
+H406,4f731a5c-1b6f-4870-b4d4-a40cc4bae9f3,Shuttle Hustle Badminton Academy | Sector 70A,Gurugram,Gurgaon,,Badminton,137.0,504.0,1.0,56455.0,school,2024-07-19 18:25:37,42,28.386657,77.006621
+H407,5746333d-ff84-44a1-9db5-f27888a2963a,Wellbeing Nutrition x The Blue Court | Pickleball | Gurgaon Sector 31,Gurugram,Gurgaon,,Pickleball,55.5,570.5,0.3773,47571.0,school,2026-02-18 14:42:52,11,28.4567454,77.0505482
+H408,575d55a3-1732-4d9d-8db3-e7de72e0f72f,GD Goenka Sports Academy,Gurugram,Gurgaon,,"Badminton, Cricket, Football, Pickleball",0.0,336.0,0.2857,0.0,standalone,2022-11-23 17:45:30,2,28.2648189,77.0645374
+H409,59a850ad-8055-4433-8433-f3b6e0367685,Karma Lakelands Sports Junction,Gurugram,Gurgaon,,"Badminton, Pickleball",6.0,432.0,0.551,4339.0,standalone,2024-09-25 17:38:11,0,28.3626365,76.9581706
+H410,5ba7ad14-81da-48bb-b52b-4d50a12a122a,Sportera - Box Cricket And Turf,Gurugram,Gurgaon,,"Box Cricket, Football",0.0,2688.0,1.0,0.0,standalone,2026-01-06 17:46:49,0,28.3317483,77.0628642
+H411,5e3cb3de-e63f-44ac-b637-c8fff089b8ef,Nature Valley | Sector 70,Gurugram,Gurgaon,,Pickleball,1.0,196.0,0.4118,1069.0,standalone,2026-01-14 14:10:12,0,28.3904944,77.0207289
+H412,62594728-ac4a-431b-abbc-0372ef198634,Dew Sports Academy | Sector 102,Gurugram,Gurgaon,,"Box Cricket, Pickleball",0.0,3724.0,1.0,0.0,standalone,2025-01-31 16:34:35,2,28.4768004,76.9640747
+H413,63900b10-cd73-4719-aa31-a53f0d562fa3,SmashPro Badminton Academy,Gurugram,Gurgaon,,Badminton,2.0,1176.0,0.7778,1071.0,standalone,2024-04-23 15:08:40,4,28.4762083,76.9614852
+H414,65d3a446-2c87-4e92-837d-4137c825c685,Gamebox Playgrounds by The Box Cage,Gurugram,Gurgaon,,Box Cricket,52.0,2016.0,1.0,69000.0,school,2024-11-06 15:47:13,34,28.4217889,77.1387953
+H415,65f1646c-593a-4d38-af0c-f75e18311984,Sportball Indoor Pickleball | Gurgaon,Gurugram,Gurgaon,,Pickleball,5.0,291.0,0.5774,16071.0,standalone,2026-10-12 12:21:51,0,28.4735019,77.0942607
+H416,66567082-3013-4a10-9a8e-e41ee39f075a,HomeGround,Gurugram,Gurgaon,,"Box Cricket, Pickleball",0.0,2904.0,0.9603,0.0,standalone,2025-09-19 15:58:23,0,28.4242283,76.9367396
+H417,69797b51-07f7-4547-831f-abf5d30755e2,Wellbeing Nutrition x The Blue Court | Sector 65,Gurugram,Gurgaon,,Pickleball,133.0,1437.0,0.9004,127108.0,school,2024-11-28 10:58:07,42,28.4044662,77.0729966
+H418,6a6682fa-880e-4510-8e9c-894d82a68234,Pro Ultimate Club,Gurugram,Gurgaon,,"Box Cricket, Pickleball",0.0,1344.0,1.0,0.0,standalone,2026-08-17 17:16:54,0,28.4061329,77.091694
+H419,6c342be6-9ec3-4f3f-b171-4f605e2b6727,Cric and Pick,Gurugram,Gurgaon,,"Box Cricket, Pickleball",3.0,1959.5,0.972,1607.0,standalone,2025-10-14 11:24:14,4,28.4033133,77.086678
+H420,6fdbdd6e-6694-4a0e-ad5d-10f518da746f,Sports Arena,Gurugram,Gurgaon,,Badminton,504.0,504.0,0.9474,217410.0,school,2019-11-26 05:42:03,11,28.4644508,76.9878235
+H421,71200c9d-1f69-4035-ab90-12f317800b51,Exotica Pickleball Courts,Gurugram,Gurgaon,,Pickleball,10.0,1512.0,0.9474,8571.0,standalone,2026-10-27 12:18:51,0,28.4423936,77.0955362
+H422,74b0a11f-b536-48fe-a2b4-2451f4cddb96,Ardee Racquet Club | ARC | Gurugram,Gurugram,Gurgaon,,"Box Cricket, Pickleball",152.5,3011.0,0.8961,197972.0,standalone,2026-04-07 14:35:51,9,28.4408226,77.0723906
+H423,7881e688-8c4c-4631-bd10-763e598d8acb,The Hitzone Box Cricket,Gurugram,Gurgaon,,Box Cricket,10.5,437.5,0.9191,16038.0,standalone,2025-02-28 18:02:30,2,28.4775732,77.0546556
+H424,79e976aa-94f5-428c-85b9-4883c5db2992,LetsBase Suntan Greens,Gurugram,Gurgaon,,Cricket,0.0,96.0,0.381,0.0,standalone,2022-07-13 18:02:53,0,28.3862888,77.0977066
+H425,7b43376e-f609-44cd-8c52-e5fd7a77d9d0,GameOn Multisports Arena,Gurugram,Gurgaon,,"Badminton, Box Cricket, Pickleball",32.5,4838.0,0.9599,34430.0,standalone,2026-10-15 20:07:19,4,28.3946629,77.0125744
+H426,7d629373-9dd7-4430-91c5-ec476f8f1eca,Wellbeing Nutrition x The Bluecourt | Football/Box Cricket | Sector 31,Gurugram,Gurgaon,,Box Cricket,114.0,600.0,0.3151,266756.0,school,2025-11-21 15:47:56,20,28.4565219,77.0504035
+H427,7ea07037-545e-48a5-ad46-1693eeed616e,Turfxcel,Gurugram,Gurgaon,,Box Cricket,0.0,2688.0,1.0,0.0,standalone,2026-06-17 09:46:17,0,28.4607323,76.9584608
+H428,8172d330-ab14-415d-85b9-f9d162f000ab,The Tulip ClubHouse | Sector 70,Gurugram,Gurgaon,,Box Cricket,79.0,882.0,1.0,126795.0,standalone,2023-09-21 17:09:02,3,28.3936417,77.0303523
+H429,82d92292-4974-48e6-b982-4ddb1d8bc5c9,Svànah Pickleball Club | Sector 74A,Gurugram,Gurgaon,,Pickleball,0.0,2940.0,1.0,0.0,standalone,2025-10-14 11:59:59,3,28.4024822,77.0005242
+H430,846d44ac-bcaa-475b-8cdc-bcafafbfc7d9,FUZOLO,Gurugram,Gurgaon,,Pickleball,1.0,560.0,1.0,855.0,standalone,2025-06-19 14:31:04,3,28.4807183,77.0346318
+H431,850f86ed-7d7a-4015-909e-6af38eddfdbe,Play Padel | Pickleball | Magnum,Gurugram,Gurgaon,,Pickleball,160.0,1406.0,0.9299,119732.0,standalone,2024-09-23 00:43:34,421,28.4102936,77.107032
+H432,86dc7770-ab65-450d-a947-fad3d9156082,Urban Akhara | Sector 58,Gurugram,Gurgaon,,Pickleball,0.0,896.0,1.0,0.0,standalone,2026-03-18 12:38:18,0,28.4152238,77.1201707
+H433,88cc53ef-ba0d-4dc1-ac9e-be39230c16c8,The Fortress | Sector 57,Gurugram,Gurgaon,,Pickleball,38.0,912.0,0.6032,31633.0,school,2026-03-26 11:37:37,3,28.4218015,77.0688584
+H434,88cd5078-257a-499f-9e7e-95ee7a90db45,Global Foyer Sports Club,Gurugram,Gurgaon,,Pickleball,176.0,1512.0,1.0,235714.0,mall,2025-07-03 17:52:01,7,28.4605486,77.0951172
+H435,8bddfaa8-3c18-480a-831a-897b0dc34f23,Vishal Sports Box,Gurugram,Gurgaon,,Box Cricket,51.5,504.0,1.0,88554.0,standalone,2025-08-26 15:14:25,2,28.4098248,77.0944681
+H436,8f0637c3-8a20-4b91-82b7-53b92fcc1aed,Challengers Pickleball Club | Sector 106,Gurugram,Gurgaon,,Pickleball,1.0,500.0,0.9921,320.0,standalone,2025-12-12 12:18:09,0,28.5050161,77.0018404
+H437,9025c384-0334-4102-9ece-bf76cf638968,The Cricket Arena,Gurugram,Gurgaon,,Box Cricket,0.0,391.0,0.5818,0.0,standalone,2025-08-05 15:57:17,0,28.503668,76.99006
+H438,9132c670-6557-4eb8-9c16-c1c133d91ed9,Alpha49 Sports,Gurugram,Gurgaon,,Pickleball,0.0,1428.0,0.8947,0.0,standalone,2024-09-09 17:26:08,8,28.4162569,77.1178864
+H439,93d50033-4239-4a67-ae32-ba0ba88cf8ac,The Pickleball Venue | Sec 52,Gurugram,Gurgaon,,Pickleball,93.5,1055.5,0.992,66375.0,standalone,2026-02-03 11:46:58,148,28.441596,77.0816529
+H440,93f53eef-c037-4f58-80b9-76bacfeb1d67,Excellence Football Club,Gurugram,Gurgaon,,"Cricket, Football",0.0,1204.0,0.6324,0.0,standalone,2026-06-16 10:58:55,0,28.4005629,76.948671
+H441,94d7ebd6-9b9b-44ed-a9f2-c4a1a6fa5527,CoPlay | Sportslane,Gurugram,Gurgaon,,"Badminton, Pickleball",219.0,2601.0,0.8148,164531.0,standalone,2026-09-01 01:01:50,3,28.4176062,77.1176687
+H442,95f0cf48-63d0-4d9c-8b1f-9667e4e2600c,GRITX Sports Arena,Gurugram,Gurgaon,,"Badminton, Box Cricket, Pickleball",6.0,5377.5,0.8891,4286.0,standalone,2025-11-21 12:22:48,6,28.4089654,76.9633869
+H443,98339409-1d7d-405d-a41d-712b8b50f4b9,The Minda Club,Gurugram,Gurgaon,,Pickleball,0.0,2016.0,1.0,0.0,standalone,2024-12-23 15:00:07,1,28.4184443,77.1505984
+H444,9946eded-244c-4fca-bfca-e5d9ab5d164c,Go Gopal Gowardhan Sports Academy | Ashok Vihar Phase-3,Gurugram,Gurgaon,,"Cricket, Football",0.0,728.0,0.5417,0.0,standalone,2022-02-04 18:22:51,2,28.4952588,77.0255008
+H445,997397f2-5db7-4a64-bb4b-67fbc2474428,Fast Football Club,Gurugram,Gurgaon,,Football,0.0,840.0,0.5556,0.0,standalone,2019-02-27 12:44:42,5,28.4168549,77.1212692
+H446,9dd13aaa-2e62-41c6-b91a-db5f7ddec494,Future Forward Sports,Gurugram,Gurgaon,,"Badminton, Box Cricket, Football",385.5,2016.0,1.0,517949.0,school,2019-10-23 11:15:54,51,28.4242694,77.0199273
+H447,9fe0c87c-096c-4ea4-b2c9-665fd060c746,RCM Sapiens Sports Academy | Sector 37D,Gurugram,Gurgaon,,"Badminton, Basketball, Box Cricket, Pickleball",5.0,1412.0,0.4238,6964.0,school,2026-03-24 15:34:42,0,28.4574038,76.9762943
+H448,a06d1271-16b2-4b38-a890-7089eaff0471,Fitso Sector 43 EAS,Gurugram,Gurgaon,,Pickleball,88.0,630.0,0.4688,45429.0,school,2024-07-25 12:24:13,511,28.4561827,77.089339
+H449,a7aafbda-95ce-4f34-8799-321423b072b6,Picklebond,Gurugram,Gurgaon,,Pickleball,1.0,952.0,0.8947,1071.0,standalone,2026-08-10 13:25:44,0,28.422764,77.1367009
+H450,a957a34f-543f-4477-b47f-bcfbb9eee25e,Global Sports Pickleball Centre | Gurugram,Gurugram,Gurgaon,,Pickleball,2.0,948.0,0.594,1607.0,school,2026-03-05 11:43:29,1,28.3931295,77.0675084
+H451,a9ee30bc-2e53-4b56-8a3f-9ad3500affa8,Flow Sports Life,Gurugram,Gurgaon,,Badminton,298.0,782.0,0.49,182652.0,standalone,2019-05-29 06:09:24,1197,28.4130535,77.0338821
+H452,ac228086-59aa-4cc0-b726-e1c00b736699,Royal Badminton Academy,Gurugram,Gurgaon,,Badminton,0.0,1064.0,0.7037,0.0,standalone,2026-06-26 11:34:39,1,28.4519222,76.987657
+H453,ac75edbb-ff99-46bd-b103-6a28c7ead843,My Tribe Sports & Fitness,Gurugram,Gurgaon,,Basketball,2.5,480.0,0.4762,2036.0,school,2024-03-29 12:33:49,26,28.4960171,77.0977073
+H454,ac9c50f9-7ba1-41d2-b5d2-90284c383036,The Pitch | Gurugram Sector 64,Gurugram,Gurgaon,,Box Cricket,0.0,364.0,0.8125,0.0,standalone,2023-12-06 17:18:38,2,28.3874448,77.0727479
+H455,b4cf3b15-41d4-41b7-95af-21599986f4e3,Pavilion Sportsbox I Sector 77,Gurugram,Gurgaon,,Box Cricket,251.0,2500.0,0.8929,248839.0,standalone,2025-02-24 11:39:26,110,28.3711615,77.0023048
+H456,b648c648-ac71-4bbe-b10a-f10bf9c42bc1,Fast FC | Vibgyor School,Gurugram,Gurgaon,,"Basketball, Football",0.0,410.0,0.244,0.0,school,2025-04-08 12:27:39,0,28.3885768,77.0616045
+H457,baf5a807-da7a-4450-adef-25f4354afffe,Uniplay Sports,Gurugram,Gurgaon,,"Badminton, Box Cricket, Pickleball",166.0,4903.5,0.9592,235071.0,school,2026-09-02 10:58:31,0,28.4215908,77.130978
+H458,bb7e49b7-e09f-4ac5-be79-87032f129a3e,Vana Greens | Gurgaon,Gurugram,Gurgaon,,"Badminton, Pickleball",0.0,970.0,0.9623,0.0,school,2025-06-10 13:29:11,2,28.4224796,77.1310218
+H459,bf5ccf45-195f-4e3e-954d-66c954c4b5e0,SSBA Badminton | DLF Phase 1,Gurugram,Gurgaon,,Badminton,374.0,535.0,0.3538,240778.0,school,2022-08-06 18:52:37,256,28.4704559,77.0971195
+H460,c2905302-850e-4c9b-ab93-378031e2c8c1,House of Rally,Gurugram,Gurgaon,,Pickleball,0.0,896.0,1.0,0.0,standalone,2026-09-17 13:29:12,0,28.470269,76.969031
+H461,c6f58978-9ddc-4f87-b870-fe015b0befbc,CoPlay | SESH Gurgaon,Gurugram,Gurgaon,,"Badminton, Box Cricket, Pickleball",554.0,4749.0,0.8566,996267.0,standalone,2026-05-14 17:43:57,66,28.387668,77.092937
+H462,c9c9a734-3704-4618-8718-f3ff7030a026,Pickleup,Gurugram,Gurgaon,,Pickleball,11.5,392.0,1.0,6161.0,standalone,2026-08-13 15:50:43,7,28.5124798,77.0750352
+H463,cd454aa8-020b-47e7-b1d0-e906cca6f59c,Dubai Fieldz | Sector 74,Gurugram,Gurgaon,,"Box Cricket, Pickleball",3.5,4628.5,0.9876,1500.0,standalone,2026-02-16 16:07:45,1,28.4124234,77.0112151
+H464,cd8ffff1-fc2d-40f6-a7d6-38c67e4270b2,FGSC Badminton Academy,Gurugram,Gurgaon,,Badminton,0.0,254.0,0.252,0.0,standalone,2025-06-23 16:01:09,3,28.3915369,76.9720516
+H465,cf51ae0f-2a3d-4d17-aa68-5d9ca388108f,Hit Zone Arena,Gurugram,Sohna,,Box Cricket,12.0,2016.0,1.0,15000.0,mall,2026-10-06 16:58:26,0,28.2974878,77.0671044
+H466,d06082cb-65b0-43b3-b211-13257c9da418,SB Sports Arena,Gurugram,Gurgaon,,"Box Cricket, Pickleball",53.0,3142.0,0.9843,49714.0,standalone,2026-10-24 16:32:23,0,28.4946021,76.9895855
+H467,d1457379-61f5-4b38-8f66-494c0169e609,CoPlay | Conscient Gurgaon,Gurugram,Gurgaon,,"Box Cricket, Pickleball",68.0,1777.0,0.8351,60829.0,standalone,2025-09-26 13:59:54,35,28.4107589,77.0884487
+H468,d414b6cf-66a0-4ff2-ba33-86bbf75c40ee,DV Sports Club,Gurugram,Gurgaon,,"Badminton, Box Cricket",72.0,2831.0,0.9617,48583.0,standalone,2024-04-04 13:15:37,6,28.535311,77.019346
+H469,d42c4672-9497-47cf-a460-9c8549117f2f,Go Gopal Gowardhan Sports Academy | Sector-9,Gurugram,Gurgaon,,"Cricket, Football",448.0,1176.0,0.5833,267000.0,standalone,2022-04-08 16:42:52,0,28.4610586,76.998247
+H470,d44e327d-f289-4db9-8e26-530bf8db0a21,Strike the Box | Sector 107,Gurugram,Gurgaon,,Box Cricket,0.0,2128.0,0.7917,0.0,standalone,2024-10-21 19:00:23,0,28.5000787,76.9747677
+H471,d4ee6dfd-0fbd-48c2-abc5-362280928f74,Battle Box | Sector 92,Gurugram,Gurgaon,,Box Cricket,0.0,2684.0,0.9985,0.0,standalone,2024-05-28 12:08:58,5,28.415701,76.917094
+H472,d5d6b571-3550-4c12-b8d7-160e5e8c82bc,Boundary Box | Sector 74A,Gurugram,Gurgaon,,Box Cricket,3.5,550.5,0.8192,3589.0,standalone,2026-03-24 16:51:15,1,28.4007636,76.9983567
+H473,d8019578-8f14-4af1-ab54-a61a2d303567,Athlon | Sector 43,Gurugram,Gurgaon,,Box Cricket,240.0,896.0,0.4211,411429.0,school,2025-11-17 14:37:15,2,28.4561629,77.0893047
+H474,d93afc0f-431e-4a61-b8ee-c3103e7352e8,Wisteria Sports Club,Gurugram,Gurgaon,,Cricket,0.0,420.0,1.0,0.0,standalone,2023-01-30 16:20:00,0,28.4243582,77.1414702
+H475,da0402b3-d75b-432c-b129-ad9595a25eb3,Rhythm Rally | Sector 68,Gurugram,Gurgaon,,Pickleball,18.0,516.5,0.5124,9750.0,standalone,2025-12-09 13:40:05,1,28.3831756,77.034903
+H476,e287eee6-fa16-428f-9cfb-0f57f8fe3e7f,Active Box | Sector 57,Gurugram,Gurgaon,,"Box Cricket, Football, Pickleball",29.5,3292.0,0.9637,45375.0,standalone,2025-10-17 13:55:06,17,28.4244704,77.0872936
+H477,e3e7c8f8-63a7-4ab3-bf75-d855d8e22c52,HSBC CoPlay | Sec 46 Gurgaon,Gurugram,Gurgaon,,Pickleball,75.0,750.0,0.4699,69309.0,school,2026-02-12 19:24:32,17,28.4332581,77.0534346
+H478,ead79dc0-d021-4b9a-a432-ccdba0f50f20,Box Cricket by Paws Club,Gurugram,Gurgaon,,Box Cricket,0.0,2688.0,1.0,0.0,standalone,2025-06-26 12:45:58,2,28.39044,77.0051927
+H479,ec486e54-416b-4d0d-bbd5-e9751f94ba65,CoPlay Spuddy l Gurgaon,Gurugram,Gurgaon,,Badminton,194.0,1373.5,0.8606,105081.0,standalone,2024-01-25 17:30:16,145,28.4148302,77.0335813
+H480,f20ed770-3040-4674-bc1b-0da3010b4166,SPADA Arenas,Gurugram,Gurgaon,,Box Cricket,556.0,1096.0,0.7249,2122757.0,school,2018-08-03 11:31:10,116,28.456358,77.0887985
+H481,f2bc31e6-44b8-4038-944e-d320deb9925d,Wellbeing Nutrition x The Blue Court  | Gurgaon Sector 31,Gurugram,Gurgaon,,Badminton,119.0,846.5,0.5304,102000.0,school,2026-10-24 20:56:35,0,28.4565219,77.0504035
+H482,f32d095e-166b-4f96-a52f-a9519c7ba9cd,ShuttleYodha Badminton | Sector 52,Gurugram,Gurgaon,,Badminton,333.0,940.0,0.589,171362.0,standalone,2026-04-14 17:52:23,59,28.4401212,77.0755235
+H483,f41c0be8-594b-4992-9c8d-b82143dbdb0b,Active Box | Ardee City,Gurugram,Gurgaon,,Box Cricket,26.5,354.0,0.6654,46661.0,standalone,2025-03-13 13:15:07,10,28.4418114,77.0769299
+H484,f43ea25d-f406-4848-a5f4-99a93ee55ddd,Insfire Sports,Gurugram,Gurgaon,,"Basketball, Pickleball",24.0,1242.0,0.8214,46286.0,standalone,2019-05-06 07:07:05,12,28.4063941,77.0768626
+H485,f45879f2-03df-4e46-90fa-bae58ff94742,Conscient Pickleball & Table Tennis Arena,Gurugram,Gurgaon,,Pickleball,2.0,832.0,0.9286,4286.0,standalone,2025-01-06 14:25:44,5,28.4102259,77.0884417
+H486,f65a0ef3-1fd8-4959-9086-c72fbc3278eb,DPSG School | Sushant Lok,Gurugram,Gurgaon,,"Badminton, Box Cricket, Pickleball",71.0,2583.0,0.8633,50712.0,school,2024-02-02 22:43:00,73,28.4529182,77.0797067
+H487,f82696f9-8466-4b42-9400-157a682ba051,OG Sports Club | Gymkhana Sector 29,Gurugram,Gurgaon,,"Badminton, Box Cricket, Pickleball",486.0,3804.5,0.8088,1183925.0,standalone,2026-07-03 17:05:36,154,28.4670064,77.0623904
+H488,f9457ef7-498c-486b-ba58-37540b9fc71c,Elite Grounds,Gurugram,Gurgaon,,Box Cricket,150.0,880.0,0.4989,460714.0,standalone,2025-08-21 15:38:18,6,28.421812,77.051177
+H489,f957d25d-3b2b-4d0a-bfb6-01b10f127c9b,Box Bash 92,Gurugram,Gurgaon,,Box Cricket,10.0,490.5,0.9732,16071.0,school,2025-02-14 16:28:08,1,28.4028687,76.9039679
+H490,fc9b151c-ad83-46b9-b471-cfc575e6f7b4,FaceOff x The Maidan Project,Gurugram,Gurgaon,,Football,72.0,532.0,1.0,207214.0,school,2026-07-30 11:48:48,0,28.4090955,77.0902612
+H491,ff2ece3a-ad58-4035-9a15-2906746a0f06,Smashdrop Arena | South City,Gurugram,Gurgaon,,Badminton,95.0,1035.0,0.6485,65893.0,standalone,2026-05-22 11:30:19,8,28.4589379,77.0621342
+H492,03d18768-b24b-4e1e-ba68-fc6955422dc9,Dugout91 | Sector 73,Noida,Noida,,Box Cricket,46.5,1794.0,0.8899,74111.0,standalone,2025-10-25 23:16:45,5,28.5831898,77.3940031
+H493,0653abc1-1fed-452e-a968-ab8e5e77cb44,ATF - The Shriram Millennium School Noida,Noida,Noida,,Football,3.0,468.0,0.3095,10286.0,school,2026-04-27 14:45:47,2,28.4993723,77.3973547
+H494,082ef7b0-5309-420a-a6a0-fc9afb8aa57f,Noida Indoor Stadium,Noida,Noida,,"Basketball, Football, Pickleball",49.0,1890.0,0.7827,96480.0,standalone,2022-04-02 13:09:15,9,28.5901758,77.3391459
+H495,15d820d5-e709-4d0f-ae42-268467863f0e,Downtown Pickleball | Sector 37,Noida,Noida,,Pickleball,3.0,216.0,0.4538,2571.0,school,2025-05-16 10:31:21,14,28.5675012,77.3418746
+H496,16f0ac51-9001-4dde-960f-3fdfa5120c87,CoPlay | Sec 93B Noida,Noida,Noida,,"Basketball, Box Cricket",228.0,876.0,0.3008,494940.0,school,2023-06-03 14:22:56,124,28.5127577,77.3898273
+H497,173f9276-b478-4dad-8de6-79fcb6793320,Maidaan 77,Noida,Noida,,Football,17.5,2342.5,0.8806,39712.0,standalone,2024-04-22 18:41:10,5,28.5670505,77.3891958
+H498,2561c7fa-c0ca-4252-ae35-e54e44e615ec,Spodium Arena | Sector 29,Noida,Noida,,"Basketball, Box Cricket, Pickleball",492.0,3217.0,0.7559,571545.0,school,2026-06-26 16:14:57,14,28.5708458,77.3337028
+H499,2abb9578-077a-481c-8912-3f879b902743,INDOAC Football | Sector 77,Noida,Noida,,Football,0.0,51.0,1.0,0.0,standalone,2026-12-01 17:50:18,0,28.5698761,77.3887634
+H500,30624a80-fc50-4726-9db2-cf7187afa1ba,Sky Beam Sector 45,Noida,Noida,,Badminton,536.0,1428.0,1.0,172136.0,standalone,2022-08-04 13:03:02,65,28.5498842,77.3523827
+H501,33e78a89-36ba-4837-9be0-e784c98508a4,District 9 Noida | Sector 33,Noida,Noida,,"Basketball, Box Cricket, Pickleball",7.0,5160.5,0.9599,6965.0,standalone,2025-04-25 16:38:57,862,28.5862891,77.3524617
+H502,37b06f72-9de9-4f8c-a58e-7811aaf06f4d,Badminton Excellence Centre,Noida,Noida,,Badminton,0.0,78.0,0.1741,0.0,standalone,2022-10-04 12:22:28,3,28.59618,77.3986971
+H503,488a8743-9d0b-4f25-8fae-6b89f593b7e7,The Badminton House,Noida,Noida,,Badminton,332.0,900.0,0.8929,156696.0,mall,2021-12-24 15:43:54,43,28.5425569,77.3693317
+H504,5463cb44-3fa7-4029-9154-70f2b4bf354b,The Box Zone,Noida,Noida,,Box Cricket,5.0,457.5,0.6808,8036.0,standalone,2022-03-27 17:48:08,6,28.599269,77.3295814
+H505,5695d53c-a5bf-4edf-93c5-6b7addede6a5,Noida Stadium Badminton Courts,Noida,Noida,,Badminton,69.0,69.0,0.145,36964.0,standalone,2022-08-20 23:01:52,20,28.5897989,77.3394718
+H506,5e7539dc-2d2a-464a-a445-9ef84b66d17c,Club 75 Noida,Noida,Noida,,"Badminton, Basketball, Cricket, Pickleball",227.0,1728.0,0.8868,152571.0,standalone,2023-08-31 19:35:19,113,28.5752719,77.3834267
+H507,67e181a8-8dd8-4214-844e-a3e7c30c3ac9,Noida Shuttlers Badminton Academy,Noida,Noida,,Badminton,51.0,780.0,0.7331,21857.0,school,2023-02-28 10:43:14,6,28.6021889,77.3485996
+H508,6a121a3b-afab-4061-8cd7-be4290e47cac,CoPlay RISE | Sec 73 Noida,Noida,Noida,,"Badminton, Pickleball",149.0,1490.0,0.5602,93214.0,standalone,2026-05-22 11:18:20,151,28.5881214,77.3895226
+H509,6ea0ec1d-e096-4930-ba8f-670dc5078713,TurfHQ Sports Arena,Noida,Noida,,"Box Cricket, Pickleball",8.0,2005.5,0.9948,8571.0,school,2026-05-12 15:37:39,0,28.6694386,77.4096268
+H510,6fb8134b-977d-4aed-9228-14ead674f198,Anandmay Sports Club | Sector 128,Noida,Noida,,"Box Cricket, Pickleball",46.0,2004.0,0.994,72643.0,standalone,2026-01-21 14:37:56,9,28.5010038,77.3610053
+H511,726e51b8-28e7-4edf-83ad-ad9a98dec965,Stadeum,Noida,Noida,,Box Cricket,322.0,1404.0,0.6598,690000.0,mall,2019-07-18 06:52:19,596,28.5426521,77.3689499
+H512,749a413f-9480-417c-a785-50ebff383f45,Turf Pro,Noida,Noida,,Box Cricket,45.5,644.5,0.9591,66107.0,standalone,2024-11-29 17:26:18,88,28.5056672,77.3564051
+H513,761bbf91-838f-4562-8980-dca80d6fccbb,Downtown Pickleball | Sector 19,Noida,Noida,,Pickleball,4.0,648.0,0.4286,3429.0,school,2025-09-25 11:57:15,3,28.5789151,77.3240966
+H514,79b7cb48-94a0-4de2-a994-2c2726c231c4,Smashtress Noida | Sector 122,Noida,Noida,,Badminton,55.0,1424.0,0.9418,17571.0,standalone,2018-10-10 12:10:57,52,28.5893936,77.4102707
+H515,7e5ffdda-9672-4e27-bd2f-fbfe81da78c8,Heat Sports Arena 150,Noida,Noida,,"Box Cricket, Pickleball",6.0,4704.0,1.0,7071.0,standalone,2026-05-20 13:51:29,0,28.415301,77.4860735
+H516,89e1231d-9ce8-414b-a2a8-e7cd553524f7,Indrayu Jeta Sports | Noida,Noida,Noida,,"Badminton, Basketball, Cricket, Football, Pickleball",604.5,1375.5,0.4184,262768.0,school,2023-06-20 18:19:20,156,28.5675183,77.36582
+H517,9032ffe3-b8c0-4005-bc4e-930c0ef55d71,Playpal Noida Sector 132,Noida,Noida,,"Badminton, Pickleball",40.0,1704.0,0.8008,21429.0,school,2026-10-27 14:46:23,2,28.513415,77.3780158
+H518,94350b67-56ea-4ede-ab44-a2ca8881c8c2,Turf Enough | Sector 119 Noida,Noida,Noida,,"Basketball, Box Cricket",12.0,1045.5,0.5186,34286.0,school,2023-08-23 23:27:57,24,28.5871648,77.3990293
+H519,957e91bc-7c14-4a94-b1de-1f444e175ad1,CoPlay | Sec 75 Noida,Noida,Noida,,Box Cricket,166.0,600.0,0.3151,355359.0,school,2026-08-03 12:20:49,12,28.5789044,77.3835564
+H520,a79d88af-4f72-43d4-abbe-70866fb8601d,Dinking Zone One29,Noida,Noida,,Pickleball,35.5,1776.0,0.881,31661.0,standalone,2026-05-18 12:36:43,1,28.5084993,77.3870789
+H521,a7c06eef-98ea-46ef-a923-ea901fd71295,CrickVolt | Sector 77,Noida,Noida,,Cricket,0.0,1728.0,1.0,0.0,standalone,2026-11-27 13:04:39,0,28.567513,77.388993
+H522,a82b9c78-dd8d-4477-a8b7-68fc486efb2f,Ramagya Sports Academy,Noida,Noida,,"Badminton, Basketball, Football",190.5,583.5,0.2885,209952.0,standalone,2021-03-19 14:55:39,484,28.5742654,77.3664038
+H523,aa0a197f-3c02-42f2-9e5e-d9a870a18b93,Sportivia Turf Arena | Billabong Sector 34,Noida,Noida,,Football,4.5,268.0,0.6063,5786.0,standalone,2026-11-10 16:34:16,0,28.5832831,77.3635682
+H524,b04b8bf2-6cca-432e-8ff7-9b0811863dec,Pickleball Arena | Sector 126,Noida,Noida,,Pickleball,2.0,1008.0,0.6667,1714.0,standalone,2026-07-21 16:04:15,0,28.535228,77.3423444
+H525,b8b00820-e0cd-4da0-b3ca-761cf8c04816,Pickleflow Social,Noida,Noida,,Pickleball,182.0,1596.0,0.7917,195000.0,school,2026-05-28 11:53:30,2,28.5091277,77.4173096
+H526,bb97b1c4-fad4-487c-ba9c-a346928b3fec,Zyng Gallant Sports Arena,Noida,Noida,,"Box Cricket, Football, Pickleball",204.5,1389.0,0.689,319071.0,standalone,2026-06-22 13:02:53,4,28.5572433,77.3255719
+H527,bbab1b64-2ec9-4ff8-a226-3c63c7865873,Powerplay Arena | Noida,Noida,Noida,,Cricket,15.0,1758.5,0.8723,22929.0,standalone,2026-09-15 14:39:19,0,28.5591303,77.4027202
+H528,be4d4049-e8bc-42ae-8bcc-53db5a315257,Box Hit,Noida,Noida,,Box Cricket,2.0,291.0,0.547,2679.0,school,2025-03-18 14:49:33,2,28.5871416,77.39906
+H529,be9a64d8-6484-4630-bc59-908bfcd4fbf0,The Box Cage,Noida,Noida,,"Box Cricket, Pickleball",571.0,2884.0,0.6131,755529.0,school,2024-11-30 13:14:28,108,28.6242628,77.3724647
+H530,c1f87443-fae2-400b-8b9a-27f287173d16,Turf Sports Arena | Noida,Noida,Noida,,Box Cricket,0.0,1342.0,0.9985,0.0,standalone,2025-10-29 11:59:54,9,28.5599389,77.4033875
+H531,c82dfbad-96e0-40b2-b14d-fb7a7cb17fc2,Global Sports Complex | Noida,Noida,Noida,,"Basketball, Football, Pickleball",2.0,1628.0,0.612,750.0,standalone,2023-08-31 17:55:03,21,28.5728828,77.3822474
+H532,cd9a320c-787c-44f9-8311-19092b374572,BBC Turf Zone,Noida,Noida,,Box Cricket,10.0,2464.0,0.9167,9857.0,standalone,2026-05-22 12:10:39,6,28.6024479,77.4131624
+H533,cf61c5ff-02ca-4bde-9c89-1d95ff9ccae3,SVA Sports Arena,Noida,Noida,,Box Cricket,66.5,504.0,1.0,107679.0,school,2024-07-29 17:50:09,14,28.5126974,77.3768663
+H534,d011f57c-8fcb-48d7-b5a2-34466c9aae44,CoPlay | Sec 50 Noida,Noida,Noida,,"Box Cricket, Pickleball",101.5,508.5,0.173,270965.0,school,2023-06-27 14:45:34,303,28.5721181,77.3632513
+H535,d05a475c-cf7f-49a4-9d52-265b2fe80b96,NCR Turf,Noida,Noida,,Box Cricket,0.0,2688.0,1.0,0.0,standalone,2025-07-22 13:08:48,3,28.6034266,77.4201057
+H536,de157b32-6163-44a1-aea8-92c154549ae0,Celestials Badminton Academy,Noida,Noida,,Badminton,653.0,1008.0,0.9474,419036.0,standalone,2022-01-17 15:16:38,102,28.5398774,77.3779083
+H537,e3a0dbe2-0256-40b7-81d3-9477d856031c,Pickle Pros | Noida 34,Noida,Noida,,Pickleball,14.0,685.0,0.4292,12000.0,school,2025-10-10 18:33:49,19,28.5846041,77.3627048
+H538,ebd0372c-97de-421a-88ce-dab62e94eae1,Sunrise Shuttlers,Noida,Noida,,Badminton,374.0,480.0,0.7143,165495.0,school,2021-01-13 16:53:45,175,28.5380688,77.3789444
+H539,efcb019c-2481-4408-9725-b654685908eb,Classic XI,Noida,Noida,,Box Cricket,4.5,1065.5,0.7047,11411.0,standalone,2023-04-13 14:01:51,6,28.558462,77.389895
+H540,f4a210da-fc12-4a3f-a214-cde164a42901,TurfX Arena | Sector 80,Noida,Noida,,"Box Cricket, Football",18.0,2005.5,0.9948,32143.0,standalone,2026-10-07 11:25:19,1,28.5587525,77.3957416
+H541,f7afbf5d-8e2e-41d7-bb25-adabb3067aaa,Distrikt RCube | Sector 43,Noida,Noida,,Pickleball,13.0,2016.0,1.0,11571.0,mall,2026-10-06 12:58:46,0,28.5604902,77.35677
+H542,feb9ec1b-5cb2-4612-8cf2-069d377d8856,Pickleplay 121 | Indoor Arena,Noida,Noida,,Pickleball,9.0,1531.0,0.9113,6750.0,standalone,2025-08-04 14:55:23,9,28.6006349,77.4016133

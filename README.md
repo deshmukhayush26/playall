@@ -74,12 +74,14 @@ Run in this order after a new slot scrape (`playall_scraper.py`):
 
 ```powershell
 .\.venv\Scripts\python.exe scrape_historical_full.py  # past occupancy, up to 2 years (resumable; hours)
-.\.venv\Scripts\python.exe -m pipelines pois          # OSM schools + offices per drive-time area (cached)
 .\.venv\Scripts\python.exe revenue.py                 # venue revenue + utilisation, forward and historical
 .\.venv\Scripts\python.exe -m pipelines rivals        # catchment features for 222 Playo rivals (cached)
 .\.venv\Scripts\python.exe scrape_hudle.py            # Delhi NCR venues on Hudle, last 28 days (≈8 h: rate-limited)
 .\.venv\Scripts\python.exe -m pipelines rivals --source hudle   # catchment features for the Hudle venues
-.\.venv\Scripts\python.exe demand_model.py            # 32-fold CV, model choice, predictions
+.\.venv\Scripts\python.exe -m pipelines pois          # OSM schools + offices per drive-time area (after the rivals)
+.\.venv\Scripts\python.exe -m pipelines metro         # OSM distance to the nearest metro station (after the rivals)
+.\.venv\Scripts\python.exe audit_hudle_overlap.py     # Hudle vs playall.in bookings at the shared venues
+.\.venv\Scripts\python.exe demand_model.py            # CV grid, Ridge vs LightGBM / EBM benchmark (~40 min), predictions
 ```
 
 - `revenue.py` → `data/features/venue_performance.csv`: per venue, available and booked court-hours,
@@ -117,6 +119,14 @@ Run in this order after a new slot scrape (`playall_scraper.py`):
   Outputs: `data/pilot/predictions/demand_model_cv_<date>.csv`, `revenue_ranking_<date>.csv`,
   `demand_model.json`, and `data/features/demand_prediction.csv` (all 162 locations, with a caution
   flag for cities that have no PlayAll venue).
+- **Benchmark** (`demand_benchmark_<date>.csv`): the production Ridge against Ridge + two interactions
+  (affluence × metro, population × rival density), a shallow LightGBM and an Explainable Boosting
+  Machine, on the same splits: 32-fold, leave-one-city-out, and spatial blocks (15 K-Means blocks over
+  all ~796 venues; a held-out block's rivals leave training too). Three rival setups: all Hudle with an
+  `is_hudle_exclusive` control, Hudle-exclusive only, and active Hudle only (≥ 28 booked hours).
+  Scores are always on the 32 PlayAll venues. A challenger replaces production only if it beats both
+  its setup's Ridge and the production pick on 32-fold *and* leave-one-city-out rank correlation.
+  Extra packages: `pip install -r requirements-pipelines.txt` (scikit-learn, lightgbm, interpret).
 
 ## Status: Delhi NCR pilot
 

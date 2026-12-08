@@ -15,7 +15,11 @@ Extra rows: 222 Playo rivals with scraped booked / listed slots (pipelines/rival
        ranking. This is the "ratios" idea made explicit: only relative demand is used, never levels.
 
 Features: identical definitions for PlayAll venues, rivals and candidate sites (pipelines 1-4, car
-       isochrones). Schools and offices are not used: they exist only for the 32 PlayAll sites.
+       isochrones; schools and offices from `python -m pipelines pois`, metro from `pipelines metro`).
+       Venue attributes: host type (PlayAll: playall.in name / address / about via revenue.host_types;
+       Hudle: its address; Playo: its name) and age (PlayAll: venue_performance_hist.csv, else the
+       Hudle listing date of its PlayAll-branded listing; Hudle: listing created_at; Playo: unknown).
+       Hudle created_at is the date the venue was listed on Hudle, not its opening date.
 
 Schema weights: the workbook gives importance tiers and confidence scores, not numbers. Each scored
        variable gets  tier points (Critical 4, High 3, Medium 2, Low 1) x confidence / 5, signed by the
@@ -26,6 +30,15 @@ Cross-validation: 32 folds, i.e. each PlayAll venue is predicted by a model that
        stay in training). Also leave-one-city-out. A fitted model replaces the schema scorecard only if
        it beats it out of sample.
 
+Benchmark (step 2 of the 8 Dec 2026 upgrade): Ridge (shrunk to the schema) vs Ridge + two pairwise
+       interactions vs a shallow LightGBM vs an Explainable Boosting Machine, on identical splits:
+       32-fold, leave-one-city-out and spatial blocks (K-Means on lat/lon of all ~796 training venues
+       into 15 blocks, GroupKFold: a held-out block's rivals leave training too). Three rival setups:
+       all Hudle with an is_hudle_exclusive control, Hudle-exclusive only, and active Hudle only.
+       Every score is computed on the 32 PlayAll venues only. A challenger replaces the production
+       model only if it beats both the Ridge baseline in its setup and the production pick on the
+       32-fold AND leave-one-city-out rank correlation.
+
   .venv\\Scripts\\python.exe demand_model.py          (run revenue.py and `python -m pipelines rivals` first)
 
 Outputs (dated):
@@ -33,6 +46,7 @@ Outputs (dated):
   data/pilot/predictions/revenue_ranking_<date>.csv       33 venues by booked ₹ + out-of-sample expected
   data/pilot/predictions/demand_model.json                chosen model, weights, scaling (for the app)
   data/features/demand_prediction.csv                     predicted utilisation for all 162 locations
+  data/pilot/predictions/demand_benchmark_<date>.csv      the benchmark: model x setup x CV scheme
 """
 
 from __future__ import annotations
@@ -78,19 +92,34 @@ SCHEMA_NOT_SCORED = {
     "Competitor peak-hour price (High, 3.0)": "price ceiling → price index",
     "Public transport access (Medium, 4.0)": "not yet measured per isochrone",
 }
+# Benchmark-only extras, prior weight 0 like the venue attributes. "Public transport access" is in the
+# schema (Medium, 4.0) but not scored; f_metro measures it now (straight-line km, not per isochrone).
+EXTRA_VARS = [
+    ("f_hudle_excl", "Label sees every booking (PlayAll's own platform, or Hudle-exclusive listing)"),
+    ("f_metro", "Metro proximity (-log km to the nearest station, OSM)"),
+    ("f_aff", "Affluence (Meta relative wealth index, 15-min drive)"),
+]
 FEATURES_PREV = [f for f, *_ in SCHEMA_VARS[:8]]                     # the 4 Dec 2026 model's 8 features
 FEATURES_NEW = [f for f, *_ in SCHEMA_VARS] + [f for f, _ in VENUE_VARS]
+FEATURES_BENCH = FEATURES_NEW + [f for f, _ in EXTRA_VARS]
+INTERACTIONS = [("f_aff", "f_metro"), ("f_population", "f_comp_venues")]   # Ridge + interactions model
+N_BLOCKS = 15                 # spatial block CV
+HUDLE_ACTIVE_MIN_H = 28       # "active" Hudle venue: >= 1 booked hour a day over the 28-day window
+AGE_REF = date(2026, 12, 4)   # ages are measured to the end of the Hudle window
+LGBM_PARAMS = dict(max_depth=3, num_leaves=7, min_child_samples=25, reg_lambda=10.0, learning_rate=0.03,
+                   n_estimators=150, random_state=0, verbose=-1, n_jobs=1)
+EBM_PARAMS = dict(interactions=5, max_bins=64, random_state=0, n_jobs=-2)
 FEATURES = list(FEATURES_PREV)          # the feature set in use; main() switches it per run
 
 
 def schema_weights() -> dict[str, float]:
     raw = {f: s * TIER_POINTS[imp] * conf / 5 for f, _, imp, conf, s, _ in SCHEMA_VARS}
     tot = sum(abs(v) for v in raw.values())
-    return {**{f: v / tot for f, v in raw.items()}, **{f: 0.0 for f, _ in VENUE_VARS}}
+    return {**{f: v / tot for f, v in raw.items()}, **{f: 0.0 for f, _ in VENUE_VARS + EXTRA_VARS}}
 
 
 SCHEMA_W = schema_weights()
-LABEL_OF = {f: v for f, v, *_ in SCHEMA_VARS} | dict(VENUE_VARS)
+LABEL_OF = {f: v for f, v, *_ in SCHEMA_VARS} | dict(VENUE_VARS) | dict(EXTRA_VARS)
 
 
 def use_features(fs: list[str]) -> None:
@@ -154,6 +183,9 @@ def _raw_features(df: pd.DataFrame) -> pd.DataFrame:
     out["f_host_school"] = host.isin(["school", "college"]).astype(float)
     out["f_host_mall"] = (host == "mall").astype(float)
     out["f_age"] = np.log1p(df["venue_age_months"].fillna(PREDICT_AS["venue_age_months"]))
+    out["f_hudle_excl"] = df["is_hudle_exclusive"].astype(float).fillna(0.0)
+    out["f_metro"] = -np.log1p(df["metro_km"])
+    out["f_aff"] = df["rwi_car15"]
     return out
 
 
@@ -163,6 +195,36 @@ RIVAL_HOST_WORDS = [("mall", ("mall",)), ("school", ("school", "vidyalaya", "col
 def _rival_host(name: str) -> str:
     n = str(name).lower().replace("sports school", "")    # a sports academy, not a school campus
     return next((h for h, words in RIVAL_HOST_WORDS if any(w in n for w in words)), "standalone")
+
+
+HUDLE_OUT = ROOT / "hudle_scrape_output"
+HUDLE_VENUES = HUDLE_OUT / "hudle_venues.csv"
+
+
+def _months_since(ts: pd.Series) -> pd.Series:
+    d = pd.to_datetime(ts, errors="coerce")
+    return ((pd.Timestamp(AGE_REF) - d).dt.days / 30.44).clip(lower=0)
+
+
+def _playall_host() -> pd.Series:
+    """site_id -> school / mall / college / standalone, parsed from playall.in (revenue.host_types)."""
+    import revenue
+    ids = pd.read_csv(FEAT / "venue_performance.csv").dropna(subset=["site_id"]).set_index("venue_id")["site_id"]
+    h = revenue.host_types()
+    return pd.Series(h.to_numpy(), index=h.index.map(ids)).dropna()
+
+
+def _playall_listing_age() -> pd.Series:
+    """site_id -> months since its PlayAll-branded Hudle listing was created (earliest if several).
+    A listing date, not an opening date: it is only an age proxy."""
+    ov, hv = HUDLE_OUT / "hudle_overlaps.csv", HUDLE_VENUES
+    if not (ov.exists() and hv.exists()):
+        return pd.Series(dtype=float)
+    o = pd.read_csv(ov)
+    o = o[o["is_match"].astype(bool) & (o["platform"] == "playall") & o["hudle_name"].str.contains("playall", case=False)]
+    c = o.merge(pd.read_csv(hv)[["venue_uuid", "created_at"]], on="venue_uuid")
+    c["months"] = _months_since(c["created_at"])
+    return c.groupby("other_id")["months"].max()
 
 
 def load_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -176,12 +238,16 @@ def load_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
     reg["overlap_venues_car15"] = reg["loc_id"].map(_overlap(_polys(FEAT / "isochrones.geojson"), reg, venues))
     reg["source"] = "registry"
     hist = FEAT / "venue_performance_hist.csv"
-    reg["host_type"] = np.nan
+    reg["host_type"] = pd.Series(np.nan, index=reg.index, dtype=object)
     reg["venue_age_months"] = np.nan
     if hist.exists():
         h = pd.read_csv(hist).dropna(subset=["site_id"]).set_index("site_id")
         reg["host_type"] = reg["loc_id"].map(h["host_type"])
         reg["venue_age_months"] = reg["loc_id"].map(h["venue_age_months"])
+    ex = reg["kind"] == "existing"
+    reg.loc[ex, "host_type"] = reg.loc[ex, "host_type"].fillna(reg.loc[ex, "loc_id"].map(_playall_host()))
+    reg.loc[ex, "venue_age_months"] = reg.loc[ex, "venue_age_months"].fillna(reg.loc[ex, "loc_id"].map(_playall_listing_age()))
+    reg["is_hudle_exclusive"] = 1.0       # PlayAll's label is its own platform: every booking is seen (candidates too)
 
     rl = pd.read_csv(FEAT / "rival_locations.csv")
     rf = pd.read_csv(FEAT / "rival_features.csv")
@@ -189,6 +255,8 @@ def load_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
     riv["overlap_venues_car15"] = riv["loc_id"].map(_overlap(_polys(FEAT / "rival_isochrones.geojson"), riv, venues))
     riv["kind"] = "rival"
     riv["source"] = "playo"
+    riv["is_hudle_exclusive"] = 0.0       # unknown for Playo: treated as not exclusive
+    riv["venue_age_months"] = np.nan      # unknown for Playo
     hl, hf = FEAT / "hudle_rival_locations.csv", FEAT / "hudle_rival_features.csv"
     if hl.exists() and hf.exists():
         h = pd.read_csv(hl).merge(pd.read_csv(hf), on="loc_id")
@@ -196,19 +264,27 @@ def load_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
             _overlap(_polys(FEAT / "hudle_rival_isochrones.geojson"), h, venues))
         h["slots_booked"], h["slots_listed"] = h["booked_hours"], h["bookable_hours"]   # label units: hours
         h["kind"], h["source"] = "rival", "hudle"
+        hv = pd.read_csv(HUDLE_VENUES).set_index("venue_uuid")
+        h["is_hudle_exclusive"] = h["hudle_venue_uuid"].map(hv["is_hudle_exclusive"]).astype(float)
+        h["venue_age_months"] = _months_since(h["created_at"])
         riv = pd.concat([riv, h], ignore_index=True)
     if "host_type" not in riv:
         riv["host_type"] = np.nan
     riv["host_type"] = riv["host_type"].fillna(riv["name"].map(_rival_host))
-    # Age is unknown for rivals (Hudle's created_at is the listing date, not the opening): neutral value.
-    riv["venue_age_months"] = reg.loc[reg["kind"] == "existing", "venue_age_months"].median()
 
     pois = pd.read_csv(FEAT / "pois.csv")
-    reg = reg.merge(pois, on="loc_id", how="left")
-    riv = riv.merge(pois, on="loc_id", how="left")
+    metro = pd.read_csv(FEAT / "metro.csv")[["loc_id", "metro_km"]]
+    reg = reg.merge(pois, on="loc_id", how="left").merge(metro, on="loc_id", how="left")
+    riv = riv.merge(pois, on="loc_id", how="left").merge(metro, on="loc_id", how="left")
+    for c in ("osm_schools_car10", "osm_offices_car10", "metro_km", "rwi_car15"):
+        miss = int(reg.loc[ex, c].isna().sum() + riv[c].isna().sum())
+        if miss:
+            print(f"  warning: {c} missing for {miss} training venues (filled with the median)")
+            med = pd.concat([reg[c], riv[c]]).median()
+            reg[c], riv[c] = reg[c].fillna(med), riv[c].fillna(med)
     for d in (reg, riv):
         f = _raw_features(d)
-        for c in FEATURES_NEW:
+        for c in FEATURES_BENCH:
             d[c] = f[c]
         sat = d["rwi_car15"], np.log(d["res_m3_per_cap_car15"])
         d["_aff_rwi"], d["_aff_res"] = sat
@@ -427,7 +503,107 @@ class RidgePlayAllPrior(RidgePlayAll):
     prior = True
 
 
+def pooled_rows(pa_tr: pd.DataFrame, riv: pd.DataFrame, target: str):
+    """Training rows for the pooled models: PlayAll + rivals, labels as within-source rank scores."""
+    rows = pd.concat([pa_tr.assign(_src=0.0), riv.assign(_src=1.0)], ignore_index=True)
+    y = np.concatenate([rank_normal(pa_tr[target].to_numpy()), rival_y(riv)])
+    return rows, y, rows["w"].to_numpy(float)
+
+
+class RidgeInteract(RidgePooledPrior):
+    """Ridge on the standardised features plus products of chosen pairs (prior 0 on the products)."""
+    name = "Ridge + interactions (affluence x metro, population x rivals), shrunk to schema"
+
+    def _design(self, X: pd.DataFrame) -> np.ndarray:
+        Z = (X[FEATURES].to_numpy(float) - self.base_mu) / self.base_sd
+        return np.hstack([Z] + [(Z[:, i] * Z[:, j])[:, None] for i, j in self.pairs])
+
+    def fit(self, pa_tr, riv, target):
+        rows, y, w = pooled_rows(pa_tr, riv, target)
+        self.base_mu, self.base_sd = _std(rows[FEATURES].to_numpy(float), w)
+        self.pairs = [(FEATURES.index(a), FEATURES.index(b)) for a, b in INTERACTIONS if a in FEATURES and b in FEATURES]
+        D = self._design(rows)
+        self.mu, self.sd = _std(D, w)
+        A = (D - self.mu) / self.sd
+        k = len(FEATURES)
+        sw = np.array([SCHEMA_W[f] for f in FEATURES])
+        s = A[:, :k] @ sw
+        c = np.polyfit(s, y, 1, w=w)[0] if np.std(s) > 0 else 0.0
+        pr = np.concatenate([c * sw, np.zeros(len(self.pairs))])
+        self.lam = _pick_lambda(A, y, w, range(len(pa_tr)), pr)
+        self.b0, self.b = _ridge(A, y, w, self.lam, pr)
+        self.cal = _calibrate(self.score(pa_tr), pa_tr[target].to_numpy())
+        return self
+
+    def score(self, X):
+        return self.b0 + ((self._design(X) - self.mu) / self.sd) @ self.b
+
+    def coef_names(self) -> list[str]:
+        return FEATURES + [f"{FEATURES[i]} x {FEATURES[j]}" for i, j in self.pairs]
+
+    def contributions(self, X) -> np.ndarray:
+        """Per-feature contributions to the score; an interaction's share is split between its two features."""
+        terms = (self._design(X) - self.mu) / self.sd * self.b
+        k = len(FEATURES)
+        out = terms[:, :k].copy()
+        for t, (i, j) in enumerate(self.pairs):
+            out[:, i] += terms[:, k + t] / 2
+            out[:, j] += terms[:, k + t] / 2
+        return out
+
+
+class LGBMShallow(Model):
+    name = "LightGBM, shallow (depth 3, 7 leaves, 150 trees)"
+
+    def fit(self, pa_tr, riv, target):
+        import lightgbm as lgb
+        rows, y, w = pooled_rows(pa_tr, riv, target)
+        X = rows[FEATURES].astype(float)
+        self.base_mu, self.base_sd = _std(X.to_numpy(), w)
+        self.m = lgb.LGBMRegressor(**LGBM_PARAMS).fit(X, y, sample_weight=w)
+        self.cal = _calibrate(self.score(pa_tr), pa_tr[target].to_numpy())
+        return self
+
+    def score(self, X):
+        return self.m.predict(X[FEATURES].astype(float))
+
+    def predict(self, X):
+        return self.cal(self.score(X))
+
+    def contributions(self, X) -> np.ndarray:
+        return self.m.predict(X[FEATURES].astype(float), pred_contrib=True)[:, :-1]
+
+
+class EBM(Model):
+    name = "Explainable Boosting Machine (5 interactions, 64 bins)"
+
+    def fit(self, pa_tr, riv, target):
+        from interpret.glassbox import ExplainableBoostingRegressor
+        rows, y, w = pooled_rows(pa_tr, riv, target)
+        X = rows[FEATURES].astype(float)
+        self.base_mu, self.base_sd = _std(X.to_numpy(), w)
+        self.m = ExplainableBoostingRegressor(**EBM_PARAMS).fit(X, y, sample_weight=w)
+        self.cal = _calibrate(self.score(pa_tr), pa_tr[target].to_numpy())
+        return self
+
+    def score(self, X):
+        return self.m.predict(X[FEATURES].astype(float))
+
+    def predict(self, X):
+        return self.cal(self.score(X))
+
+    def contributions(self, X) -> np.ndarray:
+        T = self.m.eval_terms(X[FEATURES].astype(float))
+        out = np.zeros((len(X), len(FEATURES)))
+        for t, feats in enumerate(self.m.term_features_):
+            for i in feats:
+                out[:, i] += T[:, t] / len(feats)
+        return out
+
+
 MODELS = [OverallMean, CityMean, Scorecard, Analogs, RidgePlayAll, RidgePlayAllPrior, RidgePooled, RidgePooledPrior]
+BENCH_MODELS = [RidgePooledPrior, RidgeInteract, LGBMShallow, EBM]
+CHALLENGERS = {RidgeInteract.name, LGBMShallow.name, EBM.name}
 BASELINES = {OverallMean.name, CityMean.name}
 
 
@@ -466,6 +642,107 @@ def cross_validate(pa: pd.DataFrame, riv: pd.DataFrame, target: str, by: str = "
     return oof
 
 
+def spatial_blocks(pa: pd.DataFrame, riv: pd.DataFrame, k: int = N_BLOCKS) -> tuple[np.ndarray, pd.Series]:
+    """K-Means on (lat, lon) of every training venue (PlayAll + all rivals) → block id per venue.
+    Longitude is scaled by cos(latitude) so a block is roughly round on the ground."""
+    from sklearn.cluster import KMeans
+    pts = pd.concat([pa[["lat", "lon"]], riv[["lat", "lon"]]], ignore_index=True)
+    xy = np.c_[pts["lat"], pts["lon"] * np.cos(np.radians(pts["lat"].mean()))]
+    lab = KMeans(n_clusters=k, n_init=10, random_state=0).fit_predict(xy)
+    return lab[:len(pa)], pd.Series(lab[len(pa):], index=riv.index)
+
+
+def cv_grouped(pa: pd.DataFrame, riv: pd.DataFrame, target: str, models: list, pa_groups: np.ndarray,
+               riv_groups: pd.Series | None = None) -> dict[str, np.ndarray]:
+    """Out-of-fold predictions for the PlayAll venues. Each fold holds out one group of PlayAll venues;
+    with riv_groups (spatial blocks) the rivals in the held-out groups leave training too.
+    Splits come from GroupKFold over all rows, one fold per group."""
+    from sklearn.model_selection import GroupKFold
+    pa_groups = np.asarray(pa_groups)
+    all_groups = np.concatenate([pa_groups, riv_groups.to_numpy()]) if riv_groups is not None else pa_groups
+    n = len(np.unique(all_groups))
+    oof = {M.name: np.full(len(pa), np.nan) for M in models}
+    for _, te_idx in GroupKFold(n_splits=n).split(np.zeros(len(all_groups)), groups=all_groups):
+        held = set(all_groups[te_idx])
+        te = np.isin(pa_groups, list(held))
+        if not te.any():
+            continue
+        rv = riv if riv_groups is None else riv[~riv_groups.isin(held)]
+        for M in models:
+            oof[M.name][te] = M().fit(pa[~te], rv, target).predict(pa[te])
+    return oof
+
+
+def hudle_setups(riv: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    hud = riv["source"] == "hudle"
+    excl = riv["is_hudle_exclusive"].fillna(0).astype(bool)
+    active = riv["booked_hours"].fillna(0) >= HUDLE_ACTIVE_MIN_H
+    return {
+        "A: Playo + all Hudle (exclusivity as a control)": riv,
+        "B: Playo + Hudle-exclusive only": riv[~hud | excl],
+        f"C: Playo + active Hudle only (>= {HUDLE_ACTIVE_MIN_H} booked h)": riv[~hud | active],
+    }
+
+
+def benchmark(pa: pd.DataFrame, riv: pd.DataFrame, target: str):
+    """Ridge vs challengers on identical splits; every score on the PlayAll venues only."""
+    use_features(FEATURES_BENCH)
+    pa_blk, riv_blk = spatial_blocks(pa, riv)
+    sizes = pd.Series(np.concatenate([pa_blk, riv_blk.to_numpy()])).value_counts()
+    pa_in = pd.Series(pa_blk).value_counts()
+    print(f"\nSpatial blocks: {N_BLOCKS} K-Means blocks over {len(pa) + len(riv)} venues; venues per block "
+          f"{sizes.min()}-{sizes.max()} (median {sizes.median():.0f}); {len(pa_in)} blocks hold PlayAll venues "
+          f"({', '.join(str(v) for v in pa_in.sort_values(ascending=False))})")
+    cvs, oofs = [], {}
+    for s_name, rv in hudle_setups(riv).items():
+        n_h = int((rv["source"] == "hudle").sum())
+        print(f"  {s_name}: {len(rv)} rivals ({n_h} Hudle)", flush=True)
+        schemes = [("32 folds (one per venue)", pa["loc_id"].to_numpy(), None),
+                   ("leave one city out", pa["city"].to_numpy(), None),
+                   (f"spatial blocks ({N_BLOCKS})", pa_blk, riv_blk.loc[rv.index])]
+        for scheme, g_pa, g_riv in schemes:
+            oof = cv_grouped(pa, rv, target, BENCH_MODELS, g_pa, g_riv)
+            cvs.append(evaluate(pa, oof, target, scheme, "benchmark: 13 + exclusivity + metro + affluence", s_name))
+            oofs[(s_name, scheme)] = oof
+    return pd.concat(cvs, ignore_index=True), oofs
+
+
+def bench_table(bm: pd.DataFrame) -> pd.DataFrame:
+    """One row per setup x model: 32-fold rho / CI / MAE, city-out rho / MAE, spatial rho / MAE."""
+    key = {"32 folds (one per venue)": "lovo", "leave one city out": "city", f"spatial blocks ({N_BLOCKS})": "spatial"}
+    b = bm.assign(k=bm["folds"].map(key))
+    t = b.pivot_table(index=["rivals", "model"], columns="k",
+                      values=["rho_utilisation", "rho_ci90_low", "rho_ci90_high", "mae_util_pts"], sort=False)
+    out = pd.DataFrame({
+        "LOVO rho": t[("rho_utilisation", "lovo")], "LOVO 90% CI": [f"{a:+.2f}..{c:+.2f}" for a, c in
+                                                                     zip(t[("rho_ci90_low", "lovo")], t[("rho_ci90_high", "lovo")])],
+        "LOVO MAE": t[("mae_util_pts", "lovo")],
+        "city-out rho": t[("rho_utilisation", "city")], "city-out MAE": t[("mae_util_pts", "city")],
+        "spatial rho": t[("rho_utilisation", "spatial")], "spatial MAE": t[("mae_util_pts", "spatial")],
+    })
+    return out.reset_index()
+
+
+def bench_decision(tab: pd.DataFrame, prod: dict) -> tuple[dict | None, list[str]]:
+    """A challenger wins if it beats the Ridge baseline of its setup AND the production pick on both the
+    32-fold and the leave-one-city-out rho. Returns (winning row or None, log lines)."""
+    log, wins = [], []
+    for s, g in tab.groupby("rivals", sort=False):
+        r = g[g["model"] == RidgePooledPrior.name].iloc[0]
+        for _, c in g[g["model"].isin(CHALLENGERS)].iterrows():
+            ok_r = c["LOVO rho"] > r["LOVO rho"] and c["city-out rho"] > r["city-out rho"]
+            ok_p = c["LOVO rho"] > prod["lovo"] and c["city-out rho"] > prod["city"]
+            log.append(f"{s[:2]} {c['model'][:44]:44s} LOVO {c['LOVO rho']:+.2f} vs Ridge {r['LOVO rho']:+.2f} / prod "
+                       f"{prod['lovo']:+.2f} · city-out {c['city-out rho']:+.2f} vs Ridge {r['city-out rho']:+.2f} / prod "
+                       f"{prod['city']:+.2f} → {'WINS' if ok_r and ok_p else 'no'}")
+            if ok_r and ok_p:
+                wins.append(c)
+    if not wins:
+        return None, log
+    best = max(wins, key=lambda c: c["LOVO rho"])
+    return best.to_dict(), log
+
+
 def evaluate(pa, oof: dict, target: str, folds: str, features: str = "", rivals: str = "") -> pd.DataFrame:
     y = pa[target].to_numpy()
     _, rc, bk = LABELS[target]
@@ -502,14 +779,18 @@ def choose(cv: pd.DataFrame, target: str) -> tuple[str, str, str]:
 # ── outputs ─────────────────────────────────────────────────────────────────
 def drivers(model: Model, X: pd.DataFrame) -> list[str]:
     """Framework step 12: the top factors above / below the portfolio average, per location."""
-    if not hasattr(model, "sd"):
-        return [""] * len(X)
-    coef = model.w if isinstance(model, Scorecard) else getattr(model, "b", None)
-    if coef is None:
-        return [""] * len(X)
     lab = LABEL_OF
-    z = (X[FEATURES].to_numpy(float) - model.mu) / model.sd
-    contrib = z * coef
+    if hasattr(model, "contributions"):          # challengers: their own per-feature attributions
+        z = (X[FEATURES].to_numpy(float) - model.base_mu) / model.base_sd
+        contrib = model.contributions(X)
+    else:
+        if not hasattr(model, "sd"):
+            return [""] * len(X)
+        coef = model.w if isinstance(model, Scorecard) else getattr(model, "b", None)
+        if coef is None:
+            return [""] * len(X)
+        z = (X[FEATURES].to_numpy(float) - model.mu) / model.sd
+        contrib = z * coef
     out = []
     for zi, c in zip(z, contrib):
         order = np.argsort(c)
@@ -582,6 +863,8 @@ def main() -> None:
     base_mae = cv[(cv["folds"] == FOLDS_MAIN) & (cv["model"] == OverallMean.name)].groupby("label")["mae_util_pts"].first()
     for (t, fs, rs), g in cv.groupby(["label", "features", "rivals"], sort=False):
         g32 = g[(g["folds"] == FOLDS_MAIN) & ~g["model"].isin(BASELINES)]
+        if g32["rho_utilisation"].isna().all():
+            continue
         b = g32.loc[g32["rho_utilisation"].idxmax()]
         city = g[(g["folds"] == "leave one city out") & (g["model"] == b["model"])]
         head.append({"label": LABELS[t][0], "features": fs, "rivals": rs, "n": int(b["n_venues"]),
@@ -596,17 +879,46 @@ def main() -> None:
               f"label {PREVIOUS_RUN['label']})")
         print(head.round(2).to_string(index=False))
     head.round(3).to_csv(PRED / f"demand_model_summary_{stamp}.csv", index=False)
-    print(f"\nChosen: {chosen} · {chosen_fs} · rivals {chosen_rs} · label {LABELS[main_target][0]}")
+    print(f"\nProduction pick from the grid: {chosen} · {chosen_fs} · rivals {chosen_rs} · label {LABELS[main_target][0]}")
+
+    # Benchmark: Ridge vs challengers, identical splits, scored on the PlayAll venues only
+    pa = pa_all.dropna(subset=[main_target]).reset_index(drop=True)
+    bm, bm_oofs = benchmark(pa, riv, main_target)
+    bm.round(3).to_csv(PRED / f"demand_benchmark_{stamp}.csv", index=False)
+    tab = bench_table(bm)
+    c_main = cv[(cv["label"] == main_target) & (cv["model"] == chosen) & (cv["features"] == chosen_fs)
+                & (cv["rivals"] == chosen_rs)]
+    prod = {"lovo": float(c_main.loc[c_main["folds"] == FOLDS_MAIN, "rho_utilisation"].iat[0]),
+            "city": float(c_main.loc[c_main["folds"] == "leave one city out", "rho_utilisation"].iat[0])}
+    winner, dlog = bench_decision(tab, prod)
+    with pd.option_context("display.width", 260, "display.max_colwidth", 62):
+        print(f"\nBenchmark · label = {LABELS[main_target][0]} · n = {len(pa)} PlayAll venues (all scores on these only) "
+              f"· features: {len(FEATURES_BENCH)} (13 + exclusivity + metro + affluence)")
+        print(tab.round(2).to_string(index=False))
+        print(f"\nProduction pick ({chosen} · {chosen_fs} · {chosen_rs}): LOVO rho {prod['lovo']:+.2f}, "
+              f"city-out rho {prod['city']:+.2f}")
+        print("Replacement rule: a challenger must beat its setup's Ridge baseline AND the production pick "
+              "on both LOVO and city-out rho")
+        for line in dlog:
+            print("  " + line)
 
     # Final fit and predictions
-    use_features(FEATURE_SETS[chosen_fs])
-    pa = pa_all.dropna(subset=[main_target]).reset_index(drop=True)
-    M = next(M for M in MODELS if M.name == chosen)
-    rv = riv[riv["source"].isin(rival_sets[chosen_rs])]
+    if winner:
+        M = next(M for M in BENCH_MODELS if M.name == winner["model"])
+        chosen, chosen_fs, chosen_rs = winner["model"], "benchmark: 13 + exclusivity + metro + affluence", winner["rivals"]
+        use_features(FEATURES_BENCH)
+        rv = hudle_setups(riv)[winner["rivals"]]
+        pa_oof, oof_c = pa, bm_oofs[(winner["rivals"], FOLDS_MAIN)][winner["model"]]
+        print(f"\n→ REPLACED: {chosen} · rivals {chosen_rs}")
+    else:
+        use_features(FEATURE_SETS[chosen_fs])
+        M = next(M for M in MODELS if M.name == chosen)
+        rv = riv[riv["source"].isin(rival_sets[chosen_rs])]
+        pa_oof, oof_all = oofs[(main_target, chosen_fs, chosen_rs)]
+        oof_c = oof_all[chosen]
+        print(f"\n→ KEPT: {chosen} · {chosen_fs} · rivals {chosen_rs} (no challenger met the rule; benchmark logged)")
     final = M().fit(pa, rv, main_target)
     sc = Scorecard().fit(pa, rv, main_target)
-    pa_oof, oof_all = oofs[(main_target, chosen_fs, chosen_rs)]
-    oof_c = oof_all[chosen]
     resid = pa_oof[main_target].to_numpy() - oof_c
     lo_q, hi_q = np.percentile(resid, [10, 90])
 
@@ -673,13 +985,20 @@ def main() -> None:
         "predict_candidates_as": PREDICT_AS,
         "not_scored": SCHEMA_NOT_SCORED,
         "scaling": {"mean": dict(zip(FEATURES, map(float, sc.mu))), "sd": dict(zip(FEATURES, map(float, sc.sd)))},
-        "fitted_coefficients": (dict(zip(FEATURES, map(float, final.b))) if hasattr(final, "b") else None),
+        "fitted_coefficients": (dict(zip(final.coef_names() if hasattr(final, "coef_names") else FEATURES,
+                                         map(float, final.b))) if hasattr(final, "b") else None),
+        "benchmark": {"table": tab.round(3).to_dict(orient="records"), "production_pick": prod,
+                      "rule": "challenger beats its setup's Ridge baseline and the production pick on LOVO and city-out rho",
+                      "decision": dlog, "winner": winner, "spatial_blocks": N_BLOCKS,
+                      "lightgbm": {k: v for k, v in LGBM_PARAMS.items() if k not in ("verbose", "n_jobs")},
+                      "ebm": {k: v for k, v in EBM_PARAMS.items() if k != "n_jobs"},
+                      "interactions": [f"{a} x {b}" for a, b in INTERACTIONS]},
         "oos_residual_p10_p90": [float(lo_q), float(hi_q)],
         "summary": head.round(3).to_dict(orient="records"),
     }
     (PRED / "demand_model.json").write_text(json.dumps(model_json, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\nWrote demand_model_cv_{stamp}.csv, demand_model_summary_{stamp}.csv, revenue_ranking_{stamp}.csv, "
-          f"demand_model.json, data/features/demand_prediction.csv")
+    print(f"\nWrote demand_model_cv_{stamp}.csv, demand_model_summary_{stamp}.csv, demand_benchmark_{stamp}.csv, "
+          f"revenue_ranking_{stamp}.csv, demand_model.json, data/features/demand_prediction.csv")
 
 
 if __name__ == "__main__":
