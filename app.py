@@ -3047,10 +3047,30 @@ def _lookup_ready() -> str | None:
     return None
 
 
+class _NotCached(Exception):
+    """Carries a lookup result that must not be cached (st.cache_data never caches an exception)."""
+
+    def __init__(self, result: dict):
+        super().__init__("partial lookup")
+        self.result = result
+
+
 @st.cache_data(show_spinner=False)
-def run_lookup(lat: float, lon: float, name: str, city: str | None) -> dict:
+def _run_lookup_cached(lat: float, lon: float, name: str, city: str | None) -> dict:
     from pipelines.lookup import lookup
-    return lookup(lat, lon, name, city)
+    r = lookup(lat, lon, name, city)
+    if r.get("errors") or r.get("approx"):
+        raise _NotCached(r)
+    return r
+
+
+def run_lookup(lat: float, lon: float, name: str, city: str | None) -> dict:
+    """Complete results are cached; partial or approximate ones (routing server busy) are not, so
+    pressing Get statistics again retries the server instead of replaying the failure."""
+    try:
+        return _run_lookup_cached(lat, lon, name, city)
+    except _NotCached as e:
+        return e.result
 
 
 @st.cache_data(show_spinner=False)
@@ -3148,6 +3168,10 @@ def render_lookup_section() -> None:
             return
     if r.get("errors"):
         st.warning("Some parts failed: " + "; ".join(r["errors"]))
+    if r.get("approx"):
+        st.info("**Approximate:** the free routing server did not answer, so "
+                + "; ".join(r["approx"]) + ". Population and rival counts below use those areas. "
+                "Press **Get statistics** again in a minute for exact drive-time areas.")
     lat, lon, name, _ = q
     city = r["city"]
 

@@ -46,24 +46,24 @@ def _loc(lat: float, lon: float, snap: str | None) -> dict:
 
 
 def _isochrone(lat: float, lon: float, costing: str, minutes: list[int], snap: str | None,
-               refresh: bool) -> dict:
+               refresh: bool, quick: bool = False) -> dict:
     payload = {
         "locations": [_loc(lat, lon, snap)],
         "costing": costing, "contours": [{"time": m} for m in minutes],
         "polygons": True, "denoise": 0.5, "generalize": GENERALIZE_M,
     }
     return cached_request("valhalla_isochrone", "POST", f"{VALHALLA_URL}/isochrone", payload=payload,
-                          refresh=refresh)
+                          refresh=refresh, quick=quick)
 
 
-def _matrix(src: pd.DataFrame, tgt: pd.DataFrame, refresh: bool) -> dict:
+def _matrix(src: pd.DataFrame, tgt: pd.DataFrame, refresh: bool, quick: bool = False) -> dict:
     payload = {
         "sources": [_loc(a, b, SNAP_MIN_ROAD_CLASS) for a, b in zip(src["lat"], src["lon"])],
         "targets": [_loc(a, b, SNAP_MIN_ROAD_CLASS) for a, b in zip(tgt["lat"], tgt["lon"])],
         "costing": "auto",
     }
     return cached_request("valhalla_matrix", "POST", f"{VALHALLA_URL}/sources_to_targets", payload=payload,
-                          refresh=refresh)
+                          refresh=refresh, quick=quick)
 
 
 def isochrones(locs: pd.DataFrame, profiles: list[str], snap: str | None, refresh: bool) -> list[dict]:
