@@ -1,31 +1,51 @@
 loc_id,name,city,lat,lon
+Z-chennai-1,C Block (zone 1),Chennai,13.080355,80.225186
+Z-coimbatore-1,Ward 21 (zone 1),Coimbatore,11.015656,76.950669
+Z-ghaziabad-1,Rameshwar Park (zone 1),Ghaziabad,28.743142,77.280882
 Z-delhi-1,Chanakya Place I (zone 1),Delhi,28.61653,77.076251
+Z-ghaziabad-2,Vasundhara (zone 2),Ghaziabad,28.634618,77.362734
+Z-chennai-2,Sector 13 (zone 2),Chennai,13.04418,80.206746
 Z-delhi-2,Nawada (zone 2),Delhi,28.61653,77.035325
 Z-delhi-3,Subzi Mandi (zone 3),Delhi,28.634618,77.321808
 Z-delhi-4,Block C-4 Yamuna Vihar (zone 4),Delhi,28.68888,77.280882
-Z-ghaziabad-1,Rameshwar Park (zone 1),Ghaziabad,28.743142,77.280882
-Z-ghaziabad-2,Vasundhara (zone 2),Ghaziabad,28.634618,77.362734
-Z-delhi-5,Shahdara North (zone 5),Delhi,28.725055,77.280882
+Z-chennai-3,Lakshmi Colony (zone 3),Chennai,13.04418,80.243627
 Z-ghaziabad-3,Shyam Enclave (zone 3),Ghaziabad,28.68888,77.342271
+Z-raipur-1,"Grid 5,6 (zone 1)",Raipur,21.249481,81.6253
+Z-chennai-4,Rajaji Nagar (zone 4),Chennai,13.11653,80.206746
+Z-delhi-5,Shahdara North (zone 5),Delhi,28.725055,77.280882
 Z-ghaziabad-4,Seemant Vihar (zone 4),Ghaziabad,28.652705,77.321808
 Z-ghaziabad-5,Kavi Nagar (zone 5),Ghaziabad,28.670792,77.444587
-Z-noida-1,Sector 62 (zone 1),Noida,28.61653,77.362734
-Z-noida-2,Chilla (zone 2),Noida,28.580355,77.321808
+Z-jaipur-1,"Barodia Scheme , Jaipur (zone 1)",Jaipur,26.921831,75.801096
+Z-chennai-5,Mahaveer Colony (zone 5),Chennai,13.080355,80.262068
+Z-raipur-2,"Grid 7,6 (zone 2)",Raipur,21.285656,81.6253
+Z-noida-1,Chilla (zone 1),Noida,28.580355,77.321808
+Z-noida-2,Sector 62 (zone 2),Noida,28.61653,77.362734
+Z-jaipur-2,"Grid 11,5 (zone 2)",Jaipur,26.958005,75.760803
+Z-jaipur-3,Jai Bharat Nagar (zone 3),Jaipur,26.885656,75.760803
+Z-jaipur-4,Lalkothi (zone 4),Jaipur,26.885656,75.801096
+Z-raipur-3,"Grid 4,8 (zone 3)",Raipur,21.231393,81.663854
+Z-coimbatore-2,Ward 40 (zone 2),Coimbatore,11.033743,76.987276
+Z-coimbatore-3,Cheran Nagar (zone 3),Coimbatore,11.051831,76.932365
+Z-jaipur-5,"Grid 5,7 (zone 5)",Jaipur,26.849481,75.801096
 Z-noida-3,Yaqubpur (zone 3),Noida,28.526093,77.40366
+Z-coimbatore-4,Ward 73 (zone 4),Coimbatore,10.997568,76.987276
+Z-coimbatore-5,Ward 57 (zone 5),Coimbatore,11.015656,77.023883
 Z-noida-4,"Grid 13,25 (zone 4)",Noida,28.54418,77.321808
-Z-noida-5,Noida City Centre (zone 5),Noida,28.562268,77.362734
+Z-raipur-4,Shivaji Nagar (zone 4),Raipur,21.267568,81.663854
 Z-greater-noida-1,Sector 42 Sigma 1 (zone 1),Greater Noida,28.453743,77.546902
-Z-gurugram-1,Sector 7 (zone 1),Gurugram,28.471831,77.014862
+Z-noida-5,Noida City Centre (zone 5),Noida,28.562268,77.362734
 Z-greater-noida-2,Surajpur (zone 2),Greater Noida,28.508005,77.46505
-Z-gurugram-2,Udyog Vihar Phase V (zone 2),Gurugram,28.508005,77.076251
-Z-greater-noida-3,"Grid 17,29 (zone 3)",Greater Noida,28.61653,77.40366
-Z-greater-noida-4,JP Greens (zone 4),Greater Noida,28.471831,77.505976
-Z-gurugram-3,Laburnum (zone 3),Gurugram,28.471831,77.076251
-Z-gurugram-4,Sector 46 (zone 4),Gurugram,28.435656,77.055788
-Z-greater-noida-5,Kakrala (zone 5),Greater Noida,28.54418,77.424124
-Z-gurugram-5,Sector 110 (zone 5),Gurugram,28.508005,77.014862
+Z-raipur-5,"Grid 5,4 (zone 5)",Raipur,21.249481,81.586746
+Z-greater-noida-3,Barola (zone 3),Greater Noida,28.54418,77.40366
+Z-greater-noida-4,"Grid 17,29 (zone 4)",Greater Noida,28.61653,77.40366
+Z-greater-noida-5,JP Greens (zone 5),Greater Noida,28.471831,77.505976
 Z-faridabad-1,New Industrial Township (zone 1),Faridabad,28.399481,77.301345
 Z-faridabad-2,"Grid 11,26 (zone 2)",Faridabad,28.508005,77.342271
 Z-faridabad-3,Old Faridabad (zone 3),Faridabad,28.435656,77.321808
 Z-faridabad-4,Surajkund (zone 4),Faridabad,28.489918,77.280882
 Z-faridabad-5,"Grid 3,25 (zone 5)",Faridabad,28.363306,77.321808
+Z-gurugram-1,Sector 7 (zone 1),Gurugram,28.471831,77.014862
+Z-gurugram-2,Udyog Vihar Phase V (zone 2),Gurugram,28.508005,77.076251
+Z-gurugram-3,Sector 110 (zone 3),Gurugram,28.508005,77.014862
+Z-gurugram-4,Laburnum (zone 4),Gurugram,28.471831,77.076251
+Z-gurugram-5,Sector 46 (zone 5),Gurugram,28.435656,77.055788

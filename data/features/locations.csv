@@ -131,33 +131,53 @@ H-dehradun-rajpur-road,candidate,Rajpur Road,Dehradun,Uttarakhand,Tier 2,30.345,
 H-dehradun-ballupur,candidate,Ballupur,Dehradun,Uttarakhand,Tier 2,30.335,78.01,app neighbourhoods (embedded starter data (hand-estimated))
 H-dehradun-prem-nagar,candidate,Prem Nagar,Dehradun,Uttarakhand,Tier 2,30.338,77.96,app neighbourhoods (embedded starter data (hand-estimated))
 H-dehradun-clement-town,candidate,Clement Town,Dehradun,Uttarakhand,Tier 2,30.269,78.009,app neighbourhoods (embedded starter data (hand-estimated))
+Z-chennai-1,zone,C Block (zone 1),Chennai,Tamil Nadu,Tier 1,13.080355,80.225186,discovery grid
+Z-coimbatore-1,zone,Ward 21 (zone 1),Coimbatore,Tamil Nadu,Tier 2,11.015656,76.950669,discovery grid
+Z-ghaziabad-1,zone,Rameshwar Park (zone 1),Ghaziabad,Uttar Pradesh,Tier 1,28.743142,77.280882,discovery grid
 Z-delhi-1,zone,Chanakya Place I (zone 1),Delhi,Delhi,Tier 1,28.61653,77.076251,discovery grid
+Z-ghaziabad-2,zone,Vasundhara (zone 2),Ghaziabad,Uttar Pradesh,Tier 1,28.634618,77.362734,discovery grid
+Z-chennai-2,zone,Sector 13 (zone 2),Chennai,Tamil Nadu,Tier 1,13.04418,80.206746,discovery grid
 Z-delhi-2,zone,Nawada (zone 2),Delhi,Delhi,Tier 1,28.61653,77.035325,discovery grid
 Z-delhi-3,zone,Subzi Mandi (zone 3),Delhi,Delhi,Tier 1,28.634618,77.321808,discovery grid
 Z-delhi-4,zone,Block C-4 Yamuna Vihar (zone 4),Delhi,Delhi,Tier 1,28.68888,77.280882,discovery grid
-Z-ghaziabad-1,zone,Rameshwar Park (zone 1),Ghaziabad,Uttar Pradesh,Tier 1,28.743142,77.280882,discovery grid
-Z-ghaziabad-2,zone,Vasundhara (zone 2),Ghaziabad,Uttar Pradesh,Tier 1,28.634618,77.362734,discovery grid
-Z-delhi-5,zone,Shahdara North (zone 5),Delhi,Delhi,Tier 1,28.725055,77.280882,discovery grid
+Z-chennai-3,zone,Lakshmi Colony (zone 3),Chennai,Tamil Nadu,Tier 1,13.04418,80.243627,discovery grid
 Z-ghaziabad-3,zone,Shyam Enclave (zone 3),Ghaziabad,Uttar Pradesh,Tier 1,28.68888,77.342271,discovery grid
+Z-raipur-1,zone,"Grid 5,6 (zone 1)",Raipur,Chhattisgarh,Tier 2,21.249481,81.6253,discovery grid
+Z-chennai-4,zone,Rajaji Nagar (zone 4),Chennai,Tamil Nadu,Tier 1,13.11653,80.206746,discovery grid
+Z-delhi-5,zone,Shahdara North (zone 5),Delhi,Delhi,Tier 1,28.725055,77.280882,discovery grid
 Z-ghaziabad-4,zone,Seemant Vihar (zone 4),Ghaziabad,Uttar Pradesh,Tier 1,28.652705,77.321808,discovery grid
 Z-ghaziabad-5,zone,Kavi Nagar (zone 5),Ghaziabad,Uttar Pradesh,Tier 1,28.670792,77.444587,discovery grid
-Z-noida-1,zone,Sector 62 (zone 1),Noida,Uttar Pradesh,Tier 1,28.61653,77.362734,discovery grid
-Z-noida-2,zone,Chilla (zone 2),Noida,Uttar Pradesh,Tier 1,28.580355,77.321808,discovery grid
+Z-jaipur-1,zone,"Barodia Scheme , Jaipur (zone 1)",Jaipur,Rajasthan,Tier 2,26.921831,75.801096,discovery grid
+Z-chennai-5,zone,Mahaveer Colony (zone 5),Chennai,Tamil Nadu,Tier 1,13.080355,80.262068,discovery grid
+Z-raipur-2,zone,"Grid 7,6 (zone 2)",Raipur,Chhattisgarh,Tier 2,21.285656,81.6253,discovery grid
+Z-noida-1,zone,Chilla (zone 1),Noida,Uttar Pradesh,Tier 1,28.580355,77.321808,discovery grid
+Z-noida-2,zone,Sector 62 (zone 2),Noida,Uttar Pradesh,Tier 1,28.61653,77.362734,discovery grid
+Z-jaipur-2,zone,"Grid 11,5 (zone 2)",Jaipur,Rajasthan,Tier 2,26.958005,75.760803,discovery grid
+Z-jaipur-3,zone,Jai Bharat Nagar (zone 3),Jaipur,Rajasthan,Tier 2,26.885656,75.760803,discovery grid
+Z-jaipur-4,zone,Lalkothi (zone 4),Jaipur,Rajasthan,Tier 2,26.885656,75.801096,discovery grid
+Z-raipur-3,zone,"Grid 4,8 (zone 3)",Raipur,Chhattisgarh,Tier 2,21.231393,81.663854,discovery grid
+Z-coimbatore-2,zone,Ward 40 (zone 2),Coimbatore,Tamil Nadu,Tier 2,11.033743,76.987276,discovery grid
+Z-coimbatore-3,zone,Cheran Nagar (zone 3),Coimbatore,Tamil Nadu,Tier 2,11.051831,76.932365,discovery grid
+Z-jaipur-5,zone,"Grid 5,7 (zone 5)",Jaipur,Rajasthan,Tier 2,26.849481,75.801096,discovery grid
 Z-noida-3,zone,Yaqubpur (zone 3),Noida,Uttar Pradesh,Tier 1,28.526093,77.40366,discovery grid
+Z-coimbatore-4,zone,Ward 73 (zone 4),Coimbatore,Tamil Nadu,Tier 2,10.997568,76.987276,discovery grid
+Z-coimbatore-5,zone,Ward 57 (zone 5),Coimbatore,Tamil Nadu,Tier 2,11.015656,77.023883,discovery grid
 Z-noida-4,zone,"Grid 13,25 (zone 4)",Noida,Uttar Pradesh,Tier 1,28.54418,77.321808,discovery grid
-Z-noida-5,zone,Noida City Centre (zone 5),Noida,Uttar Pradesh,Tier 1,28.562268,77.362734,discovery grid
+Z-raipur-4,zone,Shivaji Nagar (zone 4),Raipur,Chhattisgarh,Tier 2,21.267568,81.663854,discovery grid
 Z-greater-noida-1,zone,Sector 42 Sigma 1 (zone 1),Greater Noida,Uttar Pradesh,Tier 1,28.453743,77.546902,discovery grid
-Z-gurugram-1,zone,Sector 7 (zone 1),Gurugram,Haryana,Tier 1,28.471831,77.014862,discovery grid
+Z-noida-5,zone,Noida City Centre (zone 5),Noida,Uttar Pradesh,Tier 1,28.562268,77.362734,discovery grid
 Z-greater-noida-2,zone,Surajpur (zone 2),Greater Noida,Uttar Pradesh,Tier 1,28.508005,77.46505,discovery grid
-Z-gurugram-2,zone,Udyog Vihar Phase V (zone 2),Gurugram,Haryana,Tier 1,28.508005,77.076251,discovery grid
-Z-greater-noida-3,zone,"Grid 17,29 (zone 3)",Greater Noida,Uttar Pradesh,Tier 1,28.61653,77.40366,discovery grid
-Z-greater-noida-4,zone,JP Greens (zone 4),Greater Noida,Uttar Pradesh,Tier 1,28.471831,77.505976,discovery grid
-Z-gurugram-3,zone,Laburnum (zone 3),Gurugram,Haryana,Tier 1,28.471831,77.076251,discovery grid
-Z-gurugram-4,zone,Sector 46 (zone 4),Gurugram,Haryana,Tier 1,28.435656,77.055788,discovery grid
-Z-greater-noida-5,zone,Kakrala (zone 5),Greater Noida,Uttar Pradesh,Tier 1,28.54418,77.424124,discovery grid
-Z-gurugram-5,zone,Sector 110 (zone 5),Gurugram,Haryana,Tier 1,28.508005,77.014862,discovery grid
+Z-raipur-5,zone,"Grid 5,4 (zone 5)",Raipur,Chhattisgarh,Tier 2,21.249481,81.586746,discovery grid
+Z-greater-noida-3,zone,Barola (zone 3),Greater Noida,Uttar Pradesh,Tier 1,28.54418,77.40366,discovery grid
+Z-greater-noida-4,zone,"Grid 17,29 (zone 4)",Greater Noida,Uttar Pradesh,Tier 1,28.61653,77.40366,discovery grid
+Z-greater-noida-5,zone,JP Greens (zone 5),Greater Noida,Uttar Pradesh,Tier 1,28.471831,77.505976,discovery grid
 Z-faridabad-1,zone,New Industrial Township (zone 1),Faridabad,Haryana,Tier 1,28.399481,77.301345,discovery grid
 Z-faridabad-2,zone,"Grid 11,26 (zone 2)",Faridabad,Haryana,Tier 1,28.508005,77.342271,discovery grid
 Z-faridabad-3,zone,Old Faridabad (zone 3),Faridabad,Haryana,Tier 1,28.435656,77.321808,discovery grid
 Z-faridabad-4,zone,Surajkund (zone 4),Faridabad,Haryana,Tier 1,28.489918,77.280882,discovery grid
 Z-faridabad-5,zone,"Grid 3,25 (zone 5)",Faridabad,Haryana,Tier 1,28.363306,77.321808,discovery grid
+Z-gurugram-1,zone,Sector 7 (zone 1),Gurugram,Haryana,Tier 1,28.471831,77.014862,discovery grid
+Z-gurugram-2,zone,Udyog Vihar Phase V (zone 2),Gurugram,Haryana,Tier 1,28.508005,77.076251,discovery grid
+Z-gurugram-3,zone,Sector 110 (zone 3),Gurugram,Haryana,Tier 1,28.508005,77.014862,discovery grid
+Z-gurugram-4,zone,Laburnum (zone 4),Gurugram,Haryana,Tier 1,28.471831,77.076251,discovery grid
+Z-gurugram-5,zone,Sector 46 (zone 5),Gurugram,Haryana,Tier 1,28.435656,77.055788,discovery grid

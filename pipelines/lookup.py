@@ -16,8 +16,9 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
-from .common import FEATURES, haversine_km, log, read_feature
+from .common import FEATURES, RAW, haversine_km, log, read_feature
 from . import affluence as af
+from . import lookup_pack as lp
 from . import competitors as cp
 from . import drive_time as dt
 from . import population as pop
@@ -25,14 +26,44 @@ from . import population as pop
 LOOKUP_POLYGONS = [("car", 5), ("car", 10), ("car", 15), ("walk", 15)]
 
 
-@lru_cache(maxsize=1)
-def _sources():
-    """Open rasters and tables once per process (the dashboard keeps the process alive)."""
-    A = af.Affluence(af.fetch(), pop.fetch())
+class OutsideCoverage(Exception):
+    """The point is outside the lookup pack and the full rasters are not on this machine."""
+
+
+def _full_rasters_present() -> bool:
+    """The full downloads in data/raw/ (checked without touching the network)."""
+    d = RAW / "worldpop"
+    return (d / pop.POP_100M.rsplit("/", 1)[1]).exists() and (RAW / "affluence").exists() and \
+        any((RAW / "affluence").glob("*.zip"))
+
+
+@lru_cache(maxsize=6)
+def _open(region: str | None):
+    """Rasters and tables for one pack region (None = the full rasters), opened once per process."""
+    if region is None:
+        A = af.Affluence(af.fetch(), pop.fetch())
+    else:
+        r = next(b for b in json.loads(lp.INDEX.read_text(encoding="utf-8"))["regions"] if b["name"] == region)
+        paths = {k: lp.PACK / region / f for k, f in r["files"].items()}
+        wp = {k: v for k, v in paths.items() if k not in ("rwi", "ghsl_total", "ghsl_nres")}
+        A = af.Affluence({k: paths[k] for k in ("rwi", "ghsl_total", "ghsl_nres")}, wp)
     comp = pd.read_csv(FEATURES / "competitors.csv") if (FEATURES / "competitors.csv").exists() else pd.DataFrame()
     aff = pd.read_csv(FEATURES / "affluence.csv") if (FEATURES / "affluence.csv").exists() else pd.DataFrame()
     locs = read_feature("locations")
     return A, comp, aff, locs
+
+
+def _sources(lat: float, lon: float):
+    """The lookup pack's cut-outs when the point is inside a covered city (same numbers, works on the
+    hosted dashboard); else the full rasters if this machine has them; else OutsideCoverage."""
+    region = lp.region_for(lat, lon)
+    if region is not None:
+        return _open(region["name"])
+    if _full_rasters_present():
+        return _open(None)
+    raise OutsideCoverage("This point is outside the cities the hosted lookup covers ("
+                          + ", ".join(lp.covered_cities()) + "). Run the dashboard locally with the full "
+                          "rasters (`python -m pipelines population` and `affluence`) to look up anywhere in India.")
 
 
 def lookup(lat: float, lon: float, name: str = "Custom point", city: str | None = None) -> dict:
@@ -41,7 +72,7 @@ def lookup(lat: float, lon: float, name: str = "Custom point", city: str | None 
 
     from .common import area_km2
 
-    A, comp, aff, locs = _sources()
+    A, comp, aff, locs = _sources(lat, lon)
     R = A.pop
     venues = locs[locs["kind"] == "existing"]
     if city is None:

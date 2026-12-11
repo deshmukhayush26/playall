@@ -1,5 +1,5 @@
 label,features,rivals,n,best model,rho,ci90,MAE pts,baseline MAE,city-out rho
-forward 30 days (previous label),previous 8 location features,Playo,32,"Ridge, PlayAll + rivals, shrunk toward the schema weights",0.393,+0.09 to +0.65,13.55,14.954,0.313
-forward 30 days (previous label),previous 8 location features,Playo + Hudle,32,"Ridge, PlayAll + rivals, shrunk toward the schema weights",0.367,+0.04 to +0.62,13.018,14.954,0.364
+forward 30 days (previous label),previous 8 location features,Playo,32,"Ridge, PlayAll + rivals, shrunk toward the schema weights",0.393,+0.09 to +0.65,13.549,14.954,0.313
+forward 30 days (previous label),previous 8 location features,Playo + Hudle,32,"Ridge, PlayAll + rivals, shrunk toward the schema weights",0.367,+0.04 to +0.62,13.017,14.954,0.364
 forward 30 days (previous label),new: 10 location + host type + age,Playo,32,"Ridge, 31 PlayAll venues, shrunk toward the schema weights",0.474,+0.18 to +0.70,9.841,14.954,0.499
-forward 30 days (previous label),new: 10 location + host type + age,Playo + Hudle,32,"Ridge regression, PlayAll venues + rivals",0.435,+0.15 to +0.67,11.453,14.954,0.481
+forward 30 days (previous label),new: 10 location + host type + age,Playo + Hudle,32,"Ridge, rival venues only (PlayAll sets the % scale only)",0.462,+0.18 to +0.69,12.408,14.954,0.462

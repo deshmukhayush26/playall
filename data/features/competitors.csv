@@ -1065,11 +1065,17 @@ osm-n1473038416,osm,Nehru Park,13.064038,80.2248077,Futsal/Football,,,,,,sports_
 osm-n1955943162,osm,Pink Fitness Center,13.0347217,80.2163029,Multi / other,,,,,,sports_centre,,
 osm-n1993260998,osm,Krav Maga Training,12.9793974,80.2304209,Multi / other,,,,,,sports_centre,,
 osm-n2355896650,osm,tejeshsportsacademy,12.9608544,80.2006567,Table Tennis,,,,,,sports_centre,,table_tennis
+osm-n3053335206,osm,Volley Ball ground,12.9262562,80.1233497,Box Cricket,,,,,,pitch,,cricket
 osm-n3300812956,osm,FitnessOne,12.9783132,80.2263462,Multi / other,,,,,,sports_centre,,
 osm-n3740419539,osm,F7 Gym,12.9719134,80.1412392,Multi / other,,,,,,sports_centre,,
 osm-n4450560884,osm,The Court,12.9739435,80.2235603,Badminton,,,,,,sports_centre,,badminton
 osm-n5622552773,osm,Get Fit Badminton Club,12.9822695,80.2299383,Badminton,,,,,,sports_centre,,badminton
 osm-n8653966795,osm,Counter Attack,12.9796586,80.2002793,Futsal/Football,,,,,,sports_centre,customers,football
+osm-n9404372926,osm,Basketball gorund,12.9176962,80.1232227,Basketball,,,,,,pitch,,basketball
+osm-n9789700143,osm,,12.9094197,80.172005,Box Cricket,,,,,,pitch,,cricket
+osm-n9789700144,osm,,12.908881,80.1729049,Box Cricket,,,,,,pitch,,cricket
+osm-n9789700145,osm,,12.91004,80.1728475,Box Cricket,,,,,,pitch,,cricket
+osm-n9789700146,osm,,12.9110353,80.1734398,Box Cricket,,,,,,pitch,,cricket
 osm-n13392511801,osm,The Infinite Turf,13.1341182,80.1908776,Multi / other,,,,,,sports_centre,,
 osm-n13410064553,osm,INFINITY ACADEMY OF SPORTS - KAIZEN,12.967799,80.0954486,Basketball,,,,,,sports_centre,,cricket;basketball;tennis;kungfu;roller_skating
 osm-n13410064553,osm,INFINITY ACADEMY OF SPORTS - KAIZEN,12.967799,80.0954486,Box Cricket,,,,,,sports_centre,,cricket;basketball;tennis;kungfu;roller_skating
@@ -1157,6 +1163,8 @@ osm-w369793095,osm,,13.0406696,80.14226,Box Cricket,,,,,,pitch,,cricket
 osm-w372004562,osm,,13.0113981,80.2392971,Futsal/Football,,,,,,pitch,,football
 osm-w372004563,osm,,13.0120633,80.2390089,Multi / other,,,,,,pitch,,tennis
 osm-w372004564,osm,,13.0114188,80.2378293,Basketball,,,,,,pitch,,basketball
+osm-w375212522,osm,,12.9162819,80.1219999,Box Cricket,,,,,,pitch,,cricket
+osm-w375214114,osm,,12.9194186,80.1226843,Futsal/Football,,,,,,pitch,,soccer
 osm-w385497561,osm,Ajeya Stadium,13.1326996,80.1021798,Box Cricket,,,,,,stadium,,soccer;running;cricket
 osm-w385497561,osm,Ajeya Stadium,13.1326996,80.1021798,Futsal/Football,,,,,,stadium,,soccer;running;cricket
 osm-w386892725,osm,Elliot's Beach Skate Park,12.9969495,80.2708715,Multi / other,,,,,,pitch,yes,skateboard
@@ -1166,6 +1174,7 @@ osm-w393560246,osm,Sports Development Authority of TamilNadu (SDAT),13.0810003,8
 osm-w403008892,osm,VVS Baseball field,13.1508728,80.1928604,Multi / other,,,,,,pitch,,baseball
 osm-w403011443,osm,VVS Tennis court 1,13.1511024,80.1937754,Multi / other,,,,,,pitch,,tennis
 osm-w403011445,osm,VVS Tennis court 2,13.1508917,80.1940259,Multi / other,,,,,,pitch,,tennis
+osm-w534119037,osm,,12.9138282,80.236613,Multi / other,,,,,,pitch,,tennis
 osm-w549938171,osm,,13.0885545,80.2036114,Multi / other,,,,,,pitch,private,tennis
 osm-w549938856,osm,,13.0884275,80.2047225,Badminton,,,,,,pitch,,badminton
 osm-w634149701,osm,,13.0653735,80.1112649,Multi / other,,,,,,pitch,,tennis
@@ -1180,6 +1189,7 @@ osm-w669215944,osm,,13.0654664,80.2585978,Multi / other,,,,,,pitch,,tennis
 osm-w682041017,osm,Cental Park Volleyball Court,12.9916535,80.2475951,Multi / other,,,,,,pitch,,volleyball
 osm-w682041018,osm,Cental Park Basket ball court,12.9916526,80.2478625,Basketball,,,,,,pitch,yes,basketball
 osm-w704143553,osm,,13.0173214,80.1582232,Multi / other,,,,,,pitch,customers,tennis
+osm-w736275614,osm,,12.9096098,80.2245266,Badminton,,,,,,pitch,,badminton
 osm-w739797889,osm,,12.9614797,80.0542255,Basketball,,,,,,pitch,,basketball
 osm-w739797890,osm,,12.9614516,80.0539833,Basketball,,,,,,pitch,,basketball
 osm-w739797891,osm,,12.9614294,80.0537793,Multi / other,,,,,,pitch,,tennis
@@ -1200,9 +1210,13 @@ osm-w798821773,osm,Basket Ball Court,13.0786078,80.2374699,Basketball,,,,,,pitch
 osm-w835250382,osm,TI School Cricket Field,13.1162287,80.1474386,Box Cricket,,,,,,pitch,permissive,cricket
 osm-w835260401,osm,,13.0962414,80.2219296,Futsal/Football,,,,,,pitch,,soccer
 osm-w835262971,osm,,13.0591382,80.2350831,Box Cricket,,,,,,pitch,,cricket
+osm-w926312964,osm,Wipro CDC 5 Basketball Court,12.9066935,80.2227869,Basketball,,,,,,pitch,,basketball
+osm-w926312965,osm,Wipro CDC 5 Tennis Court,12.9070354,80.2228452,Multi / other,,,,,,pitch,,tennis
+osm-w926312966,osm,Wipro CDC 5 Tennis Court,12.9070641,80.2226675,Multi / other,,,,,,pitch,,tennis
 osm-w955281610,osm,RR Indoor Badminton Court,13.1344924,80.116312,Badminton,,,,,,pitch,,badminton
 osm-w957069849,osm,Synergo Badminton Academy,12.956586,80.1914681,Badminton,,,,,,pitch,,badminton
 osm-w991451662,osm,Soccer Square,13.0073565,80.1959753,Futsal/Football,,,,,,pitch,customers,soccer;futsal;football
+osm-w1019657135,osm,Boxing RIng,12.9209173,80.1211523,Multi / other,,,,,,sports_centre,,boxing
 osm-w1040204362,osm,,12.9767694,80.2509365,Basketball,,,,,,pitch,,basketball
 osm-w1052950346,osm,Waves Swimming Academy,12.9517781,80.1762447,Multi / other,,,,,,sports_centre,,swimming
 osm-w1074226132,osm,,13.1999495,80.2831219,Box Cricket,,,,,,pitch,,cricket
@@ -1245,12 +1259,15 @@ osm-w1131689098,osm,,13.0090696,80.2155249,Multi / other,,,,,,pitch,,tennis
 osm-w1131689109,osm,Sports Development Authority of Tamil Nadu Swimming Pool and Fitness Centre,13.0059424,80.2198078,Multi / other,,,,,,sports_centre,,swimming
 osm-w1131700804,osm,,13.069377,80.2809125,Multi / other,,,,,,pitch,,equestrian
 osm-w1136362731,osm,,12.9978714,80.2130722,Multi / other,,,,,,pitch,,equestrian
+osm-w1149331623,osm,Indoor Badminton Court,12.9175514,80.1206537,Badminton,,,,,,pitch,,badminton
 osm-w1149362736,osm,,12.9537652,80.2432714,Futsal/Football,,,,,,pitch,,futsal
+osm-w1149837904,osm,,12.8974564,80.1462954,Basketball,,,,,,pitch,,basketball
 osm-w1150611359,osm,Saifiyah Burhaniyah Sports Complex,13.1020811,80.2878104,Multi / other,,,,,,sports_centre,,
 osm-w1200047560,osm,Speedy Sports,12.9556644,80.2618074,Multi / other,,,,,,sports_centre,,
 osm-w1203085220,osm,,13.0791415,80.2253369,Multi / other,,,,,,pitch,,roller_skating
 osm-w1204149795,osm,,13.1917289,80.1348757,Box Cricket,,,,,,pitch,,cricket
 osm-w1236156934,osm,,13.037766,80.072767,Box Cricket,,,,,,pitch,,cricket
+osm-w1237138895,osm,,12.895373,80.1551676,Futsal/Football,,,,,,pitch,private,soccer
 osm-w1237662344,osm,Amir Mahal Cricket Ground,13.0560305,80.2672121,Box Cricket,,,,,,pitch,,cricket
 osm-w1238849912,osm,,13.0445511,80.2783417,Multi / other,,,,,,pitch,,tennis
 osm-w1241304917,osm,,13.0855339,80.2716604,Futsal/Football,,,,,,pitch,,soccer
@@ -1263,6 +1280,8 @@ osm-w1314573326,osm,Cricket Nets,13.0781449,80.2256842,Box Cricket,,,,,,pitch,,c
 osm-w1314581957,osm,,13.0789835,80.2256182,Multi / other,,,,,,pitch,,beachvolleyball
 osm-w1324114771,osm,Sports Club,12.9975227,80.1939388,Futsal/Football,,,,,,pitch,,soccer
 osm-w1328505192,osm,MNMJEC-Cricket and running track,12.9439532,80.2454557,Box Cricket,,,,,,pitch,,cricket
+osm-w1352304507,osm,,12.930197,80.0463173,Box Cricket,,,,,,pitch,,cricket
+osm-w1352304508,osm,,12.9297728,80.0475019,Box Cricket,,,,,,pitch,,cricket
 osm-w1354435843,osm,,12.9422956,80.2031291,Futsal/Football,,,,,,pitch,,soccer
 osm-w1354435844,osm,,12.9437195,80.2346768,Futsal/Football,,,,,,pitch,,soccer
 osm-w1373636226,osm,,12.9509058,80.2394357,Basketball,,,,,,pitch,,basketball
@@ -1274,6 +1293,8 @@ osm-w1374639062,osm,,12.9506801,80.2571921,Multi / other,,,,,,pitch,,tennis
 osm-w1376961944,osm,,13.1586177,80.1975707,Futsal/Football,,,,,,pitch,,soccer
 osm-w1376961953,osm,,13.158346,80.1972576,Badminton,,,,,,pitch,,badminton
 osm-w1378836098,osm,,12.9342107,80.2565412,Multi / other,,,,,,pitch,,tennis
+osm-w1378836130,osm,,12.909424,80.2530097,Multi / other,,,,,,pitch,,tennis
+osm-w1378836139,osm,,12.907802,80.2511257,Multi / other,,,,,,pitch,,tennis
 osm-w1408239322,osm,,13.2205534,80.3263367,Box Cricket,,,,,,pitch,,cricket
 osm-w1410455691,osm,,13.0219495,80.1699672,Multi / other,,,,,,pitch,,tennis
 osm-w1410455692,osm,,13.0219174,80.1701301,Multi / other,,,,,,pitch,,tennis
@@ -1286,6 +1307,7 @@ osm-w1448395407,osm,,12.9924249,80.2325781,Basketball,,,,,,pitch,,basketball
 osm-w1459226734,osm,,12.9867282,80.2402335,Basketball,,,,,,pitch,,basketball
 osm-w1459340035,osm,,12.9849475,80.2352743,Badminton,,,,,,pitch,,badminton
 osm-w1459340036,osm,,12.9879869,80.2332258,Badminton,,,,,,pitch,,badminton
+osm-w1485978712,osm,Cricket Ground,12.9071281,80.1510108,Box Cricket,,,,,,pitch,,cricket
 osm-w1508224677,osm,,13.0918043,80.1952023,Futsal/Football,,,,,,pitch,,soccer
 osm-w1508224678,osm,,13.0926574,80.1952311,Basketball,,,,,,pitch,,basketball
 osm-w1508224701,osm,,13.0818371,80.2209472,Basketball,,,,,,pitch,,basketball
@@ -1300,6 +1322,7 @@ osm-w1540232365,osm,Murugappa College cricket ground,13.1259983,80.1145712,Box C
 osm-w1541003553,osm,Mukherjee Hall,13.1464519,80.0672896,Multi / other,,,,,,sports_hall,private,taekwondo
 osm-w1543200662,osm,,13.0781126,80.2776855,Basketball,,,,,,pitch,,basketball
 osm-w1546117003,osm,Kalaignar Centenary Boxing Academy,13.0525989,80.2572258,Multi / other,,,,,,sports_centre,,boxing
+osm-w1546491823,osm,,12.9135461,80.1487915,Multi / other,,,,,,pitch,,volleyball
 osm-w1548604885,osm,,13.0738928,80.2906179,Basketball,,,,,,pitch,,basketball
 osm-w1548832005,osm,Play OMR,12.9656904,80.248058,Multi / other,,,,,,sports_centre,,
 osm-w1553805174,osm,VR Sports Hub,12.9685878,80.2190737,Multi / other,,,,,,sports_centre,,
@@ -1311,6 +1334,7 @@ osm-w1558775020,osm,Volleyball court 1,13.1503054,80.1934445,Multi / other,,,,,,
 osm-w1558775021,osm,Volleyball court 2,13.150449,80.1932571,Multi / other,,,,,,pitch,,volleyball
 osm-w1558775022,osm,Volleyball court 3,13.150588,80.1930738,Multi / other,,,,,,pitch,,volleyball
 osm-w1558775024,osm,VVS hockey pitch,13.1508581,80.1936548,Multi / other,,,,,,pitch,,field_hockey
+osm-r5583592,osm,,12.9162987,80.1208876,Multi / other,,,,,,pitch,,athletics
 osm-r6041483,osm,,13.1506285,80.1932962,Multi / other,,,,,,pitch,,athletics
 osm-n436772692,osm,Coimbatore District Tennis Association Courts,11.0071376,76.9489287,Multi / other,,,,,,sports_centre,,
 osm-n1472620151,osm,PASH SPA AND UNISEX SALOON,11.0051801,76.9516727,Multi / other,,,,,,sports_centre,,

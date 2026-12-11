@@ -27,7 +27,7 @@ S25,existing,PlayAll Orbit Mall,Jaipur,2.873,13.935,40.304,3.115,14.3,,36.5,,,0,
 S26,existing,PlayAll BSIC Noida 46,Noida,0.283,2.75,9.459,1.886,6.9,,9.5,PlayAll Noida 105,25.6,0,0
 S27,existing,PlayAll MPS Noida 11,Noida,1.439,8.996,23.35,2.852,10.9,,23.42,PlayAll SRM Noida 33,17.2,0,0
 S28,existing,PlayAll Noida 105,Noida,0.305,0.837,3.142,1.069,4.0,small 15-min area: check pin,3.16,PlayAll BSIC Noida 46,25.8,0,0
-S29,existing,PlayAll Noida 141,Noida,0.44,2.413,7.121,1.934,6.0,,7.15,PlayAll SWS Greater Noida,33.6,0,0
+S29,existing,PlayAll Noida 141,Noida,0.44,2.413,7.121,1.934,6.0,,7.15,PlayAll Noida 105,33.6,0,0
 S30,existing,PlayAll Noida 73,Noida,0.388,1.761,7.169,1.998,6.0,,7.2,PlayAll SRM Noida 33,18.9,0,0
 S31,existing,PlayAll SRM Noida 33,Noida,0.308,3.199,14.422,2.189,8.6,,13.84,PlayAll MPS Noida 11,15.7,0,0
 S32,existing,PlayAll City Center Mall,Raipur,0.539,6.16,18.345,2.27,9.7,,18.47,,,0,0
@@ -131,33 +131,53 @@ H-dehradun-rajpur-road,candidate,Rajpur Road,Dehradun,0.791,4.66,14.546,1.722,8.
 H-dehradun-ballupur,candidate,Ballupur,Dehradun,0.837,5.785,17.625,2.094,9.5,,,,,0,0
 H-dehradun-prem-nagar,candidate,Prem Nagar,Dehradun,0.075,1.444,6.402,0.603,5.7,,,,,0,0
 H-dehradun-clement-town,candidate,Clement Town,Dehradun,1.54,6.486,16.19,2.193,9.1,,,,,0,0
+Z-chennai-1,zone,C Block (zone 1),Chennai,2.023,8.502,20.943,2.91,10.3,,,PlayAll MGR Mogappair East,22.9,0,0
+Z-coimbatore-1,zone,Ward 21 (zone 1),Coimbatore,2.294,11.274,29.798,2.461,12.3,,,PlayAll Hindusthan College Coimbatore,34.1,0,0
+Z-ghaziabad-1,zone,Rameshwar Park (zone 1),Ghaziabad,0.557,3.571,12.705,2.71,8.0,,,PlayAll NVM Dilshad Garden,31.4,0,0
 Z-delhi-1,zone,Chanakya Place I (zone 1),Delhi,0.639,5.386,16.541,3.166,9.2,,,PlayAll MCL Hari Nagar,18.0,0,0
+Z-ghaziabad-2,zone,Vasundhara (zone 2),Ghaziabad,0.136,1.723,7.496,1.437,6.2,,,PlayAll MPS Noida 11,30.2,0,0
+Z-chennai-2,zone,Sector 13 (zone 2),Chennai,0.875,7.002,17.897,2.767,9.5,,,PlayAll MGR Mogappair East,29.6,0,0
 Z-delhi-2,zone,Nawada (zone 2),Delhi,0.42,3.508,14.523,2.7,8.6,,,PlayAll SVIS Dwarka,20.4,0,0
 Z-delhi-3,zone,Subzi Mandi (zone 3),Delhi,0.296,1.646,7.646,1.922,6.2,,,PlayAll MPS Noida 11,27.1,0,0
 Z-delhi-4,zone,Block C-4 Yamuna Vihar (zone 4),Delhi,1.053,7.367,19.934,3.189,10.1,,,PlayAll NVM Dilshad Garden,17.7,0,0
-Z-ghaziabad-1,zone,Rameshwar Park (zone 1),Ghaziabad,0.557,3.571,12.705,2.71,8.0,,,PlayAll NVM Dilshad Garden,31.4,0,0
-Z-ghaziabad-2,zone,Vasundhara (zone 2),Ghaziabad,0.136,1.723,7.496,1.437,6.2,,,PlayAll MPS Noida 11,30.2,0,0
-Z-delhi-5,zone,Shahdara North (zone 5),Delhi,1.078,5.405,14.012,2.931,8.4,,,PlayAll NVM Dilshad Garden,27.5,0,0
+Z-chennai-3,zone,Lakshmi Colony (zone 3),Chennai,1.061,7.254,21.164,2.655,10.4,,,PlayAll MGR Mogappair East,39.7,0,0
 Z-ghaziabad-3,zone,Shyam Enclave (zone 3),Ghaziabad,0.864,5.469,18.928,2.86,9.8,,,PlayAll NVM Dilshad Garden,17.0,0,0
+Z-raipur-1,zone,"Grid 5,6 (zone 1)",Raipur,0.496,5.088,15.296,2.13,8.8,,,PlayAll City Center Mall,17.4,0,0
+Z-chennai-4,zone,Rajaji Nagar (zone 4),Chennai,1.079,6.368,14.736,3.021,8.7,,,PlayAll MGR Mogappair East,29.5,0,0
+Z-delhi-5,zone,Shahdara North (zone 5),Delhi,1.078,5.405,14.012,2.931,8.4,,,PlayAll NVM Dilshad Garden,27.5,0,0
 Z-ghaziabad-4,zone,Seemant Vihar (zone 4),Ghaziabad,0.236,2.757,13.342,0.568,8.2,,,PlayAll MPS Noida 11,25.9,0,0
 Z-ghaziabad-5,zone,Kavi Nagar (zone 5),Ghaziabad,0.405,3.124,13.749,1.905,8.4,,,PlayAll JKG Vijay Nagar Ghaziabad,23.4,0,0
-Z-noida-1,zone,Sector 62 (zone 1),Noida,0.585,4.951,14.298,2.195,8.5,,,PlayAll MPS Noida 11,19.3,0,0
-Z-noida-2,zone,Chilla (zone 2),Noida,1.371,7.436,19.279,2.571,9.9,,,PlayAll MPS Noida 11,10.9,0,1
+Z-jaipur-1,zone,"Barodia Scheme , Jaipur (zone 1)",Jaipur,1.712,12.03,29.768,2.718,12.3,,,PlayAll Orbit Mall,11.9,0,1
+Z-chennai-5,zone,Mahaveer Colony (zone 5),Chennai,2.365,11.591,28.72,2.537,12.1,,,PlayAll MGR Mogappair East,35.6,0,0
+Z-raipur-2,zone,"Grid 7,6 (zone 2)",Raipur,0.593,3.584,10.729,1.323,7.4,,,PlayAll City Center Mall,29.8,0,0
+Z-noida-1,zone,Chilla (zone 1),Noida,1.371,7.436,19.279,2.571,9.9,,,PlayAll MPS Noida 11,10.9,0,1
+Z-noida-2,zone,Sector 62 (zone 2),Noida,0.585,4.951,14.298,2.195,8.5,,,PlayAll MPS Noida 11,19.3,0,0
+Z-jaipur-2,zone,"Grid 11,5 (zone 2)",Jaipur,1.535,9.923,28.204,1.325,12.0,,,PlayAll Orbit Mall,30.7,0,0
+Z-jaipur-3,zone,Jai Bharat Nagar (zone 3),Jaipur,1.443,8.456,24.089,2.29,11.1,,,PlayAll Orbit Mall,12.7,0,1
+Z-jaipur-4,zone,Lalkothi (zone 4),Jaipur,1.96,11.626,31.122,2.611,12.6,,,PlayAll Orbit Mall,18.0,0,0
+Z-raipur-3,zone,"Grid 4,8 (zone 3)",Raipur,1.13,6.775,19.748,2.754,10.0,,,PlayAll City Center Mall,24.6,0,0
+Z-coimbatore-2,zone,Ward 40 (zone 2),Coimbatore,0.705,3.284,10.81,2.339,7.4,,,PlayAll Hindusthan College Coimbatore,30.1,0,0
+Z-coimbatore-3,zone,Cheran Nagar (zone 3),Coimbatore,0.185,1.342,5.03,2.16,5.1,,,PlayAll Hindusthan College Coimbatore,52.2,0,0
+Z-jaipur-5,zone,"Grid 5,7 (zone 5)",Jaipur,2.405,11.25,26.517,2.945,11.6,,,PlayAll Orbit Mall,29.4,0,0
 Z-noida-3,zone,Yaqubpur (zone 3),Noida,0.85,4.341,15.22,2.24,8.8,,,PlayAll Noida 141,18.4,0,0
+Z-coimbatore-4,zone,Ward 73 (zone 4),Coimbatore,1.424,8.007,19.456,3.19,10.0,,,PlayAll Hindusthan College Coimbatore,17.8,0,0
+Z-coimbatore-5,zone,Ward 57 (zone 5),Coimbatore,1.656,6.578,16.289,3.004,9.1,,,PlayAll Hindusthan College Coimbatore,19.2,0,0
 Z-noida-4,zone,"Grid 13,25 (zone 4)",Noida,0.726,4.698,16.459,0.951,9.2,,,PlayAll BSIC Noida 46,24.4,0,0
-Z-noida-5,zone,Noida City Centre (zone 5),Noida,0.515,4.087,12.143,2.333,7.9,,,PlayAll BSIC Noida 46,13.6,0,1
+Z-raipur-4,zone,Shivaji Nagar (zone 4),Raipur,1.588,8.622,22.015,2.028,10.6,,,PlayAll City Center Mall,11.3,0,1
 Z-greater-noida-1,zone,Sector 42 Sigma 1 (zone 1),Greater Noida,0.233,1.852,9.561,1.528,7.0,,,PlayAll SWS Greater Noida,23.0,0,0
-Z-gurugram-1,zone,Sector 7 (zone 1),Gurugram,1.262,8.514,21.7,2.791,10.5,,,PlayAll Maurya Palam Vihar,21.8,0,0
+Z-noida-5,zone,Noida City Centre (zone 5),Noida,0.515,4.087,12.143,2.333,7.9,,,PlayAll BSIC Noida 46,13.6,0,1
 Z-greater-noida-2,zone,Surajpur (zone 2),Greater Noida,0.393,3.376,11.337,1.879,7.6,,,PlayAll Modern School Greater Noida,29.0,0,0
-Z-gurugram-2,zone,Udyog Vihar Phase V (zone 2),Gurugram,0.586,4.2,13.071,1.519,8.2,,,PlayAll Maurya Palam Vihar,18.7,0,0
-Z-greater-noida-3,zone,"Grid 17,29 (zone 3)",Greater Noida,0.184,0.853,3.504,1.32,4.2,small 15-min area: check pin,,PlayAll Gaurcity 1,28.0,0,0
-Z-greater-noida-4,zone,JP Greens (zone 4),Greater Noida,0.8,6.064,24.899,1.766,11.3,,,PlayAll SWS Greater Noida,11.8,0,2
-Z-gurugram-3,zone,Laburnum (zone 3),Gurugram,0.764,6.037,19.162,1.304,9.9,,,PlayAll Gurgaon 62,26.5,0,0
-Z-gurugram-4,zone,Sector 46 (zone 4),Gurugram,0.777,5.375,21.682,1.909,10.5,,,PlayAll Gurgaon 62,25.4,0,0
-Z-greater-noida-5,zone,Kakrala (zone 5),Greater Noida,0.381,1.118,2.03,1.559,3.2,small 15-min area: check pin,,PlayAll Bisrakh Greater Noida,38.8,0,0
-Z-gurugram-5,zone,Sector 110 (zone 5),Gurugram,0.868,5.51,16.686,2.016,9.2,,,PlayAll Maurya Palam Vihar,17.8,0,0
+Z-raipur-5,zone,"Grid 5,4 (zone 5)",Raipur,0.506,2.384,10.036,1.143,7.1,,,PlayAll City Center Mall,33.9,0,0
+Z-greater-noida-3,zone,Barola (zone 3),Greater Noida,1.697,5.811,13.093,2.116,8.2,,,PlayAll Noida 105,29.3,0,0
+Z-greater-noida-4,zone,"Grid 17,29 (zone 4)",Greater Noida,0.184,0.853,3.504,1.32,4.2,small 15-min area: check pin,,PlayAll Gaurcity 1,28.0,0,0
+Z-greater-noida-5,zone,JP Greens (zone 5),Greater Noida,0.8,6.064,24.899,1.766,11.3,,,PlayAll SWS Greater Noida,11.8,0,2
 Z-faridabad-1,zone,New Industrial Township (zone 1),Faridabad,0.918,5.39,17.256,2.15,9.4,,,PlayAll Faridabad 82,26.2,0,0
 Z-faridabad-2,zone,"Grid 11,26 (zone 2)",Faridabad,1.443,5.437,11.385,1.989,7.6,,,PlayAll Faridabad 86,33.6,0,0
 Z-faridabad-3,zone,Old Faridabad (zone 3),Faridabad,0.906,5.492,16.029,1.868,9.0,,,PlayAll Faridabad 86,16.9,0,0
 Z-faridabad-4,zone,Surajkund (zone 4),Faridabad,1.178,5.45,16.398,2.095,9.1,,,PlayAll NGF Alaknanda,21.9,0,0
 Z-faridabad-5,zone,"Grid 3,25 (zone 5)",Faridabad,1.986,8.522,20.519,2.285,10.2,,,PlayAll Faridabad 86,24.4,0,0
+Z-gurugram-1,zone,Sector 7 (zone 1),Gurugram,1.262,8.514,21.7,2.791,10.5,,,PlayAll Maurya Palam Vihar,21.8,0,0
+Z-gurugram-2,zone,Udyog Vihar Phase V (zone 2),Gurugram,0.586,4.2,13.071,1.519,8.2,,,PlayAll Maurya Palam Vihar,18.7,0,0
+Z-gurugram-3,zone,Sector 110 (zone 3),Gurugram,0.868,5.51,16.686,2.016,9.2,,,PlayAll Maurya Palam Vihar,17.8,0,0
+Z-gurugram-4,zone,Laburnum (zone 4),Gurugram,0.764,6.037,19.162,1.304,9.9,,,PlayAll Gurgaon 62,26.5,0,0
+Z-gurugram-5,zone,Sector 46 (zone 5),Gurugram,0.777,5.375,21.682,1.909,10.5,,,PlayAll Gurgaon 62,25.4,0,0

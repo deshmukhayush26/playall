@@ -1261,6 +1261,29 @@ H-coimbatore-peelamedu,S02,PlayAll Hindusthan College Coimbatore,19.4,5.01,2.4
 H-coimbatore-saravanampatti,S02,PlayAll Hindusthan College Coimbatore,50.7,14.73,7.29
 H-coimbatore-race-course,S02,PlayAll Hindusthan College Coimbatore,24.8,4.13,2.22
 H-coimbatore-vadavalli,S02,PlayAll Hindusthan College Coimbatore,51.1,13.28,10.08
+Z-chennai-1,S01,PlayAll MGR Mogappair East,22.9,6.27,4.68
+Z-coimbatore-1,S02,PlayAll Hindusthan College Coimbatore,34.1,8.39,4.81
+Z-ghaziabad-1,S03,PlayAll AHS Rohini,85.2,30.85,18.82
+Z-ghaziabad-1,S04,PlayAll APS Pitampura,67.6,23.83,13.74
+Z-ghaziabad-1,S05,PlayAll DIS Dwarka,133.6,59.37,29.48
+Z-ghaziabad-1,S06,PlayAll GTB Model Town,56.3,19.69,9.69
+Z-ghaziabad-1,S07,PlayAll JIS Pitampura,76.9,28.21,17.44
+Z-ghaziabad-1,S08,PlayAll KPS Alaknanda,83.2,36.45,24.01
+Z-ghaziabad-1,S09,PlayAll MAPS Rohini 18,69.2,25.06,14.3
+Z-ghaziabad-1,S10,PlayAll MCL Hari Nagar,94.1,32.86,21.26
+Z-ghaziabad-1,S11,PlayAll NGF Alaknanda,82.4,36.29,24.45
+Z-ghaziabad-1,S12,PlayAll NVM Dilshad Garden,31.4,9.28,6.84
+Z-ghaziabad-1,S13,PlayAll South Ex-1,76.0,31.78,19.85
+Z-ghaziabad-1,S14,PlayAll SVIS Dwarka,128.7,45.54,29.18
+Z-ghaziabad-1,S18,PlayAll JKG Vijay Nagar Ghaziabad,68.8,23.48,17.95
+Z-ghaziabad-1,S19,PlayAll Bisrakh Greater Noida,101.9,33.11,24.38
+Z-ghaziabad-1,S20,PlayAll Gaurcity 1,82.2,27.57,20.41
+Z-ghaziabad-1,S26,PlayAll BSIC Noida 46,77.3,33.25,23.01
+Z-ghaziabad-1,S27,PlayAll MPS Noida 11,64.4,28.72,16.89
+Z-ghaziabad-1,S28,PlayAll Noida 105,79.1,35.85,24.78
+Z-ghaziabad-1,S29,PlayAll Noida 141,87.6,40.16,29.64
+Z-ghaziabad-1,S30,PlayAll Noida 73,88.5,36.02,19.94
+Z-ghaziabad-1,S31,PlayAll SRM Noida 33,78.8,32.89,18.65
 Z-delhi-1,S03,PlayAll AHS Rohini,53.5,16.5,12.15
 Z-delhi-1,S04,PlayAll APS Pitampura,51.9,16.31,12.93
 Z-delhi-1,S05,PlayAll DIS Dwarka,31.9,9.34,6.1
@@ -1279,6 +1302,31 @@ Z-delhi-1,S26,PlayAll BSIC Noida 46,99.9,35.94,28.85
 Z-delhi-1,S27,PlayAll MPS Noida 11,86.5,32.34,25.51
 Z-delhi-1,S30,PlayAll Noida 73,111.1,38.7,29.84
 Z-delhi-1,S31,PlayAll SRM Noida 33,112.6,39.76,27.58
+Z-ghaziabad-2,S03,PlayAll AHS Rohini,108.7,45.41,28.55
+Z-ghaziabad-2,S04,PlayAll APS Pitampura,91.1,38.39,23.29
+Z-ghaziabad-2,S06,PlayAll GTB Model Town,71.2,30.62,19.27
+Z-ghaziabad-2,S07,PlayAll JIS Pitampura,90.3,33.8,25.32
+Z-ghaziabad-2,S08,PlayAll KPS Alaknanda,59.8,23.76,16.05
+Z-ghaziabad-2,S09,PlayAll MAPS Rohini 18,92.8,39.62,25.34
+Z-ghaziabad-2,S10,PlayAll MCL Hari Nagar,94.2,36.37,24.97
+Z-ghaziabad-2,S11,PlayAll NGF Alaknanda,59.0,23.59,16.17
+Z-ghaziabad-2,S12,PlayAll NVM Dilshad Garden,54.0,14.68,7.72
+Z-ghaziabad-2,S13,PlayAll South Ex-1,55.2,21.57,15.48
+Z-ghaziabad-2,S15,PlayAll Faridabad 82,72.9,40.63,26.7
+Z-ghaziabad-2,S16,PlayAll Faridabad 86,66.5,37.4,25.15
+Z-ghaziabad-2,S17,PlayAll Faridabad 88,75.3,39.96,23.87
+Z-ghaziabad-2,S18,PlayAll JKG Vijay Nagar Ghaziabad,30.7,7.69,6.22
+Z-ghaziabad-2,S19,PlayAll Bisrakh Greater Noida,55.7,15.54,10.12
+Z-ghaziabad-2,S20,PlayAll Gaurcity 1,37.4,10.6,6.67
+Z-ghaziabad-2,S21,PlayAll Modern School Greater Noida,91.8,49.21,23.29
+Z-ghaziabad-2,S22,PlayAll SWS Greater Noida,85.6,47.19,24.91
+Z-ghaziabad-2,S26,PlayAll BSIC Noida 46,53.6,13.98,9.56
+Z-ghaziabad-2,S27,PlayAll MPS Noida 11,30.2,7.61,4.66
+Z-ghaziabad-2,S28,PlayAll Noida 105,67.4,29.8,11.14
+Z-ghaziabad-2,S29,PlayAll Noida 141,69.8,18.94,15.38
+Z-ghaziabad-2,S30,PlayAll Noida 73,34.2,7.89,5.63
+Z-ghaziabad-2,S31,PlayAll SRM Noida 33,35.3,8.79,5.07
+Z-chennai-2,S01,PlayAll MGR Mogappair East,29.6,8.72,5.0
 Z-delhi-2,S03,PlayAll AHS Rohini,62.8,18.66,13.17
 Z-delhi-2,S04,PlayAll APS Pitampura,61.1,18.47,15.34
 Z-delhi-2,S05,PlayAll DIS Dwarka,32.5,9.14,6.26
@@ -1341,72 +1389,7 @@ Z-delhi-4,S28,PlayAll Noida 105,70.5,26.05,19.25
 Z-delhi-4,S29,PlayAll Noida 141,79.0,30.37,24.38
 Z-delhi-4,S30,PlayAll Noida 73,70.7,20.87,14.96
 Z-delhi-4,S31,PlayAll SRM Noida 33,61.9,17.55,13.33
-Z-ghaziabad-1,S03,PlayAll AHS Rohini,85.2,30.85,18.82
-Z-ghaziabad-1,S04,PlayAll APS Pitampura,67.6,23.83,13.74
-Z-ghaziabad-1,S05,PlayAll DIS Dwarka,133.6,59.37,29.48
-Z-ghaziabad-1,S06,PlayAll GTB Model Town,56.3,19.69,9.69
-Z-ghaziabad-1,S07,PlayAll JIS Pitampura,76.9,28.21,17.44
-Z-ghaziabad-1,S08,PlayAll KPS Alaknanda,83.2,36.45,24.01
-Z-ghaziabad-1,S09,PlayAll MAPS Rohini 18,69.2,25.06,14.3
-Z-ghaziabad-1,S10,PlayAll MCL Hari Nagar,94.1,32.86,21.26
-Z-ghaziabad-1,S11,PlayAll NGF Alaknanda,82.4,36.29,24.45
-Z-ghaziabad-1,S12,PlayAll NVM Dilshad Garden,31.4,9.28,6.84
-Z-ghaziabad-1,S13,PlayAll South Ex-1,76.0,31.78,19.85
-Z-ghaziabad-1,S14,PlayAll SVIS Dwarka,128.7,45.54,29.18
-Z-ghaziabad-1,S18,PlayAll JKG Vijay Nagar Ghaziabad,68.8,23.48,17.95
-Z-ghaziabad-1,S19,PlayAll Bisrakh Greater Noida,101.9,33.11,24.38
-Z-ghaziabad-1,S20,PlayAll Gaurcity 1,82.2,27.57,20.41
-Z-ghaziabad-1,S26,PlayAll BSIC Noida 46,77.3,33.25,23.01
-Z-ghaziabad-1,S27,PlayAll MPS Noida 11,64.4,28.72,16.89
-Z-ghaziabad-1,S28,PlayAll Noida 105,79.1,35.85,24.78
-Z-ghaziabad-1,S29,PlayAll Noida 141,87.6,40.16,29.64
-Z-ghaziabad-1,S30,PlayAll Noida 73,88.5,36.02,19.94
-Z-ghaziabad-1,S31,PlayAll SRM Noida 33,78.8,32.89,18.65
-Z-ghaziabad-2,S03,PlayAll AHS Rohini,108.7,45.41,28.55
-Z-ghaziabad-2,S04,PlayAll APS Pitampura,91.1,38.39,23.29
-Z-ghaziabad-2,S06,PlayAll GTB Model Town,71.2,30.62,19.27
-Z-ghaziabad-2,S07,PlayAll JIS Pitampura,90.3,33.8,25.32
-Z-ghaziabad-2,S08,PlayAll KPS Alaknanda,59.8,23.76,16.05
-Z-ghaziabad-2,S09,PlayAll MAPS Rohini 18,92.8,39.62,25.34
-Z-ghaziabad-2,S10,PlayAll MCL Hari Nagar,94.2,36.37,24.97
-Z-ghaziabad-2,S11,PlayAll NGF Alaknanda,59.0,23.59,16.17
-Z-ghaziabad-2,S12,PlayAll NVM Dilshad Garden,54.0,14.68,7.72
-Z-ghaziabad-2,S13,PlayAll South Ex-1,55.2,21.57,15.48
-Z-ghaziabad-2,S15,PlayAll Faridabad 82,72.9,40.63,26.7
-Z-ghaziabad-2,S16,PlayAll Faridabad 86,66.5,37.4,25.15
-Z-ghaziabad-2,S17,PlayAll Faridabad 88,75.3,39.96,23.87
-Z-ghaziabad-2,S18,PlayAll JKG Vijay Nagar Ghaziabad,30.7,7.69,6.22
-Z-ghaziabad-2,S19,PlayAll Bisrakh Greater Noida,55.7,15.54,10.12
-Z-ghaziabad-2,S20,PlayAll Gaurcity 1,37.4,10.6,6.67
-Z-ghaziabad-2,S21,PlayAll Modern School Greater Noida,91.8,49.21,23.29
-Z-ghaziabad-2,S22,PlayAll SWS Greater Noida,85.6,47.19,24.91
-Z-ghaziabad-2,S26,PlayAll BSIC Noida 46,53.6,13.98,9.56
-Z-ghaziabad-2,S27,PlayAll MPS Noida 11,30.2,7.61,4.66
-Z-ghaziabad-2,S28,PlayAll Noida 105,67.4,29.8,11.14
-Z-ghaziabad-2,S29,PlayAll Noida 141,69.8,18.94,15.38
-Z-ghaziabad-2,S30,PlayAll Noida 73,34.2,7.89,5.63
-Z-ghaziabad-2,S31,PlayAll SRM Noida 33,35.3,8.79,5.07
-Z-delhi-5,S03,PlayAll AHS Rohini,76.1,26.9,18.72
-Z-delhi-5,S04,PlayAll APS Pitampura,58.5,19.88,13.46
-Z-delhi-5,S05,PlayAll DIS Dwarka,129.0,55.06,28.16
-Z-delhi-5,S06,PlayAll GTB Model Town,47.2,15.74,9.21
-Z-delhi-5,S07,PlayAll JIS Pitampura,67.8,24.26,16.89
-Z-delhi-5,S08,PlayAll KPS Alaknanda,81.2,31.62,22.01
-Z-delhi-5,S09,PlayAll MAPS Rohini 18,60.1,21.11,14.44
-Z-delhi-5,S10,PlayAll MCL Hari Nagar,91.3,30.44,20.11
-Z-delhi-5,S11,PlayAll NGF Alaknanda,80.5,31.46,22.45
-Z-delhi-5,S12,PlayAll NVM Dilshad Garden,27.5,7.51,5.12
-Z-delhi-5,S13,PlayAll South Ex-1,74.0,26.95,17.94
-Z-delhi-5,S14,PlayAll SVIS Dwarka,119.6,41.59,28.04
-Z-delhi-5,S18,PlayAll JKG Vijay Nagar Ghaziabad,64.9,21.7,16.79
-Z-delhi-5,S19,PlayAll Bisrakh Greater Noida,98.0,31.34,22.87
-Z-delhi-5,S20,PlayAll Gaurcity 1,78.4,25.8,19.01
-Z-delhi-5,S26,PlayAll BSIC Noida 46,75.3,28.42,21.13
-Z-delhi-5,S27,PlayAll MPS Noida 11,66.8,20.07,15.0
-Z-delhi-5,S28,PlayAll Noida 105,77.2,31.02,22.91
-Z-delhi-5,S29,PlayAll Noida 141,85.7,35.33,27.85
-Z-delhi-5,S30,PlayAll Noida 73,85.7,25.86,18.21
-Z-delhi-5,S31,PlayAll SRM Noida 33,76.8,28.06,16.82
+Z-chennai-3,S01,PlayAll MGR Mogappair East,39.7,11.18,7.9
 Z-ghaziabad-3,S03,PlayAll AHS Rohini,83.2,31.14,25.04
 Z-ghaziabad-3,S04,PlayAll APS Pitampura,65.6,24.11,19.67
 Z-ghaziabad-3,S06,PlayAll GTB Model Town,54.3,19.98,15.38
@@ -1428,6 +1411,29 @@ Z-ghaziabad-3,S28,PlayAll Noida 105,79.4,26.7,17.37
 Z-ghaziabad-3,S29,PlayAll Noida 141,87.9,31.02,21.74
 Z-ghaziabad-3,S30,PlayAll Noida 73,63.9,21.65,11.99
 Z-ghaziabad-3,S31,PlayAll SRM Noida 33,61.5,17.84,11.16
+Z-raipur-1,S32,PlayAll City Center Mall,17.4,3.45,2.27
+Z-chennai-4,S01,PlayAll MGR Mogappair East,29.5,7.89,4.67
+Z-delhi-5,S03,PlayAll AHS Rohini,76.1,26.9,18.72
+Z-delhi-5,S04,PlayAll APS Pitampura,58.5,19.88,13.46
+Z-delhi-5,S05,PlayAll DIS Dwarka,129.0,55.06,28.16
+Z-delhi-5,S06,PlayAll GTB Model Town,47.2,15.74,9.21
+Z-delhi-5,S07,PlayAll JIS Pitampura,67.8,24.26,16.89
+Z-delhi-5,S08,PlayAll KPS Alaknanda,81.2,31.62,22.01
+Z-delhi-5,S09,PlayAll MAPS Rohini 18,60.1,21.11,14.44
+Z-delhi-5,S10,PlayAll MCL Hari Nagar,91.3,30.44,20.11
+Z-delhi-5,S11,PlayAll NGF Alaknanda,80.5,31.46,22.45
+Z-delhi-5,S12,PlayAll NVM Dilshad Garden,27.5,7.51,5.12
+Z-delhi-5,S13,PlayAll South Ex-1,74.0,26.95,17.94
+Z-delhi-5,S14,PlayAll SVIS Dwarka,119.6,41.59,28.04
+Z-delhi-5,S18,PlayAll JKG Vijay Nagar Ghaziabad,64.9,21.7,16.79
+Z-delhi-5,S19,PlayAll Bisrakh Greater Noida,98.0,31.34,22.87
+Z-delhi-5,S20,PlayAll Gaurcity 1,78.4,25.8,19.01
+Z-delhi-5,S26,PlayAll BSIC Noida 46,75.3,28.42,21.13
+Z-delhi-5,S27,PlayAll MPS Noida 11,66.8,20.07,15.0
+Z-delhi-5,S28,PlayAll Noida 105,77.2,31.02,22.91
+Z-delhi-5,S29,PlayAll Noida 141,85.7,35.33,27.85
+Z-delhi-5,S30,PlayAll Noida 73,85.7,25.86,18.21
+Z-delhi-5,S31,PlayAll SRM Noida 33,76.8,28.06,16.82
 Z-ghaziabad-4,S03,PlayAll AHS Rohini,92.0,35.95,24.1
 Z-ghaziabad-4,S04,PlayAll APS Pitampura,74.4,28.93,18.83
 Z-ghaziabad-4,S05,PlayAll DIS Dwarka,94.6,39.44,27.55
@@ -1472,58 +1478,68 @@ Z-ghaziabad-5,S28,PlayAll Noida 105,87.1,24.47,16.77
 Z-ghaziabad-5,S29,PlayAll Noida 141,92.5,25.82,18.73
 Z-ghaziabad-5,S30,PlayAll Noida 73,58.6,16.79,11.32
 Z-ghaziabad-5,S31,PlayAll SRM Noida 33,59.8,17.68,12.45
-Z-noida-1,S03,PlayAll AHS Rohini,108.5,45.97,29.32
-Z-noida-1,S04,PlayAll APS Pitampura,90.9,38.95,24.16
-Z-noida-1,S06,PlayAll GTB Model Town,71.0,31.18,20.27
-Z-noida-1,S07,PlayAll JIS Pitampura,90.0,34.36,25.91
-Z-noida-1,S08,PlayAll KPS Alaknanda,59.5,24.32,14.64
-Z-noida-1,S09,PlayAll MAPS Rohini 18,92.5,40.18,26.35
-Z-noida-1,S10,PlayAll MCL Hari Nagar,94.0,36.93,24.99
-Z-noida-1,S11,PlayAll NGF Alaknanda,58.8,24.15,14.7
-Z-noida-1,S12,PlayAll NVM Dilshad Garden,53.8,15.24,9.36
-Z-noida-1,S13,PlayAll South Ex-1,55.0,22.13,14.7
-Z-noida-1,S15,PlayAll Faridabad 82,72.7,41.2,24.69
-Z-noida-1,S16,PlayAll Faridabad 86,66.2,37.96,23.15
-Z-noida-1,S17,PlayAll Faridabad 88,75.1,40.52,21.86
-Z-noida-1,S18,PlayAll JKG Vijay Nagar Ghaziabad,33.6,9.0,6.84
-Z-noida-1,S19,PlayAll Bisrakh Greater Noida,48.2,13.03,8.93
-Z-noida-1,S20,PlayAll Gaurcity 1,35.1,9.45,6.13
-Z-noida-1,S21,PlayAll Modern School Greater Noida,79.2,37.26,21.85
-Z-noida-1,S22,PlayAll SWS Greater Noida,73.0,35.24,23.3
-Z-noida-1,S26,PlayAll BSIC Noida 46,41.7,10.31,7.55
-Z-noida-1,S27,PlayAll MPS Noida 11,19.3,5.04,3.17
-Z-noida-1,S28,PlayAll Noida 105,54.8,17.85,9.13
-Z-noida-1,S29,PlayAll Noida 141,61.2,17.01,13.51
-Z-noida-1,S30,PlayAll Noida 73,25.6,5.96,3.76
-Z-noida-1,S31,PlayAll SRM Noida 33,23.4,5.63,3.08
-Z-noida-2,S03,PlayAll AHS Rohini,105.0,42.93,27.85
-Z-noida-2,S04,PlayAll APS Pitampura,87.4,35.91,23.12
-Z-noida-2,S05,PlayAll DIS Dwarka,82.2,36.93,25.8
-Z-noida-2,S06,PlayAll GTB Model Town,67.5,28.14,19.84
-Z-noida-2,S07,PlayAll JIS Pitampura,86.6,31.32,23.99
-Z-noida-2,S08,PlayAll KPS Alaknanda,40.7,15.33,8.99
-Z-noida-2,S09,PlayAll MAPS Rohini 18,89.0,37.13,25.73
-Z-noida-2,S10,PlayAll MCL Hari Nagar,75.0,27.92,21.63
-Z-noida-2,S11,PlayAll NGF Alaknanda,41.3,13.57,9.03
-Z-noida-2,S12,PlayAll NVM Dilshad Garden,55.0,15.59,12.03
-Z-noida-2,S13,PlayAll South Ex-1,36.0,13.12,9.91
-Z-noida-2,S14,PlayAll SVIS Dwarka,96.6,40.4,27.63
-Z-noida-2,S15,PlayAll Faridabad 82,54.8,32.33,20.93
-Z-noida-2,S16,PlayAll Faridabad 86,48.4,29.1,19.08
-Z-noida-2,S17,PlayAll Faridabad 88,57.2,31.66,18.12
-Z-noida-2,S18,PlayAll JKG Vijay Nagar Ghaziabad,55.0,16.2,12.33
-Z-noida-2,S19,PlayAll Bisrakh Greater Noida,61.0,17.78,11.64
-Z-noida-2,S20,PlayAll Gaurcity 1,47.9,14.2,10.61
-Z-noida-2,S21,PlayAll Modern School Greater Noida,56.9,31.1,22.64
-Z-noida-2,S22,PlayAll SWS Greater Noida,50.7,29.08,23.34
-Z-noida-2,S23,PlayAll Gurgaon 62,96.6,40.18,29.57
-Z-noida-2,S24,PlayAll Maurya Palam Vihar,92.5,39.21,28.8
-Z-noida-2,S26,PlayAll BSIC Noida 46,30.7,9.09,5.24
-Z-noida-2,S27,PlayAll MPS Noida 11,10.9,3.05,2.58
-Z-noida-2,S28,PlayAll Noida 105,32.5,11.68,6.96
-Z-noida-2,S29,PlayAll Noida 141,41.0,16.0,12.47
-Z-noida-2,S30,PlayAll Noida 73,33.9,8.62,5.72
-Z-noida-2,S31,PlayAll SRM Noida 33,20.6,5.15,3.58
+Z-jaipur-1,S25,PlayAll Orbit Mall,11.9,3.94,2.41
+Z-chennai-5,S01,PlayAll MGR Mogappair East,35.6,10.74,8.68
+Z-raipur-2,S32,PlayAll City Center Mall,29.8,5.97,4.03
+Z-noida-1,S03,PlayAll AHS Rohini,105.0,42.93,27.85
+Z-noida-1,S04,PlayAll APS Pitampura,87.4,35.91,23.12
+Z-noida-1,S05,PlayAll DIS Dwarka,82.2,36.93,25.8
+Z-noida-1,S06,PlayAll GTB Model Town,67.5,28.14,19.84
+Z-noida-1,S07,PlayAll JIS Pitampura,86.6,31.32,23.99
+Z-noida-1,S08,PlayAll KPS Alaknanda,40.7,15.33,8.99
+Z-noida-1,S09,PlayAll MAPS Rohini 18,89.0,37.13,25.73
+Z-noida-1,S10,PlayAll MCL Hari Nagar,75.0,27.92,21.63
+Z-noida-1,S11,PlayAll NGF Alaknanda,41.3,13.57,9.03
+Z-noida-1,S12,PlayAll NVM Dilshad Garden,55.0,15.59,12.03
+Z-noida-1,S13,PlayAll South Ex-1,36.0,13.12,9.91
+Z-noida-1,S14,PlayAll SVIS Dwarka,96.6,40.4,27.63
+Z-noida-1,S15,PlayAll Faridabad 82,54.8,32.33,20.93
+Z-noida-1,S16,PlayAll Faridabad 86,48.4,29.1,19.08
+Z-noida-1,S17,PlayAll Faridabad 88,57.2,31.66,18.12
+Z-noida-1,S18,PlayAll JKG Vijay Nagar Ghaziabad,55.0,16.2,12.33
+Z-noida-1,S19,PlayAll Bisrakh Greater Noida,61.0,17.78,11.64
+Z-noida-1,S20,PlayAll Gaurcity 1,47.9,14.2,10.61
+Z-noida-1,S21,PlayAll Modern School Greater Noida,56.9,31.1,22.64
+Z-noida-1,S22,PlayAll SWS Greater Noida,50.7,29.08,23.34
+Z-noida-1,S23,PlayAll Gurgaon 62,96.6,40.18,29.57
+Z-noida-1,S24,PlayAll Maurya Palam Vihar,92.5,39.21,28.8
+Z-noida-1,S26,PlayAll BSIC Noida 46,30.7,9.09,5.24
+Z-noida-1,S27,PlayAll MPS Noida 11,10.9,3.05,2.58
+Z-noida-1,S28,PlayAll Noida 105,32.5,11.68,6.96
+Z-noida-1,S29,PlayAll Noida 141,41.0,16.0,12.47
+Z-noida-1,S30,PlayAll Noida 73,33.9,8.62,5.72
+Z-noida-1,S31,PlayAll SRM Noida 33,20.6,5.15,3.58
+Z-noida-2,S03,PlayAll AHS Rohini,108.5,45.97,29.32
+Z-noida-2,S04,PlayAll APS Pitampura,90.9,38.95,24.16
+Z-noida-2,S06,PlayAll GTB Model Town,71.0,31.18,20.27
+Z-noida-2,S07,PlayAll JIS Pitampura,90.0,34.36,25.91
+Z-noida-2,S08,PlayAll KPS Alaknanda,59.5,24.32,14.64
+Z-noida-2,S09,PlayAll MAPS Rohini 18,92.5,40.18,26.35
+Z-noida-2,S10,PlayAll MCL Hari Nagar,94.0,36.93,24.99
+Z-noida-2,S11,PlayAll NGF Alaknanda,58.8,24.15,14.7
+Z-noida-2,S12,PlayAll NVM Dilshad Garden,53.8,15.24,9.36
+Z-noida-2,S13,PlayAll South Ex-1,55.0,22.13,14.7
+Z-noida-2,S15,PlayAll Faridabad 82,72.7,41.2,24.69
+Z-noida-2,S16,PlayAll Faridabad 86,66.2,37.96,23.15
+Z-noida-2,S17,PlayAll Faridabad 88,75.1,40.52,21.86
+Z-noida-2,S18,PlayAll JKG Vijay Nagar Ghaziabad,33.6,9.0,6.84
+Z-noida-2,S19,PlayAll Bisrakh Greater Noida,48.2,13.03,8.93
+Z-noida-2,S20,PlayAll Gaurcity 1,35.1,9.45,6.13
+Z-noida-2,S21,PlayAll Modern School Greater Noida,79.2,37.26,21.85
+Z-noida-2,S22,PlayAll SWS Greater Noida,73.0,35.24,23.3
+Z-noida-2,S26,PlayAll BSIC Noida 46,41.7,10.31,7.55
+Z-noida-2,S27,PlayAll MPS Noida 11,19.3,5.04,3.17
+Z-noida-2,S28,PlayAll Noida 105,54.8,17.85,9.13
+Z-noida-2,S29,PlayAll Noida 141,61.2,17.01,13.51
+Z-noida-2,S30,PlayAll Noida 73,25.6,5.96,3.76
+Z-noida-2,S31,PlayAll SRM Noida 33,23.4,5.63,3.08
+Z-jaipur-2,S25,PlayAll Orbit Mall,30.7,10.86,5.7
+Z-jaipur-3,S25,PlayAll Orbit Mall,12.7,4.07,3.35
+Z-jaipur-4,S25,PlayAll Orbit Mall,18.0,6.01,3.37
+Z-raipur-3,S32,PlayAll City Center Mall,24.6,6.7,3.2
+Z-coimbatore-2,S02,PlayAll Hindusthan College Coimbatore,30.1,6.26,2.38
+Z-coimbatore-3,S02,PlayAll Hindusthan College Coimbatore,52.2,12.87,8.03
+Z-jaipur-5,S25,PlayAll Orbit Mall,29.4,9.83,7.02
 Z-noida-3,S06,PlayAll GTB Model Town,95.7,39.24,29.72
 Z-noida-3,S08,PlayAll KPS Alaknanda,58.7,19.92,14.93
 Z-noida-3,S11,PlayAll NGF Alaknanda,56.9,19.43,14.56
@@ -1543,6 +1559,8 @@ Z-noida-3,S28,PlayAll Noida 105,26.8,5.53,3.37
 Z-noida-3,S29,PlayAll Noida 141,18.4,3.92,2.69
 Z-noida-3,S30,PlayAll Noida 73,42.5,10.02,7.08
 Z-noida-3,S31,PlayAll SRM Noida 33,45.5,12.62,8.38
+Z-coimbatore-4,S02,PlayAll Hindusthan College Coimbatore,17.8,2.85,1.96
+Z-coimbatore-5,S02,PlayAll Hindusthan College Coimbatore,19.2,5.33,3.19
 Z-noida-4,S04,PlayAll APS Pitampura,84.0,34.74,25.94
 Z-noida-4,S05,PlayAll DIS Dwarka,86.0,38.3,25.83
 Z-noida-4,S06,PlayAll GTB Model Town,71.4,29.51,23.01
@@ -1570,6 +1588,22 @@ Z-noida-4,S28,PlayAll Noida 105,26.1,9.23,4.88
 Z-noida-4,S29,PlayAll Noida 141,34.6,13.55,10.18
 Z-noida-4,S30,PlayAll Noida 73,33.5,9.05,7.36
 Z-noida-4,S31,PlayAll SRM Noida 33,27.7,7.99,6.09
+Z-raipur-4,S32,PlayAll City Center Mall,11.3,2.91,2.28
+Z-greater-noida-1,S11,PlayAll NGF Alaknanda,80.2,37.32,29.62
+Z-greater-noida-1,S15,PlayAll Faridabad 82,109.1,50.54,19.75
+Z-greater-noida-1,S16,PlayAll Faridabad 86,91.5,47.13,20.95
+Z-greater-noida-1,S17,PlayAll Faridabad 88,100.3,49.69,19.13
+Z-greater-noida-1,S18,PlayAll JKG Vijay Nagar Ghaziabad,88.9,50.05,24.19
+Z-greater-noida-1,S19,PlayAll Bisrakh Greater Noida,75.6,21.1,16.98
+Z-greater-noida-1,S20,PlayAll Gaurcity 1,92.4,27.52,21.07
+Z-greater-noida-1,S21,PlayAll Modern School Greater Noida,23.6,4.67,3.7
+Z-greater-noida-1,S22,PlayAll SWS Greater Noida,23.0,5.29,3.49
+Z-greater-noida-1,S26,PlayAll BSIC Noida 46,62.8,27.8,20.97
+Z-greater-noida-1,S27,PlayAll MPS Noida 11,76.5,37.68,26.14
+Z-greater-noida-1,S28,PlayAll Noida 105,61.9,26.0,19.44
+Z-greater-noida-1,S29,PlayAll Noida 141,50.7,20.36,14.01
+Z-greater-noida-1,S30,PlayAll Noida 73,81.7,32.27,21.98
+Z-greater-noida-1,S31,PlayAll SRM Noida 33,78.3,35.95,23.9
 Z-noida-5,S04,PlayAll APS Pitampura,95.1,38.04,27.48
 Z-noida-5,S05,PlayAll DIS Dwarka,96.2,40.87,29.73
 Z-noida-5,S06,PlayAll GTB Model Town,81.6,32.08,24.05
@@ -1593,32 +1627,6 @@ Z-noida-5,S28,PlayAll Noida 105,29.9,5.95,3.16
 Z-noida-5,S29,PlayAll Noida 141,39.7,10.49,8.26
 Z-noida-5,S30,PlayAll Noida 73,30.6,6.83,3.16
 Z-noida-5,S31,PlayAll SRM Noida 33,25.7,6.53,3.06
-Z-greater-noida-1,S11,PlayAll NGF Alaknanda,80.2,37.32,29.62
-Z-greater-noida-1,S15,PlayAll Faridabad 82,109.1,50.54,19.75
-Z-greater-noida-1,S16,PlayAll Faridabad 86,91.5,47.13,20.95
-Z-greater-noida-1,S17,PlayAll Faridabad 88,100.3,49.69,19.13
-Z-greater-noida-1,S18,PlayAll JKG Vijay Nagar Ghaziabad,88.9,50.05,24.19
-Z-greater-noida-1,S19,PlayAll Bisrakh Greater Noida,75.6,21.1,16.98
-Z-greater-noida-1,S20,PlayAll Gaurcity 1,92.4,27.52,21.07
-Z-greater-noida-1,S21,PlayAll Modern School Greater Noida,23.6,4.67,3.7
-Z-greater-noida-1,S22,PlayAll SWS Greater Noida,23.0,5.29,3.49
-Z-greater-noida-1,S26,PlayAll BSIC Noida 46,62.8,27.8,20.97
-Z-greater-noida-1,S27,PlayAll MPS Noida 11,76.5,37.68,26.14
-Z-greater-noida-1,S28,PlayAll Noida 105,61.9,26.0,19.44
-Z-greater-noida-1,S29,PlayAll Noida 141,50.7,20.36,14.01
-Z-greater-noida-1,S30,PlayAll Noida 73,81.7,32.27,21.98
-Z-greater-noida-1,S31,PlayAll SRM Noida 33,78.3,35.95,23.9
-Z-gurugram-1,S03,PlayAll AHS Rohini,112.3,40.26,29.09
-Z-gurugram-1,S04,PlayAll APS Pitampura,103.0,42.65,30.0
-Z-gurugram-1,S05,PlayAll DIS Dwarka,38.0,17.05,11.09
-Z-gurugram-1,S07,PlayAll JIS Pitampura,93.8,40.76,26.28
-Z-gurugram-1,S08,PlayAll KPS Alaknanda,78.0,29.77,23.91
-Z-gurugram-1,S10,PlayAll MCL Hari Nagar,69.2,32.1,19.55
-Z-gurugram-1,S11,PlayAll NGF Alaknanda,74.1,28.62,24.16
-Z-gurugram-1,S13,PlayAll South Ex-1,71.1,30.68,23.02
-Z-gurugram-1,S14,PlayAll SVIS Dwarka,54.0,21.43,13.22
-Z-gurugram-1,S23,PlayAll Gurgaon 62,42.2,13.09,10.16
-Z-gurugram-1,S24,PlayAll Maurya Palam Vihar,21.8,5.97,4.76
 Z-greater-noida-2,S08,PlayAll KPS Alaknanda,83.2,39.9,21.06
 Z-greater-noida-2,S11,PlayAll NGF Alaknanda,81.5,39.4,20.64
 Z-greater-noida-2,S12,PlayAll NVM Dilshad Garden,115.8,49.92,24.97
@@ -1637,126 +1645,65 @@ Z-greater-noida-2,S28,PlayAll Noida 105,54.7,15.01,9.7
 Z-greater-noida-2,S29,PlayAll Noida 141,39.8,11.18,4.85
 Z-greater-noida-2,S30,PlayAll Noida 73,66.3,19.34,12.03
 Z-greater-noida-2,S31,PlayAll SRM Noida 33,72.2,21.78,13.9
-Z-gurugram-2,S03,PlayAll AHS Rohini,104.3,39.87,24.18
-Z-gurugram-2,S04,PlayAll APS Pitampura,91.5,34.21,24.13
-Z-gurugram-2,S05,PlayAll DIS Dwarka,33.2,11.31,6.46
-Z-gurugram-2,S06,PlayAll GTB Model Town,89.9,35.84,25.35
-Z-gurugram-2,S07,PlayAll JIS Pitampura,82.3,32.32,20.79
-Z-gurugram-2,S08,PlayAll KPS Alaknanda,66.9,24.97,17.21
-Z-gurugram-2,S09,PlayAll MAPS Rohini 18,112.0,43.44,26.73
-Z-gurugram-2,S10,PlayAll MCL Hari Nagar,57.7,23.66,13.66
-Z-gurugram-2,S11,PlayAll NGF Alaknanda,63.0,23.82,17.53
-Z-gurugram-2,S13,PlayAll South Ex-1,59.6,22.24,15.83
-Z-gurugram-2,S14,PlayAll SVIS Dwarka,47.6,14.78,9.7
-Z-gurugram-2,S16,PlayAll Faridabad 86,101.2,40.71,27.9
-Z-gurugram-2,S17,PlayAll Faridabad 88,104.9,41.8,28.96
-Z-gurugram-2,S23,PlayAll Gurgaon 62,45.1,14.0,11.09
-Z-gurugram-2,S24,PlayAll Maurya Palam Vihar,18.7,4.37,3.72
-Z-gurugram-2,S26,PlayAll BSIC Noida 46,99.2,39.32,28.23
-Z-gurugram-2,S27,PlayAll MPS Noida 11,89.1,36.65,27.4
-Z-gurugram-2,S28,PlayAll Noida 105,101.0,41.91,28.91
-Z-gurugram-2,S31,PlayAll SRM Noida 33,98.7,38.48,28.88
-Z-greater-noida-3,S04,PlayAll APS Pitampura,105.2,42.93,27.76
-Z-greater-noida-3,S06,PlayAll GTB Model Town,85.4,35.17,23.74
-Z-greater-noida-3,S07,PlayAll JIS Pitampura,115.2,47.32,29.71
-Z-greater-noida-3,S08,PlayAll KPS Alaknanda,73.9,28.3,17.83
-Z-greater-noida-3,S09,PlayAll MAPS Rohini 18,106.9,44.16,29.81
-Z-greater-noida-3,S10,PlayAll MCL Hari Nagar,108.3,40.91,28.98
-Z-greater-noida-3,S11,PlayAll NGF Alaknanda,72.7,20.4,17.79
-Z-greater-noida-3,S12,PlayAll NVM Dilshad Garden,68.2,19.23,11.95
-Z-greater-noida-3,S13,PlayAll South Ex-1,69.4,26.12,18.52
-Z-greater-noida-3,S15,PlayAll Faridabad 82,87.0,45.18,25.11
-Z-greater-noida-3,S16,PlayAll Faridabad 86,80.6,41.95,23.89
-Z-greater-noida-3,S17,PlayAll Faridabad 88,89.5,44.51,22.36
-Z-greater-noida-3,S18,PlayAll JKG Vijay Nagar Ghaziabad,37.2,8.35,3.69
-Z-greater-noida-3,S19,PlayAll Bisrakh Greater Noida,41.1,9.26,5.9
-Z-greater-noida-3,S20,PlayAll Gaurcity 1,28.0,5.67,2.21
-Z-greater-noida-3,S21,PlayAll Modern School Greater Noida,87.9,23.96,19.18
-Z-greater-noida-3,S22,PlayAll SWS Greater Noida,83.9,31.55,21.05
-Z-greater-noida-3,S26,PlayAll BSIC Noida 46,50.5,11.59,8.6
-Z-greater-noida-3,S27,PlayAll MPS Noida 11,41.1,9.94,6.8
-Z-greater-noida-3,S28,PlayAll Noida 105,63.2,14.36,9.66
-Z-greater-noida-3,S29,PlayAll Noida 141,63.3,15.38,12.53
-Z-greater-noida-3,S30,PlayAll Noida 73,31.3,5.8,4.08
-Z-greater-noida-3,S31,PlayAll SRM Noida 33,37.3,8.23,5.47
-Z-greater-noida-4,S08,PlayAll KPS Alaknanda,63.0,33.63,25.73
-Z-greater-noida-4,S11,PlayAll NGF Alaknanda,61.2,33.14,25.25
-Z-greater-noida-4,S15,PlayAll Faridabad 82,79.0,46.18,16.96
-Z-greater-noida-4,S16,PlayAll Faridabad 86,72.5,42.95,17.77
-Z-greater-noida-4,S17,PlayAll Faridabad 88,81.4,45.51,15.84
-Z-greater-noida-4,S18,PlayAll JKG Vijay Nagar Ghaziabad,96.7,54.27,20.63
-Z-greater-noida-4,S19,PlayAll Bisrakh Greater Noida,53.7,16.0,13.09
-Z-greater-noida-4,S20,PlayAll Gaurcity 1,74.3,22.81,17.29
-Z-greater-noida-4,S21,PlayAll Modern School Greater Noida,11.9,2.77,1.91
-Z-greater-noida-4,S22,PlayAll SWS Greater Noida,11.8,3.55,2.21
-Z-greater-noida-4,S26,PlayAll BSIC Noida 46,43.9,23.62,16.5
-Z-greater-noida-4,S27,PlayAll MPS Noida 11,57.6,33.5,21.78
-Z-greater-noida-4,S28,PlayAll Noida 105,43.0,21.83,14.96
-Z-greater-noida-4,S29,PlayAll Noida 141,31.7,16.18,9.54
-Z-greater-noida-4,S30,PlayAll Noida 73,62.8,28.09,17.71
-Z-greater-noida-4,S31,PlayAll SRM Noida 33,59.3,31.77,19.56
-Z-gurugram-3,S03,PlayAll AHS Rohini,109.2,43.92,28.2
-Z-gurugram-3,S04,PlayAll APS Pitampura,94.7,37.83,28.03
-Z-gurugram-3,S05,PlayAll DIS Dwarka,45.5,17.59,10.39
-Z-gurugram-3,S06,PlayAll GTB Model Town,93.1,39.45,29.04
-Z-gurugram-3,S07,PlayAll JIS Pitampura,85.5,35.94,24.77
-Z-gurugram-3,S08,PlayAll KPS Alaknanda,62.1,23.76,18.2
-Z-gurugram-3,S10,PlayAll MCL Hari Nagar,60.9,27.27,17.61
-Z-gurugram-3,S11,PlayAll NGF Alaknanda,58.2,22.61,18.39
-Z-gurugram-3,S13,PlayAll South Ex-1,60.2,22.56,18.02
-Z-gurugram-3,S14,PlayAll SVIS Dwarka,59.9,21.05,13.51
-Z-gurugram-3,S15,PlayAll Faridabad 82,92.3,37.44,28.71
-Z-gurugram-3,S16,PlayAll Faridabad 86,90.1,36.71,26.58
-Z-gurugram-3,S17,PlayAll Faridabad 88,93.8,37.8,27.86
-Z-gurugram-3,S23,PlayAll Gurgaon 62,26.5,8.05,7.12
-Z-gurugram-3,S24,PlayAll Maurya Palam Vihar,34.8,10.1,5.59
-Z-gurugram-3,S26,PlayAll BSIC Noida 46,99.8,39.63,29.15
-Z-gurugram-3,S27,PlayAll MPS Noida 11,89.7,36.97,29.14
-Z-gurugram-3,S28,PlayAll Noida 105,101.6,42.23,29.6
-Z-gurugram-4,S05,PlayAll DIS Dwarka,52.9,33.13,14.27
-Z-gurugram-4,S07,PlayAll JIS Pitampura,92.2,40.86,29.06
-Z-gurugram-4,S08,PlayAll KPS Alaknanda,78.3,31.39,21.7
-Z-gurugram-4,S10,PlayAll MCL Hari Nagar,67.6,32.2,21.95
-Z-gurugram-4,S11,PlayAll NGF Alaknanda,74.4,30.25,21.8
-Z-gurugram-4,S13,PlayAll South Ex-1,69.5,30.78,22.17
-Z-gurugram-4,S14,PlayAll SVIS Dwarka,66.5,25.98,17.11
-Z-gurugram-4,S15,PlayAll Faridabad 82,97.9,38.97,29.76
-Z-gurugram-4,S16,PlayAll Faridabad 86,95.7,38.24,27.82
-Z-gurugram-4,S17,PlayAll Faridabad 88,99.4,39.33,29.32
-Z-gurugram-4,S23,PlayAll Gurgaon 62,25.4,7.41,4.49
-Z-gurugram-4,S24,PlayAll Maurya Palam Vihar,39.0,12.18,8.38
-Z-greater-noida-5,S06,PlayAll GTB Model Town,128.3,46.97,29.86
-Z-greater-noida-5,S08,PlayAll KPS Alaknanda,91.2,27.66,17.01
-Z-greater-noida-5,S11,PlayAll NGF Alaknanda,89.4,27.17,16.7
-Z-greater-noida-5,S12,PlayAll NVM Dilshad Garden,115.1,31.89,19.37
-Z-greater-noida-5,S13,PlayAll South Ex-1,96.7,31.96,20.12
-Z-greater-noida-5,S15,PlayAll Faridabad 82,107.2,40.21,17.9
-Z-greater-noida-5,S16,PlayAll Faridabad 86,100.7,36.97,17.15
-Z-greater-noida-5,S17,PlayAll Faridabad 88,109.6,39.53,15.36
-Z-greater-noida-5,S18,PlayAll JKG Vijay Nagar Ghaziabad,77.3,17.64,11.04
-Z-greater-noida-5,S19,PlayAll Bisrakh Greater Noida,38.8,7.4,3.77
-Z-greater-noida-5,S20,PlayAll Gaurcity 1,56.4,12.91,7.33
-Z-greater-noida-5,S21,PlayAll Modern School Greater Noida,58.8,14.37,12.05
-Z-greater-noida-5,S22,PlayAll SWS Greater Noida,61.8,15.77,13.28
-Z-greater-noida-5,S26,PlayAll BSIC Noida 46,66.4,15.02,6.14
-Z-greater-noida-5,S27,PlayAll MPS Noida 11,79.3,20.08,10.51
-Z-greater-noida-5,S28,PlayAll Noida 105,56.4,12.06,5.34
-Z-greater-noida-5,S29,PlayAll Noida 141,41.5,8.23,4.51
-Z-greater-noida-5,S30,PlayAll Noida 73,63.4,14.37,6.37
-Z-greater-noida-5,S31,PlayAll SRM Noida 33,69.4,16.8,8.25
-Z-gurugram-5,S03,PlayAll AHS Rohini,102.8,37.96,25.21
-Z-gurugram-5,S04,PlayAll APS Pitampura,106.1,40.45,26.39
-Z-gurugram-5,S05,PlayAll DIS Dwarka,25.5,8.55,7.53
-Z-gurugram-5,S06,PlayAll GTB Model Town,104.5,42.08,28.43
-Z-gurugram-5,S07,PlayAll JIS Pitampura,86.3,28.76,22.58
-Z-gurugram-5,S08,PlayAll KPS Alaknanda,84.4,33.04,23.17
-Z-gurugram-5,S09,PlayAll MAPS Rohini 18,118.7,44.01,28.6
-Z-gurugram-5,S10,PlayAll MCL Hari Nagar,61.7,19.13,16.08
-Z-gurugram-5,S11,PlayAll NGF Alaknanda,87.3,32.69,23.5
-Z-gurugram-5,S13,PlayAll South Ex-1,74.6,28.48,21.35
-Z-gurugram-5,S14,PlayAll SVIS Dwarka,41.6,12.93,9.29
-Z-gurugram-5,S23,PlayAll Gurgaon 62,60.0,27.01,13.25
-Z-gurugram-5,S24,PlayAll Maurya Palam Vihar,17.8,4.53,2.29
+Z-raipur-5,S32,PlayAll City Center Mall,33.9,9.53,6.21
+Z-greater-noida-3,S06,PlayAll GTB Model Town,101.1,41.24,28.34
+Z-greater-noida-3,S08,PlayAll KPS Alaknanda,64.0,21.92,15.03
+Z-greater-noida-3,S11,PlayAll NGF Alaknanda,62.2,21.43,14.72
+Z-greater-noida-3,S12,PlayAll NVM Dilshad Garden,90.4,27.81,18.32
+Z-greater-noida-3,S13,PlayAll South Ex-1,69.5,26.22,18.15
+Z-greater-noida-3,S15,PlayAll Faridabad 82,80.0,34.47,17.26
+Z-greater-noida-3,S16,PlayAll Faridabad 86,73.5,31.24,16.27
+Z-greater-noida-3,S17,PlayAll Faridabad 88,82.4,33.8,14.6
+Z-greater-noida-3,S18,PlayAll JKG Vijay Nagar Ghaziabad,59.4,16.94,11.25
+Z-greater-noida-3,S19,PlayAll Bisrakh Greater Noida,36.1,9.44,4.98
+Z-greater-noida-3,S20,PlayAll Gaurcity 1,37.8,10.84,7.63
+Z-greater-noida-3,S21,PlayAll Modern School Greater Noida,53.7,25.01,13.71
+Z-greater-noida-3,S22,PlayAll SWS Greater Noida,47.6,22.99,14.64
+Z-greater-noida-3,S26,PlayAll BSIC Noida 46,29.8,7.3,4.15
+Z-greater-noida-3,S27,PlayAll MPS Noida 11,47.3,13.27,8.96
+Z-greater-noida-3,S28,PlayAll Noida 105,29.3,6.68,3.4
+Z-greater-noida-3,S29,PlayAll Noida 141,30.6,8.08,4.59
+Z-greater-noida-3,S30,PlayAll Noida 73,38.7,10.28,5.22
+Z-greater-noida-3,S31,PlayAll SRM Noida 33,40.7,11.37,6.78
+Z-greater-noida-4,S04,PlayAll APS Pitampura,105.2,42.93,27.76
+Z-greater-noida-4,S06,PlayAll GTB Model Town,85.4,35.17,23.74
+Z-greater-noida-4,S07,PlayAll JIS Pitampura,115.2,47.32,29.71
+Z-greater-noida-4,S08,PlayAll KPS Alaknanda,73.9,28.3,17.83
+Z-greater-noida-4,S09,PlayAll MAPS Rohini 18,106.9,44.16,29.81
+Z-greater-noida-4,S10,PlayAll MCL Hari Nagar,108.3,40.91,28.98
+Z-greater-noida-4,S11,PlayAll NGF Alaknanda,72.7,20.4,17.79
+Z-greater-noida-4,S12,PlayAll NVM Dilshad Garden,68.2,19.23,11.95
+Z-greater-noida-4,S13,PlayAll South Ex-1,69.4,26.12,18.52
+Z-greater-noida-4,S15,PlayAll Faridabad 82,87.0,45.18,25.11
+Z-greater-noida-4,S16,PlayAll Faridabad 86,80.6,41.95,23.89
+Z-greater-noida-4,S17,PlayAll Faridabad 88,89.5,44.51,22.36
+Z-greater-noida-4,S18,PlayAll JKG Vijay Nagar Ghaziabad,37.2,8.35,3.69
+Z-greater-noida-4,S19,PlayAll Bisrakh Greater Noida,41.1,9.26,5.9
+Z-greater-noida-4,S20,PlayAll Gaurcity 1,28.0,5.67,2.21
+Z-greater-noida-4,S21,PlayAll Modern School Greater Noida,87.9,23.96,19.18
+Z-greater-noida-4,S22,PlayAll SWS Greater Noida,83.9,31.55,21.05
+Z-greater-noida-4,S26,PlayAll BSIC Noida 46,50.5,11.59,8.6
+Z-greater-noida-4,S27,PlayAll MPS Noida 11,41.1,9.94,6.8
+Z-greater-noida-4,S28,PlayAll Noida 105,63.2,14.36,9.66
+Z-greater-noida-4,S29,PlayAll Noida 141,63.3,15.38,12.53
+Z-greater-noida-4,S30,PlayAll Noida 73,31.3,5.8,4.08
+Z-greater-noida-4,S31,PlayAll SRM Noida 33,37.3,8.23,5.47
+Z-greater-noida-5,S08,PlayAll KPS Alaknanda,63.0,33.63,25.73
+Z-greater-noida-5,S11,PlayAll NGF Alaknanda,61.2,33.14,25.25
+Z-greater-noida-5,S15,PlayAll Faridabad 82,79.0,46.18,16.96
+Z-greater-noida-5,S16,PlayAll Faridabad 86,72.5,42.95,17.77
+Z-greater-noida-5,S17,PlayAll Faridabad 88,81.4,45.51,15.84
+Z-greater-noida-5,S18,PlayAll JKG Vijay Nagar Ghaziabad,96.7,54.27,20.63
+Z-greater-noida-5,S19,PlayAll Bisrakh Greater Noida,53.7,16.0,13.09
+Z-greater-noida-5,S20,PlayAll Gaurcity 1,74.3,22.81,17.29
+Z-greater-noida-5,S21,PlayAll Modern School Greater Noida,11.9,2.77,1.91
+Z-greater-noida-5,S22,PlayAll SWS Greater Noida,11.8,3.55,2.21
+Z-greater-noida-5,S26,PlayAll BSIC Noida 46,43.9,23.62,16.5
+Z-greater-noida-5,S27,PlayAll MPS Noida 11,57.6,33.5,21.78
+Z-greater-noida-5,S28,PlayAll Noida 105,43.0,21.83,14.96
+Z-greater-noida-5,S29,PlayAll Noida 141,31.7,16.18,9.54
+Z-greater-noida-5,S30,PlayAll Noida 73,62.8,28.09,17.71
+Z-greater-noida-5,S31,PlayAll SRM Noida 33,59.3,31.77,19.56
 Z-faridabad-1,S05,PlayAll DIS Dwarka,104.2,43.21,29.98
 Z-faridabad-1,S08,PlayAll KPS Alaknanda,61.6,20.54,15.21
 Z-faridabad-1,S11,PlayAll NGF Alaknanda,56.3,19.21,14.63
@@ -1865,3 +1812,76 @@ Z-faridabad-5,S28,PlayAll Noida 105,73.3,32.66,19.65
 Z-faridabad-5,S29,PlayAll Noida 141,81.8,36.97,18.16
 Z-faridabad-5,S30,PlayAll Noida 73,80.6,32.48,25.44
 Z-faridabad-5,S31,PlayAll SRM Noida 33,74.9,31.41,25.37
+Z-gurugram-1,S03,PlayAll AHS Rohini,112.3,40.26,29.09
+Z-gurugram-1,S04,PlayAll APS Pitampura,103.0,42.65,30.0
+Z-gurugram-1,S05,PlayAll DIS Dwarka,38.0,17.05,11.09
+Z-gurugram-1,S07,PlayAll JIS Pitampura,93.8,40.76,26.28
+Z-gurugram-1,S08,PlayAll KPS Alaknanda,78.0,29.77,23.91
+Z-gurugram-1,S10,PlayAll MCL Hari Nagar,69.2,32.1,19.55
+Z-gurugram-1,S11,PlayAll NGF Alaknanda,74.1,28.62,24.16
+Z-gurugram-1,S13,PlayAll South Ex-1,71.1,30.68,23.02
+Z-gurugram-1,S14,PlayAll SVIS Dwarka,54.0,21.43,13.22
+Z-gurugram-1,S23,PlayAll Gurgaon 62,42.2,13.09,10.16
+Z-gurugram-1,S24,PlayAll Maurya Palam Vihar,21.8,5.97,4.76
+Z-gurugram-2,S03,PlayAll AHS Rohini,104.3,39.87,24.18
+Z-gurugram-2,S04,PlayAll APS Pitampura,91.5,34.21,24.13
+Z-gurugram-2,S05,PlayAll DIS Dwarka,33.2,11.31,6.46
+Z-gurugram-2,S06,PlayAll GTB Model Town,89.9,35.84,25.35
+Z-gurugram-2,S07,PlayAll JIS Pitampura,82.3,32.32,20.79
+Z-gurugram-2,S08,PlayAll KPS Alaknanda,66.9,24.97,17.21
+Z-gurugram-2,S09,PlayAll MAPS Rohini 18,112.0,43.44,26.73
+Z-gurugram-2,S10,PlayAll MCL Hari Nagar,57.7,23.66,13.66
+Z-gurugram-2,S11,PlayAll NGF Alaknanda,63.0,23.82,17.53
+Z-gurugram-2,S13,PlayAll South Ex-1,59.6,22.24,15.83
+Z-gurugram-2,S14,PlayAll SVIS Dwarka,47.6,14.78,9.7
+Z-gurugram-2,S16,PlayAll Faridabad 86,101.2,40.71,27.9
+Z-gurugram-2,S17,PlayAll Faridabad 88,104.9,41.8,28.96
+Z-gurugram-2,S23,PlayAll Gurgaon 62,45.1,14.0,11.09
+Z-gurugram-2,S24,PlayAll Maurya Palam Vihar,18.7,4.37,3.72
+Z-gurugram-2,S26,PlayAll BSIC Noida 46,99.2,39.32,28.23
+Z-gurugram-2,S27,PlayAll MPS Noida 11,89.1,36.65,27.4
+Z-gurugram-2,S28,PlayAll Noida 105,101.0,41.91,28.91
+Z-gurugram-2,S31,PlayAll SRM Noida 33,98.7,38.48,28.88
+Z-gurugram-3,S03,PlayAll AHS Rohini,102.8,37.96,25.21
+Z-gurugram-3,S04,PlayAll APS Pitampura,106.1,40.45,26.39
+Z-gurugram-3,S05,PlayAll DIS Dwarka,25.5,8.55,7.53
+Z-gurugram-3,S06,PlayAll GTB Model Town,104.5,42.08,28.43
+Z-gurugram-3,S07,PlayAll JIS Pitampura,86.3,28.76,22.58
+Z-gurugram-3,S08,PlayAll KPS Alaknanda,84.4,33.04,23.17
+Z-gurugram-3,S09,PlayAll MAPS Rohini 18,118.7,44.01,28.6
+Z-gurugram-3,S10,PlayAll MCL Hari Nagar,61.7,19.13,16.08
+Z-gurugram-3,S11,PlayAll NGF Alaknanda,87.3,32.69,23.5
+Z-gurugram-3,S13,PlayAll South Ex-1,74.6,28.48,21.35
+Z-gurugram-3,S14,PlayAll SVIS Dwarka,41.6,12.93,9.29
+Z-gurugram-3,S23,PlayAll Gurgaon 62,60.0,27.01,13.25
+Z-gurugram-3,S24,PlayAll Maurya Palam Vihar,17.8,4.53,2.29
+Z-gurugram-4,S03,PlayAll AHS Rohini,109.2,43.92,28.2
+Z-gurugram-4,S04,PlayAll APS Pitampura,94.7,37.83,28.03
+Z-gurugram-4,S05,PlayAll DIS Dwarka,45.5,17.59,10.39
+Z-gurugram-4,S06,PlayAll GTB Model Town,93.1,39.45,29.04
+Z-gurugram-4,S07,PlayAll JIS Pitampura,85.5,35.94,24.77
+Z-gurugram-4,S08,PlayAll KPS Alaknanda,62.1,23.76,18.2
+Z-gurugram-4,S10,PlayAll MCL Hari Nagar,60.9,27.27,17.61
+Z-gurugram-4,S11,PlayAll NGF Alaknanda,58.2,22.61,18.39
+Z-gurugram-4,S13,PlayAll South Ex-1,60.2,22.56,18.02
+Z-gurugram-4,S14,PlayAll SVIS Dwarka,59.9,21.05,13.51
+Z-gurugram-4,S15,PlayAll Faridabad 82,92.3,37.44,28.71
+Z-gurugram-4,S16,PlayAll Faridabad 86,90.1,36.71,26.58
+Z-gurugram-4,S17,PlayAll Faridabad 88,93.8,37.8,27.86
+Z-gurugram-4,S23,PlayAll Gurgaon 62,26.5,8.05,7.12
+Z-gurugram-4,S24,PlayAll Maurya Palam Vihar,34.8,10.1,5.59
+Z-gurugram-4,S26,PlayAll BSIC Noida 46,99.8,39.63,29.15
+Z-gurugram-4,S27,PlayAll MPS Noida 11,89.7,36.97,29.14
+Z-gurugram-4,S28,PlayAll Noida 105,101.6,42.23,29.6
+Z-gurugram-5,S05,PlayAll DIS Dwarka,52.9,33.13,14.27
+Z-gurugram-5,S07,PlayAll JIS Pitampura,92.2,40.86,29.06
+Z-gurugram-5,S08,PlayAll KPS Alaknanda,78.3,31.39,21.7
+Z-gurugram-5,S10,PlayAll MCL Hari Nagar,67.6,32.2,21.95
+Z-gurugram-5,S11,PlayAll NGF Alaknanda,74.4,30.25,21.8
+Z-gurugram-5,S13,PlayAll South Ex-1,69.5,30.78,22.17
+Z-gurugram-5,S14,PlayAll SVIS Dwarka,66.5,25.98,17.11
+Z-gurugram-5,S15,PlayAll Faridabad 82,97.9,38.97,29.76
+Z-gurugram-5,S16,PlayAll Faridabad 86,95.7,38.24,27.82
+Z-gurugram-5,S17,PlayAll Faridabad 88,99.4,39.33,29.32
+Z-gurugram-5,S23,PlayAll Gurgaon 62,25.4,7.41,4.49
+Z-gurugram-5,S24,PlayAll Maurya Palam Vihar,39.0,12.18,8.38

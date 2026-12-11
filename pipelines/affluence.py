@@ -74,6 +74,8 @@ def fetch(refresh: bool = False) -> dict:
 
 def _open_zipped_tif(path):
     import rasterio
+    if str(path).lower().endswith(".tif"):          # a plain GeoTIFF (the lookup pack's cut-outs)
+        return rasterio.open(path)
     inner = next(n for n in zipfile.ZipFile(path).namelist() if n.lower().endswith(".tif"))
     return rasterio.open(f"zip://{path.as_posix()}!/{inner}")
 

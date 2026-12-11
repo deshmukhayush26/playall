@@ -7,9 +7,17 @@ H-chandigarh-industrial-area-ph-1,Industrial Area Ph-1,Chandigarh,30.704,76.802,
 H-chandigarh-manimajra,Manimajra,Chandigarh,30.727,76.833,0.0
 H-chandigarh-sector-17,Sector 17,Chandigarh,30.741,76.782,0.0
 H-chandigarh-sector-35,Sector 35,Chandigarh,30.723,76.76,0.0
+Z-chennai-1,C Block (zone 1),Chennai,13.080355,80.225186,0.49
+Z-chennai-3,Lakshmi Colony (zone 3),Chennai,13.04418,80.243627,0.0
+Z-chennai-5,Mahaveer Colony (zone 5),Chennai,13.080355,80.262068,0.01
+Z-chennai-4,Rajaji Nagar (zone 4),Chennai,13.11653,80.206746,0.53
+Z-chennai-2,Sector 13 (zone 2),Chennai,13.04418,80.206746,0.33
+Z-coimbatore-3,Cheran Nagar (zone 3),Coimbatore,11.051831,76.932365,0.0
 H-coimbatore-rs-puram,RS Puram,Coimbatore,11.007,76.95,0.53
 H-coimbatore-saravanampatti,Saravanampatti,Coimbatore,11.079,76.999,0.06
 H-coimbatore-vadavalli,Vadavalli,Coimbatore,11.024,76.903,0.0
+Z-coimbatore-1,Ward 21 (zone 1),Coimbatore,11.015656,76.950669,0.43
+Z-coimbatore-5,Ward 57 (zone 5),Coimbatore,11.015656,77.023883,0.85
 H-dehradun-ballupur,Ballupur,Dehradun,30.335,78.01,0.0
 H-dehradun-clement-town,Clement Town,Dehradun,30.269,78.009,0.0
 H-dehradun-prem-nagar,Prem Nagar,Dehradun,30.338,77.96,0.0
@@ -40,9 +48,9 @@ Z-greater-noida-2,Surajpur (zone 2),Greater Noida,28.508005,77.46505,0.55
 H-gurugram-dlf-phase-1-3,DLF Phase 1–3,Gurugram,28.49,77.093,0.16
 H-gurugram-dwarka-expressway,Dwarka Expressway,Gurugram,28.497,76.995,0.64
 H-gurugram-golf-course-road,Golf Course Road,Gurugram,28.45,77.099,0.35
-Z-gurugram-3,Laburnum (zone 3),Gurugram,28.471831,77.076251,0.31
+Z-gurugram-4,Laburnum (zone 4),Gurugram,28.471831,77.076251,0.31
 H-gurugram-new-gurgaon-sec-82-90,New Gurgaon (Sec 82–90),Gurugram,28.395,76.958,0.0
-Z-gurugram-4,Sector 46 (zone 4),Gurugram,28.435656,77.055788,0.52
+Z-gurugram-5,Sector 46 (zone 5),Gurugram,28.435656,77.055788,0.52
 Z-gurugram-1,Sector 7 (zone 1),Gurugram,28.471831,77.014862,0.4
 H-gurugram-sohna-road,Sohna Road,Gurugram,28.418,77.042,0.64
 H-gurugram-sushant-lok,Sushant Lok,Gurugram,28.463,77.073,0.39
@@ -51,7 +59,12 @@ H-indore-palasia,Palasia,Indore,22.7244,75.8839,0.0
 H-indore-rau,Rau,Indore,22.637,75.811,0.0
 H-indore-super-corridor,Super Corridor,Indore,22.779,75.839,0.0
 H-indore-vijay-nagar,Vijay Nagar,Indore,22.7533,75.8937,0.0
+Z-jaipur-1,"Barodia Scheme , Jaipur (zone 1)",Jaipur,26.921831,75.801096,0.89
+Z-jaipur-2,"Grid 11,5 (zone 2)",Jaipur,26.958005,75.760803,0.3
+Z-jaipur-5,"Grid 5,7 (zone 5)",Jaipur,26.849481,75.801096,0.15
 H-jaipur-jagatpura,Jagatpura,Jaipur,26.82,75.86,0.0
+Z-jaipur-3,Jai Bharat Nagar (zone 3),Jaipur,26.885656,75.760803,0.81
+Z-jaipur-4,Lalkothi (zone 4),Jaipur,26.885656,75.801096,0.73
 H-jaipur-malviya-nagar,Malviya Nagar,Jaipur,26.8549,75.8243,0.08
 H-jaipur-mansarovar,Mansarovar,Jaipur,26.864,75.762,0.34
 H-jaipur-vaishali-nagar,Vaishali Nagar,Jaipur,26.9115,75.7426,0.67
@@ -83,6 +96,10 @@ H-nashik-indira-nagar,Indira Nagar,Nashik,19.978,73.798,0.0
 H-nashik-nashik-road,Nashik Road,Nashik,19.95,73.84,0.0
 H-nashik-pathardi-phata,Pathardi Phata,Nashik,19.943,73.77,0.0
 Z-noida-4,"Grid 13,25 (zone 4)",Noida,28.54418,77.321808,0.89
+Z-raipur-3,"Grid 4,8 (zone 3)",Raipur,21.231393,81.663854,0.8
+Z-raipur-5,"Grid 5,4 (zone 5)",Raipur,21.249481,81.586746,0.21
+Z-raipur-2,"Grid 7,6 (zone 2)",Raipur,21.285656,81.6253,0.66
+Z-raipur-4,Shivaji Nagar (zone 4),Raipur,21.267568,81.663854,0.88
 H-surat-adajan,Adajan,Surat,21.196,72.793,0.0
 H-surat-pal,Pal,Surat,21.202,72.769,0.0
 H-surat-piplod,Piplod,Surat,21.159,72.771,0.0

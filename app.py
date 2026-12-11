@@ -199,6 +199,9 @@ CITY_META = {
     "Noida":          ("Uttar Pradesh",  "Tier 1"),
     "Greater Noida":  ("Uttar Pradesh",  "Tier 1"),
     "Ghaziabad":      ("Uttar Pradesh",  "Tier 1"),
+    # ── Other cities with a PlayAll venue ───────────────────────────────────
+    "Chennai":        ("Tamil Nadu",     "Tier 1"),
+    "Raipur":         ("Chhattisgarh",   "Tier 2"),
     # ── Non-pilot: Tier 2 (7th CPC HRA Y-class) ─────────────────────────────
     "Indore":         ("Madhya Pradesh", "Tier 2"),
     "Jaipur":         ("Rajasthan",      "Tier 2"),
@@ -2272,13 +2275,14 @@ def load_revenue(sig: tuple) -> pd.DataFrame | None:
     if files:
         r = pd.read_csv(files[-1])
         r = r[r["site_id"].notna()].assign(site_id=lambda d: d["site_id"].str[1:].astype(int)).set_index("site_id")
-        for c in ("expected_utilisation_oos", "utilisation_vs_expected_pts", "verdict"):
+        for c in ("expected_utilisation_oos", "utilisation_vs_expected_pts", "verdict", "expected_booked_inr_month",
+                  "revenue_pct_of_expected"):
             if c in r:
                 v[c] = v["site_id"].map(r[c])
     keep = ["site_id", "revenue_basis", "booked_inr_month", "booked_inr_month_fwd", "ratecard_inr_month",
             "utilisation", "utilisation_prime", "utilisation_oneoff", "yield", "booked_inr_per_court_hour",
             "host_type", "launch_date", "venue_age_months", "expected_utilisation_oos",
-            "utilisation_vs_expected_pts", "verdict", "status"]
+            "utilisation_vs_expected_pts", "verdict", "expected_booked_inr_month", "revenue_pct_of_expected", "status"]
     return v[[c for c in keep if c in v.columns]]
 
 
@@ -2312,6 +2316,9 @@ def apply_demand_model(sub: pd.DataFrame, dm: tuple[pd.DataFrame, pd.DataFrame],
     gap = ((sub["utilisation"] - exp) * 100).round(1)
     sub["expected_utilisation_oos"] = exp
     sub["utilisation_vs_expected_pts"] = gap
+    sub["expected_booked_inr_month"] = (sub["ratecard_inr_month"] * exp).round(0)
+    sub["revenue_pct_of_expected"] = (sub["booked_inr_month"] / sub["expected_booked_inr_month"].where(lambda x: x > 0)
+                                      * 100).round(0)
     sub["verdict"] = np.select(
         [sub["verdict"].eq("not trading yet"), exp.isna(), gap >= DM_VERDICT_PTS, gap <= -DM_VERDICT_PTS],
         ["not trading yet", "no location model / no steady-state label", "well above its location",
@@ -2577,7 +2584,8 @@ def render_ex_ranking(sub: pd.DataFrame, q: dict, frozen_name: str | None) -> No
         if "utilisation_prime" in t:
             t["prime_pct"] = t["utilisation_prime"] * 100
         cols += ["booked_inr_month", "booked_inr_month_fwd", "utilisation_pct", "prime_pct", "oneoff_pct", "yield_pct",
-                 "booked_inr_per_court_hour", "expected_pct", "utilisation_vs_expected_pts", "verdict", "host_type",
+                 "booked_inr_per_court_hour", "expected_pct", "utilisation_vs_expected_pts", "verdict",
+                 "expected_booked_inr_month", "revenue_pct_of_expected", "host_type",
                  "venue_age_months", "status"]
     cols += ["location_score"]
     if q["rank_by"] == "volume":
@@ -2633,6 +2641,13 @@ def render_ex_ranking(sub: pd.DataFrame, q: dict, frozen_name: str | None) -> No
         "utilisation_vs_expected_pts": st.column_config.NumberColumn(
             "vs expected", format="%+.0f pts", help="Actual minus expected utilisation."),
         "verdict": "Verdict",
+        "expected_booked_inr_month": st.column_config.NumberColumn(
+            "Expected ₹ / month", format="₹%d",
+            help="What this venue's courts, hours and rate card would earn at the expected utilisation."),
+        "revenue_pct_of_expected": st.column_config.ProgressColumn(
+            "Revenue vs expected", format="%d%%", min_value=0, max_value=200,
+            help="Booked ₹ as a % of expected ₹. 100% = earns what its location predicts; fair to small "
+                 "venues, unlike a ₹ gap."),
         "venue": "Venue", "city": "City",
         "location_score": st.column_config.NumberColumn(
             "Location score", format="%+.2f", help="Weighted sum of the standardised signals (0 = average venue)."),
@@ -3019,10 +3034,16 @@ def _lookup_ready() -> str | None:
         return ("Run the pipelines once first: `.venv\\Scripts\\python.exe -m pipelines all` "
                 f"(missing {', '.join(missing)}).")
     try:
+        import pyproj  # noqa: F401
         import rasterio  # noqa: F401
         import shapely  # noqa: F401
     except ImportError:
-        return "Install the pipeline packages: `pip install -r requirements-pipelines.txt`."
+        return "Install the packages in requirements.txt: `pip install -r requirements.txt`."
+    from pipelines.lookup import _full_rasters_present
+    from pipelines.lookup_pack import INDEX
+    if not INDEX.exists() and not _full_rasters_present():
+        return ("The lookup pack (data/lookup_pack/) is missing. Build it once with "
+                "`python -m pipelines lookup_pack` and commit the folder.")
     return None
 
 
@@ -3043,7 +3064,7 @@ def score_point(lat: float, lon: float, name: str, city: str, mkt_sig: float) ->
     ref = base[base["city"] == city]
     if ref.empty:
         ref = base
-    rings = ring_stats(_sources()[0].pop, lat, lon)
+    rings = ring_stats(_sources(lat, lon)[0].pop, lat, lon)
     state, tier = CITY_META.get(city, ("Unknown", "Tier 2"))
     row = {"hub_id": f"{city} · {name}", "city": city, "state": state, "tier": tier, "hub_name": name,
            "lat": lat, "lon": lon, **rings,
@@ -3081,7 +3102,8 @@ def _save_candidate(name: str, city: str, lat: float, lon: float) -> None:
 def render_lookup_section() -> None:
     st.title("Location lookup: statistics for any point")
     st.caption("Click the map or type coordinates, then **Get statistics**. Drive-time areas come from the free "
-               "Valhalla server; population, affluence and competitors come from the pipeline files on this machine.")
+               "Valhalla server. Population (WorldPop 2026) and affluence (Meta wealth index, GHSL building "
+               "volume) come from the lookup pack, cut to the cities we cover; competitors from the pipeline files.")
     problem = _lookup_ready()
     if problem:
         st.error(problem)
@@ -3117,8 +3139,13 @@ def render_lookup_section() -> None:
         st.info("Pick a point, then press **Get statistics**. The first lookup takes about 15 seconds while the "
                 "population and affluence files load; later ones take a few seconds.")
         return
+    from pipelines.lookup import OutsideCoverage
     with st.spinner("Computing drive-time areas, population, affluence and competitors…"):
-        r = run_lookup(*q)
+        try:
+            r = run_lookup(*q)
+        except OutsideCoverage as e:
+            st.warning(str(e))
+            return
     if r.get("errors"):
         st.warning("Some parts failed: " + "; ".join(r["errors"]))
     lat, lon, name, _ = q

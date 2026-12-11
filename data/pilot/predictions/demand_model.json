@@ -1,19 +1,25 @@
 {
   "date": "2026-12-08",
-  "chosen": "Ridge, 31 PlayAll venues, shrunk toward the schema weights",
+  "chosen": "Ridge, rival venues only (PlayAll sets the % scale only)",
   "feature_set": "new: 10 location + host type + age",
-  "rivals": "Playo",
+  "rivals": "Playo + Hudle",
+  "production_rule": "set by PRODUCTION (decision 8 Dec 2026: rivals-only training, PlayAll as the test set)",
+  "grid_pick": [
+    "Ridge, 31 PlayAll venues, shrunk toward the schema weights",
+    "new: 10 location + host type + age",
+    "Playo"
+  ],
   "rival_rows": {
     "playo": 222,
     "hudle": 542
   },
   "label": "forward 30 days (previous label)",
   "previous_run": {
-    "rho": 0.39,
-    "mae": 13.6,
-    "model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
+    "rho": 0.47,
+    "mae": 9.8,
+    "model": "Ridge, 31 PlayAll venues, shrunk toward the schema weights",
     "label": "forward 30 days",
-    "date": "2026-12-04"
+    "date": "2026-12-08"
   },
   "features": {
     "f_population": {
@@ -86,7 +92,7 @@
       "f_households": 8.364635989358582,
       "f_young": 0.30781250000000004,
       "f_working": 0.4768074530962578,
-      "f_unmet": 0.15897019181476418,
+      "f_unmet": 0.15890043735047849,
       "f_comp_venues": 2.8493863605750076,
       "f_comp_capacity": 0.8661699791673191,
       "f_overlap": 0.18963829963262846,
@@ -101,7 +107,7 @@
       "f_households": 0.534916080264598,
       "f_young": 0.011876204886343469,
       "f_working": 0.04313295486777065,
-      "f_unmet": 0.19259023743509318,
+      "f_unmet": 0.19264173203623353,
       "f_comp_venues": 0.9970816597354962,
       "f_comp_capacity": 0.7030098988359904,
       "f_overlap": 0.3704664733404808,
@@ -113,19 +119,19 @@
     }
   },
   "fitted_coefficients": {
-    "f_population": 0.2378706054680088,
-    "f_households": -0.009498329465880834,
-    "f_young": -0.006023876134800613,
-    "f_working": 0.11619437969848502,
-    "f_unmet": 0.16560079742905381,
-    "f_comp_venues": -0.13007482556177352,
-    "f_comp_capacity": 0.017331153134427832,
-    "f_overlap": -0.06903625884153668,
-    "f_schools": 0.1097771186052062,
-    "f_offices": -0.04430832856827761,
-    "f_host_school": 0.3892811801441281,
-    "f_host_mall": 0.03152689936658407,
-    "f_age": -0.04329421804029241
+    "f_population": -0.07559481287025638,
+    "f_households": 0.3165247995127199,
+    "f_young": -0.16954715491829403,
+    "f_working": 0.08623146840454557,
+    "f_unmet": -0.022142131520016033,
+    "f_comp_venues": -0.012774645531733296,
+    "f_comp_capacity": 0.09092964384216684,
+    "f_overlap": -0.048033625993229655,
+    "f_schools": 0.03378706981933906,
+    "f_offices": 0.1127448113215854,
+    "f_host_school": 0.16044976130815194,
+    "f_host_mall": 0.02826688194944975,
+    "f_age": 0.18398040883036565
   },
   "benchmark": {
     "table": [
@@ -134,22 +140,22 @@
         "model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
         "LOVO rho": 0.378,
         "LOVO 90% CI": "+0.06..+0.64",
-        "LOVO MAE": 12.105,
+        "LOVO MAE": 12.106,
         "city-out rho": 0.392,
-        "city-out MAE": 11.943,
+        "city-out MAE": 11.945,
         "spatial rho": 0.453,
-        "spatial MAE": 11.276
+        "spatial MAE": 11.277
       },
       {
         "rivals": "A: Playo + all Hudle (exclusivity as a control)",
         "model": "Ridge + interactions (affluence x metro, population x rivals), shrunk to schema",
         "LOVO rho": 0.376,
         "LOVO 90% CI": "+0.07..+0.64",
-        "LOVO MAE": 11.846,
+        "LOVO MAE": 11.847,
         "city-out rho": 0.384,
-        "city-out MAE": 11.82,
+        "city-out MAE": 11.821,
         "spatial rho": 0.457,
-        "spatial MAE": 10.972
+        "spatial MAE": 10.974
       },
       {
         "rivals": "A: Playo + all Hudle (exclusivity as a control)",
@@ -165,13 +171,24 @@
       {
         "rivals": "A: Playo + all Hudle (exclusivity as a control)",
         "model": "Explainable Boosting Machine (5 interactions, 64 bins)",
+        "LOVO rho": 0.282,
+        "LOVO 90% CI": "-0.06..+0.57",
+        "LOVO MAE": 12.905,
+        "city-out rho": 0.171,
+        "city-out MAE": 14.212,
+        "spatial rho": 0.099,
+        "spatial MAE": 14.158
+      },
+      {
+        "rivals": "A: Playo + all Hudle (exclusivity as a control)",
+        "model": "Ridge, rival venues only (PlayAll sets the % scale only)",
         "LOVO rho": 0.293,
-        "LOVO 90% CI": "-0.05..+0.58",
-        "LOVO MAE": 12.853,
-        "city-out rho": 0.179,
-        "city-out MAE": 14.235,
-        "spatial rho": 0.116,
-        "spatial MAE": 13.93
+        "LOVO 90% CI": "-0.03..+0.56",
+        "LOVO MAE": 13.635,
+        "city-out rho": 0.293,
+        "city-out MAE": 14.078,
+        "spatial rho": 0.389,
+        "spatial MAE": 13.166
       },
       {
         "rivals": "B: Playo + Hudle-exclusive only",
@@ -181,19 +198,19 @@
         "LOVO MAE": 12.375,
         "city-out rho": 0.397,
         "city-out MAE": 12.56,
-        "spatial rho": 0.453,
+        "spatial rho": 0.45,
         "spatial MAE": 11.641
       },
       {
         "rivals": "B: Playo + Hudle-exclusive only",
         "model": "Ridge + interactions (affluence x metro, population x rivals), shrunk to schema",
-        "LOVO rho": 0.413,
-        "LOVO 90% CI": "+0.12..+0.66",
+        "LOVO rho": 0.417,
+        "LOVO 90% CI": "+0.12..+0.67",
         "LOVO MAE": 12.11,
         "city-out rho": 0.428,
         "city-out MAE": 12.518,
         "spatial rho": 0.407,
-        "spatial MAE": 11.427
+        "spatial MAE": 11.428
       },
       {
         "rivals": "B: Playo + Hudle-exclusive only",
@@ -209,13 +226,24 @@
       {
         "rivals": "B: Playo + Hudle-exclusive only",
         "model": "Explainable Boosting Machine (5 interactions, 64 bins)",
-        "LOVO rho": 0.382,
+        "LOVO rho": 0.375,
         "LOVO 90% CI": "+0.06..+0.63",
-        "LOVO MAE": 12.95,
-        "city-out rho": 0.295,
-        "city-out MAE": 13.913,
-        "spatial rho": 0.324,
-        "spatial MAE": 12.388
+        "LOVO MAE": 12.983,
+        "city-out rho": 0.269,
+        "city-out MAE": 13.909,
+        "spatial rho": 0.303,
+        "spatial MAE": 12.418
+      },
+      {
+        "rivals": "B: Playo + Hudle-exclusive only",
+        "model": "Ridge, rival venues only (PlayAll sets the % scale only)",
+        "LOVO rho": 0.32,
+        "LOVO 90% CI": "-0.00..+0.60",
+        "LOVO MAE": 14.115,
+        "city-out rho": 0.32,
+        "city-out MAE": 14.675,
+        "spatial rho": 0.363,
+        "spatial MAE": 13.774
       },
       {
         "rivals": "C: Playo + active Hudle only (>= 28 booked h)",
@@ -226,57 +254,68 @@
         "city-out rho": 0.338,
         "city-out MAE": 13.073,
         "spatial rho": 0.384,
-        "spatial MAE": 11.863
+        "spatial MAE": 11.864
       },
       {
         "rivals": "C: Playo + active Hudle only (>= 28 booked h)",
         "model": "Ridge + interactions (affluence x metro, population x rivals), shrunk to schema",
-        "LOVO rho": 0.371,
-        "LOVO 90% CI": "+0.07..+0.61",
+        "LOVO rho": 0.361,
+        "LOVO 90% CI": "+0.06..+0.61",
         "LOVO MAE": 12.486,
         "city-out rho": 0.299,
         "city-out MAE": 13.085,
         "spatial rho": 0.389,
-        "spatial MAE": 11.674
+        "spatial MAE": 11.675
       },
       {
         "rivals": "C: Playo + active Hudle only (>= 28 booked h)",
         "model": "LightGBM, shallow (depth 3, 7 leaves, 150 trees)",
         "LOVO rho": 0.171,
         "LOVO 90% CI": "-0.18..+0.49",
-        "LOVO MAE": 13.536,
-        "city-out rho": 0.088,
-        "city-out MAE": 14.141,
-        "spatial rho": 0.335,
-        "spatial MAE": 12.495
+        "LOVO MAE": 13.546,
+        "city-out rho": 0.089,
+        "city-out MAE": 14.162,
+        "spatial rho": 0.329,
+        "spatial MAE": 12.49
       },
       {
         "rivals": "C: Playo + active Hudle only (>= 28 booked h)",
         "model": "Explainable Boosting Machine (5 interactions, 64 bins)",
-        "LOVO rho": 0.264,
-        "LOVO 90% CI": "-0.06..+0.55",
-        "LOVO MAE": 13.14,
-        "city-out rho": 0.224,
-        "city-out MAE": 13.548,
-        "spatial rho": 0.177,
-        "spatial MAE": 13.563
+        "LOVO rho": 0.276,
+        "LOVO 90% CI": "-0.05..+0.56",
+        "LOVO MAE": 13.231,
+        "city-out rho": 0.218,
+        "city-out MAE": 13.496,
+        "spatial rho": 0.179,
+        "spatial MAE": 13.52
+      },
+      {
+        "rivals": "C: Playo + active Hudle only (>= 28 booked h)",
+        "model": "Ridge, rival venues only (PlayAll sets the % scale only)",
+        "LOVO rho": 0.217,
+        "LOVO 90% CI": "-0.10..+0.51",
+        "LOVO MAE": 14.204,
+        "city-out rho": 0.217,
+        "city-out MAE": 14.904,
+        "spatial rho": 0.28,
+        "spatial MAE": 13.944
       }
     ],
     "production_pick": {
-      "lovo": 0.47397360703812313,
-      "city": 0.49853372434017584
+      "lovo": 0.46151026392961864,
+      "city": 0.46151026392961864
     },
     "rule": "challenger beats its setup's Ridge baseline and the production pick on LOVO and city-out rho",
     "decision": [
-      "A: Ridge + interactions (affluence x metro, pop LOVO +0.38 vs Ridge +0.38 / prod +0.47 · city-out +0.38 vs Ridge +0.39 / prod +0.50 → no",
-      "A: LightGBM, shallow (depth 3, 7 leaves, 150 tr LOVO +0.25 vs Ridge +0.38 / prod +0.47 · city-out +0.21 vs Ridge +0.39 / prod +0.50 → no",
-      "A: Explainable Boosting Machine (5 interactions LOVO +0.29 vs Ridge +0.38 / prod +0.47 · city-out +0.18 vs Ridge +0.39 / prod +0.50 → no",
-      "B: Ridge + interactions (affluence x metro, pop LOVO +0.41 vs Ridge +0.39 / prod +0.47 · city-out +0.43 vs Ridge +0.40 / prod +0.50 → no",
-      "B: LightGBM, shallow (depth 3, 7 leaves, 150 tr LOVO +0.25 vs Ridge +0.39 / prod +0.47 · city-out +0.22 vs Ridge +0.40 / prod +0.50 → no",
-      "B: Explainable Boosting Machine (5 interactions LOVO +0.38 vs Ridge +0.39 / prod +0.47 · city-out +0.30 vs Ridge +0.40 / prod +0.50 → no",
-      "C: Ridge + interactions (affluence x metro, pop LOVO +0.37 vs Ridge +0.37 / prod +0.47 · city-out +0.30 vs Ridge +0.34 / prod +0.50 → no",
-      "C: LightGBM, shallow (depth 3, 7 leaves, 150 tr LOVO +0.17 vs Ridge +0.37 / prod +0.47 · city-out +0.09 vs Ridge +0.34 / prod +0.50 → no",
-      "C: Explainable Boosting Machine (5 interactions LOVO +0.26 vs Ridge +0.37 / prod +0.47 · city-out +0.22 vs Ridge +0.34 / prod +0.50 → no"
+      "A: Ridge + interactions (affluence x metro, pop LOVO +0.38 vs Ridge +0.38 / prod +0.46 · city-out +0.38 vs Ridge +0.39 / prod +0.46 → no",
+      "A: LightGBM, shallow (depth 3, 7 leaves, 150 tr LOVO +0.25 vs Ridge +0.38 / prod +0.46 · city-out +0.21 vs Ridge +0.39 / prod +0.46 → no",
+      "A: Explainable Boosting Machine (5 interactions LOVO +0.28 vs Ridge +0.38 / prod +0.46 · city-out +0.17 vs Ridge +0.39 / prod +0.46 → no",
+      "B: Ridge + interactions (affluence x metro, pop LOVO +0.42 vs Ridge +0.39 / prod +0.46 · city-out +0.43 vs Ridge +0.40 / prod +0.46 → no",
+      "B: LightGBM, shallow (depth 3, 7 leaves, 150 tr LOVO +0.25 vs Ridge +0.39 / prod +0.46 · city-out +0.22 vs Ridge +0.40 / prod +0.46 → no",
+      "B: Explainable Boosting Machine (5 interactions LOVO +0.37 vs Ridge +0.39 / prod +0.46 · city-out +0.27 vs Ridge +0.40 / prod +0.46 → no",
+      "C: Ridge + interactions (affluence x metro, pop LOVO +0.36 vs Ridge +0.37 / prod +0.46 · city-out +0.30 vs Ridge +0.34 / prod +0.46 → no",
+      "C: LightGBM, shallow (depth 3, 7 leaves, 150 tr LOVO +0.17 vs Ridge +0.37 / prod +0.46 · city-out +0.09 vs Ridge +0.34 / prod +0.46 → no",
+      "C: Explainable Boosting Machine (5 interactions LOVO +0.28 vs Ridge +0.37 / prod +0.46 · city-out +0.22 vs Ridge +0.34 / prod +0.46 → no"
     ],
     "winner": null,
     "spatial_blocks": 15,
@@ -300,8 +339,8 @@
     ]
   },
   "oos_residual_p10_p90": [
-    -0.16829853844599837,
-    0.15979954046273057
+    -0.1795314858234959,
+    0.20194376016463084
   ],
   "summary": [
     {
@@ -312,7 +351,7 @@
       "best model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
       "rho": 0.393,
       "ci90": "+0.09 to +0.65",
-      "MAE pts": 13.55,
+      "MAE pts": 13.549,
       "baseline MAE": 14.954,
       "city-out rho": 0.313
     },
@@ -324,7 +363,7 @@
       "best model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
       "rho": 0.367,
       "ci90": "+0.04 to +0.62",
-      "MAE pts": 13.018,
+      "MAE pts": 13.017,
       "baseline MAE": 14.954,
       "city-out rho": 0.364
     },
@@ -345,12 +384,12 @@
       "features": "new: 10 location + host type + age",
       "rivals": "Playo + Hudle",
       "n": 32,
-      "best model": "Ridge regression, PlayAll venues + rivals",
-      "rho": 0.435,
-      "ci90": "+0.15 to +0.67",
-      "MAE pts": 11.453,
+      "best model": "Ridge, rival venues only (PlayAll sets the % scale only)",
+      "rho": 0.462,
+      "ci90": "+0.18 to +0.69",
+      "MAE pts": 12.408,
       "baseline MAE": 14.954,
-      "city-out rho": 0.481
+      "city-out rho": 0.462
     }
   ]
 }

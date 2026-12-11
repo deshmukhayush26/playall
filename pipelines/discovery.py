@@ -30,9 +30,13 @@ import pandas as pd
 
 from .common import FEATURES, INPUTS, cached_request, haversine_km, log, read_feature, slug, write_output
 
-REGIONS = {  # name: (west, south, east, north, cities scored)
+REGIONS = {  # name: (west, south, east, north, cities scored): the 10 cities with a PlayAll venue
     "ncr": (76.80, 28.30, 77.60, 28.90,
             ["Delhi", "Gurugram", "Noida", "Greater Noida", "Ghaziabad", "Faridabad"]),
+    "chennai": (80.05, 12.80, 80.35, 13.25, ["Chennai"]),
+    "coimbatore": (76.85, 10.88, 77.10, 11.15, ["Coimbatore"]),
+    "jaipur": (75.65, 26.75, 75.95, 27.05, ["Jaipur"]),
+    "raipur": (81.50, 21.15, 81.75, 21.35, ["Raipur"]),
 }
 GRID_KM = 2.0
 ZONE_SEP_KM = 3.0
@@ -115,7 +119,9 @@ def _app():
 
 CITY_KEYS = [("Gurugram", ("gurugram", "gurgaon")), ("Faridabad", ("faridabad",)),
              ("Ghaziabad", ("ghaziabad",)), ("Greater Noida", ("greater noida",)),
-             ("Noida", ("noida", "gautam buddha nagar", "gautam buddh nagar"))]
+             ("Noida", ("noida", "gautam buddha nagar", "gautam buddh nagar")),
+             ("Chennai", ("chennai",)), ("Coimbatore", ("coimbatore",)), ("Jaipur", ("jaipur",)),
+             ("Raipur", ("raipur",))]
 
 
 def _admin_city(lat: float, lon: float) -> str | None:
@@ -156,6 +162,8 @@ def score_grid(df: pd.DataFrame) -> pd.DataFrame:
     app = _app()
     hubs, _ = app.load_data(True, 0.0)
     med = hubs.groupby("city")[["affluence_index", "competitor_courts", "avg_peak_rate_inr"]].median()
+    # Cities with no hand-picked neighbourhoods (Chennai, Raipur) take the all-city medians
+    med = med.reindex(sorted(set(med.index) | set(df["city"]))).fillna(med.median())
     g = df.copy()
     g["hub_name"] = "Grid " + g["gi"].astype(str) + "," + g["gj"].astype(str)
     g["hub_id"] = g["city"] + " · " + g["hub_name"]
@@ -234,22 +242,29 @@ def describe_zones(z: pd.DataFrame) -> pd.DataFrame:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="python -m pipelines discovery", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--region", default="ncr", choices=list(REGIONS))
+    ap.add_argument("--region", default="all", choices=["all", *REGIONS],
+                    help="one region, or all of them (default); the outputs always hold every region run")
     ap.add_argument("--grid-km", type=float, default=GRID_KM)
     ap.add_argument("--zone-sep-km", type=float, default=ZONE_SEP_KM)
     a = ap.parse_args(argv)
-    west, south, east, north, cities = REGIONS[a.region]
 
-    pts = grid_points(west, south, east, north, a.grid_km)
-    log(f"Discovery {a.region}: {len(pts)} grid points every {a.grid_km} km")
-    pts = ring_populations(pts, (west, south, east, north))
-    pts = pts[pts["pop_0_2km"] >= MIN_POP_2KM].copy()
-    pts["city"] = assign_city(pts, cities)
-    pts = pts.dropna(subset=["city"]).reset_index(drop=True)
-    log(f"  {len(pts)} points with ≥ {MIN_POP_2KM:,} residents within 2 km, inside the region's cities")
-
-    s = score_grid(pts)
-    grid_cols = ["gi", "gj", "city", "lat", "lon", "pop_0_2km", "pop_2_4km", "pop_4_6km", "young_share_pct",
+    scored = []
+    for region in (list(REGIONS) if a.region == "all" else [a.region]):
+        west, south, east, north, cities = REGIONS[region]
+        pts = grid_points(west, south, east, north, a.grid_km)
+        log(f"Discovery {region}: {len(pts)} grid points every {a.grid_km} km")
+        pts = ring_populations(pts, (west, south, east, north))
+        pts = pts[pts["pop_0_2km"] >= MIN_POP_2KM].copy()
+        if pts.empty:
+            log(f"  no point has ≥ {MIN_POP_2KM:,} residents within 2 km: skipped")
+            continue
+        pts["city"] = assign_city(pts, cities)
+        pts = pts.dropna(subset=["city"]).reset_index(drop=True)
+        log(f"  {len(pts)} points with ≥ {MIN_POP_2KM:,} residents within 2 km, inside {', '.join(cities)}")
+        if len(pts):
+            scored.append(score_grid(pts).assign(region=region))   # scores relative to the region's best point
+    s = pd.concat(scored, ignore_index=True)
+    grid_cols = ["region", "gi", "gj", "city", "lat", "lon", "pop_0_2km", "pop_2_4km", "pop_4_6km", "young_share_pct",
                  "demand_score", "recommendation", "base_score", "overlap_index", "nearest_venue",
                  "nearest_venue_min", "courts_used", "booked_share", "market_src", "reach_pop", "addressable_young"]
     grid = s[[c for c in grid_cols if c in s.columns]].copy()

@@ -127,6 +127,8 @@ def use_features(fs: list[str]) -> None:
     FEATURES = list(fs)
 RIVAL_PRIOR_SLOTS = 48        # shrink small rival samples toward their platform's pooled rate (slots / hours)
 RIVAL_WEIGHT = 0.5            # a rival row counts half a PlayAll row (noisier, Playo-only label)
+RIVAL_ALPHAS = np.logspace(-1, 3, 20)   # ridge penalties tried by the rivals-only model (leave-one-out)
+RAW = " [raw score]"          # out-of-fold key suffix: a model's uncalibrated score, used for its rank
 LAMBDAS = [0.3, 1, 3, 10, 30, 100]
 ANALOG_K = 4                  # Framework: "similarity-weighted closest 3–5 venues"
 SELF_M = 200
@@ -498,6 +500,27 @@ class RidgePooledPrior(RidgePooled):
     prior = True
 
 
+class RidgeRivalsOnly(RidgePlayAll):
+    """Learns the ranking from rival venues only (labels: within-platform rank scores). PlayAll venues
+    only set the % scale: a straight line from the score to utilisation, fitted on the training PlayAll
+    venues. So no PlayAll booking shapes the ranking, and the 32-fold rho is a clean holdout."""
+    name = "Ridge, rival venues only (PlayAll sets the % scale only)"
+    # Rank on the raw score: no PlayAll booking shapes it, and once deployed one % scale is fitted on all
+    # PlayAll venues, so the scale cannot reorder locations. Refitting the scale in every fold would add
+    # noise that only exists in the test (rho 0.37 vs 0.46 on 8 Dec 2026). Error and verdicts still use
+    # the per-fold % scale.
+    rank_by_score = True
+
+    def fit(self, pa_tr, riv, target):
+        from sklearn.linear_model import RidgeCV
+        X = riv[FEATURES].to_numpy(float)
+        self.mu, self.sd = _std(X)
+        r = RidgeCV(alphas=RIVAL_ALPHAS).fit((X - self.mu) / self.sd, rival_y(riv))   # efficient leave-one-out
+        self.b0, self.b, self.lam = float(r.intercept_), r.coef_.copy(), float(r.alpha_)
+        self.cal = _calibrate(self.score(pa_tr), pa_tr[target].to_numpy())
+        return self
+
+
 class RidgePlayAllPrior(RidgePlayAll):
     name = "Ridge, 31 PlayAll venues, shrunk toward the schema weights"
     prior = True
@@ -601,8 +624,9 @@ class EBM(Model):
         return out
 
 
-MODELS = [OverallMean, CityMean, Scorecard, Analogs, RidgePlayAll, RidgePlayAllPrior, RidgePooled, RidgePooledPrior]
-BENCH_MODELS = [RidgePooledPrior, RidgeInteract, LGBMShallow, EBM]
+MODELS = [OverallMean, CityMean, Scorecard, Analogs, RidgePlayAll, RidgePlayAllPrior, RidgePooled, RidgePooledPrior,
+          RidgeRivalsOnly]
+BENCH_MODELS = [RidgePooledPrior, RidgeInteract, LGBMShallow, EBM, RidgeRivalsOnly]
 CHALLENGERS = {RidgeInteract.name, LGBMShallow.name, EBM.name}
 BASELINES = {OverallMean.name, CityMean.name}
 
@@ -638,7 +662,10 @@ def cross_validate(pa: pd.DataFrame, riv: pd.DataFrame, target: str, by: str = "
         te = (groups == g).to_numpy()
         tr = pa[~te]
         for M in models:
-            oof[M.name][te] = M().fit(tr, riv, target).predict(pa[te])
+            m = M().fit(tr, riv, target)
+            oof[M.name][te] = m.predict(pa[te])
+            if getattr(M, "rank_by_score", False):
+                oof.setdefault(M.name + RAW, np.full(len(pa), np.nan))[te] = m.score(pa[te])
     return oof
 
 
@@ -669,7 +696,10 @@ def cv_grouped(pa: pd.DataFrame, riv: pd.DataFrame, target: str, models: list, p
             continue
         rv = riv if riv_groups is None else riv[~riv_groups.isin(held)]
         for M in models:
-            oof[M.name][te] = M().fit(pa[~te], rv, target).predict(pa[te])
+            m = M().fit(pa[~te], rv, target)
+            oof[M.name][te] = m.predict(pa[te])
+            if getattr(M, "rank_by_score", False):
+                oof.setdefault(M.name + RAW, np.full(len(pa), np.nan))[te] = m.score(pa[te])
     return oof
 
 
@@ -748,12 +778,15 @@ def evaluate(pa, oof: dict, target: str, folds: str, features: str = "", rivals:
     _, rc, bk = LABELS[target]
     rows = []
     for name, p in oof.items():
+        if name.endswith(RAW):
+            continue
         const = name == OverallMean.name          # one number for everyone: it cannot rank venues
-        lo, hi = (np.nan, np.nan) if const else boot_ci(p, y)
+        r = oof.get(name + RAW, p)                # rank on the raw score where the model ranks without PlayAll
+        lo, hi = (np.nan, np.nan) if const else boot_ci(r, y)
         rev = pa[rc].to_numpy() * p
         rows.append({"label": target, "features": features, "rivals": rivals, "n_venues": len(pa), "folds": folds,
                      "model": name,
-                     "rho_utilisation": np.nan if const else spearman(p, y),
+                     "rho_utilisation": np.nan if const else spearman(r, y),
                      "rho_ci90_low": lo, "rho_ci90_high": hi, "mae_util_pts": float(np.mean(np.abs(p - y)) * 100),
                      "rho_revenue": spearman(rev, pa[bk])})
     return pd.DataFrame(rows)
@@ -847,8 +880,11 @@ def export_options(pa: pd.DataFrame, cv: pd.DataFrame, oofs: dict, bm: pd.DataFr
 
 FEATURE_SETS = {"previous 8 location features": FEATURES_PREV,
                 "new: 10 location + host type + age": FEATURES_NEW}
-PREVIOUS_RUN = {"rho": 0.39, "mae": 13.6, "model": "Ridge, PlayAll + rivals, shrunk toward the schema weights",
-                "label": "forward 30 days", "date": "2026-12-04"}
+PREVIOUS_RUN = {"rho": 0.47, "mae": 9.8, "model": "Ridge, 31 PlayAll venues, shrunk toward the schema weights",
+                "label": "forward 30 days", "date": "2026-12-08"}
+# Production model, set by decision (8 Dec 2026): learn the ranking from rival venues only and test on every
+# PlayAll venue, since the goal is to predict venues the model has never seen. None = let choose() pick.
+PRODUCTION = (RidgeRivalsOnly.name, "new: 10 location + host type + age", "Playo + Hudle")
 
 
 def main() -> None:
@@ -865,7 +901,7 @@ def main() -> None:
     if (riv["source"] == "hudle").any():
         rival_sets["Playo + Hudle"] = ["playo", "hudle"]
     print("Rivals: " + ", ".join(f"{k} {int((riv['source'] == k).sum())}" for k in riv["source"].unique()))
-    pooled = [RidgePooled, RidgePooledPrior]       # the only models that use rival rows
+    pooled = [RidgePooled, RidgePooledPrior, RidgeRivalsOnly]   # the models that use rival rows
     cvs, oofs = [], {}
     for target in targets:
         pa = pa_all.dropna(subset=[target]).reset_index(drop=True)
@@ -880,7 +916,10 @@ def main() -> None:
                         oofs[(target, fs_name, rs_name)] = (pa, oof)
     cv = pd.concat(cvs, ignore_index=True)
     main_target = "util_hist" if has_hist else "utilisation"
-    chosen, chosen_fs, chosen_rs = choose(cv, main_target)
+    grid_pick = choose(cv, main_target)
+    fixed = bool(PRODUCTION) and ((cv["model"] == PRODUCTION[0]) & (cv["features"] == PRODUCTION[1])
+                                  & (cv["rivals"] == PRODUCTION[2]) & (cv["label"] == main_target)).any()
+    chosen, chosen_fs, chosen_rs = PRODUCTION if fixed else grid_pick
     PRED.mkdir(parents=True, exist_ok=True)
     stamp = f"{date.today():%Y-%m-%d}"
     cv.round(3).to_csv(PRED / f"demand_model_cv_{stamp}.csv", index=False)
@@ -915,7 +954,9 @@ def main() -> None:
               f"label {PREVIOUS_RUN['label']})")
         print(head.round(2).to_string(index=False))
     head.round(3).to_csv(PRED / f"demand_model_summary_{stamp}.csv", index=False)
-    print(f"\nProduction pick from the grid: {chosen} · {chosen_fs} · rivals {chosen_rs} · label {LABELS[main_target][0]}")
+    print(f"\nBest of the grid (choose()): {' · '.join(grid_pick)}")
+    print(f"Production model{' (set by PRODUCTION)' if fixed else ''}: {chosen} · {chosen_fs} · rivals {chosen_rs} · "
+          f"label {LABELS[main_target][0]}")
 
     # Benchmark: Ridge vs challengers, identical splits, scored on the PlayAll venues only
     pa = pa_all.dropna(subset=[main_target]).reset_index(drop=True)
@@ -927,6 +968,9 @@ def main() -> None:
     prod = {"lovo": float(c_main.loc[c_main["folds"] == FOLDS_MAIN, "rho_utilisation"].iat[0]),
             "city": float(c_main.loc[c_main["folds"] == "leave one city out", "rho_utilisation"].iat[0])}
     winner, dlog = bench_decision(tab, prod)
+    if winner and fixed:
+        dlog.append(f"{winner['model']} met the rule, but PRODUCTION fixes the model: logged, not adopted")
+        winner = None
     with pd.option_context("display.width", 260, "display.max_colwidth", 62):
         print(f"\nBenchmark · label = {LABELS[main_target][0]} · n = {len(pa)} PlayAll venues (all scores on these only) "
               f"· features: {len(FEATURES_BENCH)} (13 + exclusivity + metro + affluence)")
@@ -997,12 +1041,18 @@ def main() -> None:
                 "standing_share_of_booked", "booked_inr_month_3m", "utilisation_3m", "flag"]
         rr = rr.merge(h[keep], on="site_id", how="left")   # names differ slightly between scrapes; ids do not
         rr["rank_revenue_hist"] = rr["booked_inr_month_12m_steady"].rank(ascending=False, method="min")
-        actual, rate_col = "utilisation_12m_steady", "ratecard_inr_month_12m_steady"
+        actual, rate_col, booked_col = ("utilisation_12m_steady", "ratecard_inr_month_12m_steady",
+                                        "booked_inr_month_12m_steady")
     else:
-        actual, rate_col = "utilisation", "ratecard_inr_month"
+        actual, rate_col, booked_col = "utilisation", "ratecard_inr_month", "booked_inr_month"
     rr["expected_utilisation_oos"] = rr["site_id"].map(exp).round(3)
     rr["utilisation_vs_expected_pts"] = ((rr[actual] - rr["expected_utilisation_oos"]) * 100).round(1)
     rr["expected_booked_inr_month"] = (rr[rate_col] * rr["expected_utilisation_oos"]).round(0)
+    # Actual against predicted revenue: booked ₹ as a % of what the location predicts for this venue's
+    # courts, hours and rate card (100 = as predicted). Fair to small venues, unlike a ₹ gap.
+    rr["revenue_pct_of_expected"] = (rr[booked_col] / rr["expected_booked_inr_month"].where(lambda x: x > 0)
+                                     * 100).round(0)
+    rr["rank_vs_expected"] = rr["revenue_pct_of_expected"].rank(ascending=False, method="min")
     rr["verdict"] = np.select(
         [rr["court_hours_booked"] == 0, rr["expected_utilisation_oos"].isna(),
          rr["utilisation_vs_expected_pts"] >= VERDICT_PTS, rr["utilisation_vs_expected_pts"] <= -VERDICT_PTS],
@@ -1013,6 +1063,9 @@ def main() -> None:
 
     model_json = {
         "date": stamp, "chosen": chosen, "feature_set": chosen_fs, "rivals": chosen_rs,
+        "production_rule": ("set by PRODUCTION (decision 8 Dec 2026: rivals-only training, PlayAll as the test set)"
+                            if fixed else "choose()"),
+        "grid_pick": list(grid_pick),
         "rival_rows": {k: int((riv["source"] == k).sum()) for k in riv["source"].unique()},
         "label": LABELS[main_target][0],
         "previous_run": PREVIOUS_RUN,

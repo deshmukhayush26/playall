@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-11-28T08:13:56+00:00",
-  "rows": 162,
+  "generated_utc": "2026-12-08T11:28:53+00:00",
+  "rows": 182,
   "columns": [
     "loc_id",
     "rwi_car15",
@@ -28,21 +28,21 @@
   "composite": "national: 0.5\u00b7z(rwi) + 0.5\u00b7z(log residential m\u00b3 per resident), percentile; within city: property prices where the whole city has them, else the composite",
   "prices": "team Housing.com sale prices (candidate_sites.csv)",
   "validation": {
-    "n_locations_with_prices": 49,
+    "n_locations_with_prices": 56,
     "rwi_car15": {
-      "spearman_all": -0.28,
-      "spearman_within_city_mean": -0.31
+      "spearman_all": -0.29,
+      "spearman_within_city_mean": NaN
     },
     "res_m3_per_cap_car15": {
-      "spearman_all": -0.32,
-      "spearman_within_city_mean": -0.49
+      "spearman_all": -0.29,
+      "spearman_within_city_mean": NaN
     },
     "affluence_index_car15": {
-      "spearman_all": -0.32,
-      "spearman_within_city_mean": -0.36
+      "spearman_all": -0.31,
+      "spearman_within_city_mean": NaN
     },
     "property_price_z": {
-      "spearman_all": 0.57,
+      "spearman_all": 0.62,
       "spearman_within_city_mean": NaN
     }
   }

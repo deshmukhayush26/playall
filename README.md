@@ -61,12 +61,18 @@ Pick one at the top of the sidebar.
    stable each rank is, and how well the ranking matched reality.
 2. **New locations: where to invest.** The neighbourhood catchment model described below. Its
    populations come from WorldPop by default (a sidebar switch returns to the hand estimates).
-   The *Discovery zones (grid)* tab scores a point every 2 km across NCR and picks up to 5
-   opportunity zones per city (`python -m pipelines discovery`).
+   The *Discovery zones (grid)* tab scores a point every 2 km across the 10 cities with a PlayAll
+   venue (NCR's six, Chennai, Coimbatore, Jaipur, Raipur) and picks up to 5 opportunity zones per
+   city (`python -m pipelines discovery`; `--region ncr` runs one region). No LLM: WorldPop, OSM
+   reverse geocoding and the section ② score, so the same inputs always give the same zones.
 3. **Location lookup: stats for any point.** Click the map and press *Get statistics* to get the
    point's drive-time areas, residents, young people, households, affluence, competitors, nearest
-   PlayAll venues, and a predicted score. It needs the data pipelines run once
-   (`.venv\Scripts\python.exe -m pipelines all`; see [PIPELINES.md](PIPELINES.md)).
+   PlayAll venues, and a predicted score. Rasters come from the **lookup pack** (`data/lookup_pack/`,
+   43 MB, committed): the WorldPop, GHSL and Meta wealth rasters cut to padded boxes around every
+   city we cover, on the original pixel grid, so the numbers match the full 1.4 GB rasters exactly.
+   That is what makes the lookup work on the hosted dashboard. Outside those cities it needs the full
+   rasters on the machine (`python -m pipelines population` and `affluence`). Rebuild the pack after
+   adding cities: `python -m pipelines lookup_pack`.
 
 ## Revenue and the demand model
 
@@ -83,6 +89,10 @@ Run in this order after a new slot scrape (`playall_scraper.py`):
 .\.venv\Scripts\python.exe audit_hudle_overlap.py     # Hudle vs playall.in bookings at the shared venues
 .\.venv\Scripts\python.exe demand_model.py            # CV grid, Ridge vs LightGBM / EBM benchmark (~40 min), predictions
 ```
+
+After `python -m pipelines discovery` adds zones, give them features before the model scores them:
+`locations → drive_time → population → competitors → affluence → rivals → pois → metro → demand_model.py`
+(each is `python -m pipelines <name>`; API answers are cached, so only the new zones call out).
 
 - `revenue.py` → `data/features/venue_performance.csv`: per venue, available and booked court-hours,
   utilisation (all bookings, one-off, standing weekly blocks, peak, weekend), rate-card ₹, booked ₹,
@@ -117,7 +127,7 @@ Run in this order after a new slot scrape (`playall_scraper.py`):
   with schema-derived weights (importance tier × confidence ÷ 5) and fitted alternatives compared by
   32-fold cross-validation (each venue predicted by a model that never saw it) and leave-one-city-out.
   Outputs: `data/pilot/predictions/demand_model_cv_<date>.csv`, `revenue_ranking_<date>.csv`,
-  `demand_model.json`, and `data/features/demand_prediction.csv` (all 162 locations, with a caution
+  `demand_model.json`, and `data/features/demand_prediction.csv` (all 182 locations, with a caution
   flag for cities that have no PlayAll venue).
 - **Benchmark** (`demand_benchmark_<date>.csv`): the production Ridge against Ridge + two interactions
   (affluence × metro, population × rival density), a shallow LightGBM and an Explainable Boosting
@@ -127,6 +137,15 @@ Run in this order after a new slot scrape (`playall_scraper.py`):
   Scores are always on the 32 PlayAll venues. A challenger replaces production only if it beats both
   its setup's Ridge and the production pick on 32-fold *and* leave-one-city-out rank correlation.
   Extra packages: `pip install -r requirements-pipelines.txt` (scikit-learn, lightgbm, interpret).
+- **Production model (decision, 8 Dec 2026): rivals-only Ridge.** It learns the ranking from the 764
+  rival venues only (13 features, labels = rank within each platform) and uses the PlayAll venues only to
+  set the % scale, so all 32 PlayAll venues are a clean test set. `PRODUCTION` in `demand_model.py` pins
+  it; `choose()`'s pick and any benchmark winner are logged, not adopted. Its rank correlation is
+  scored on the raw score (one % scale is fitted once in use, so the scale cannot reorder venues);
+  error and verdicts use a % scale refitted in every fold.
+- **Actual vs predicted revenue:** `revenue_ranking_<date>.csv` has `expected_booked_inr_month` (rate
+  card × expected utilisation), `revenue_pct_of_expected` (booked ₹ ÷ expected ₹ × 100) and
+  `rank_vs_expected`. The % suits small venues, which a ₹ gap would always rank as small.
 - **Model selector in the dashboard:** `demand_model_options.csv` (each candidate's out-of-fold expected
   utilisation per venue) and `demand_model_options_meta.csv` (its scores). In *Existing PlayAll venues*,
   ranked by revenue, the sidebar's "Demand model" box switches the Expected / vs expected / Verdict
