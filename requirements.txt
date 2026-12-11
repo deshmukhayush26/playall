@@ -3,3 +3,8 @@ folium>=0.17
 streamlit-folium>=0.22
 pandas>=2.1
 numpy>=1.26
+# Location lookup (reads data/lookup_pack/ and calls the free Valhalla server)
+requests>=2.31
+shapely>=2.0
+pyproj>=3.6
+rasterio>=1.4

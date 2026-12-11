@@ -199,6 +199,9 @@ CITY_META = {
     "Noida":          ("Uttar Pradesh",  "Tier 1"),
     "Greater Noida":  ("Uttar Pradesh",  "Tier 1"),
     "Ghaziabad":      ("Uttar Pradesh",  "Tier 1"),
+    # ── Other cities with a PlayAll venue ───────────────────────────────────
+    "Chennai":        ("Tamil Nadu",     "Tier 1"),
+    "Raipur":         ("Chhattisgarh",   "Tier 2"),
     # ── Non-pilot: Tier 2 (7th CPC HRA Y-class) ─────────────────────────────
     "Indore":         ("Madhya Pradesh", "Tier 2"),
     "Jaipur":         ("Rajasthan",      "Tier 2"),
@@ -3019,17 +3022,43 @@ def _lookup_ready() -> str | None:
         return ("Run the pipelines once first: `.venv\\Scripts\\python.exe -m pipelines all` "
                 f"(missing {', '.join(missing)}).")
     try:
+        import pyproj  # noqa: F401
         import rasterio  # noqa: F401
         import shapely  # noqa: F401
     except ImportError:
-        return "Install the pipeline packages: `pip install -r requirements-pipelines.txt`."
+        return "Install the packages in requirements.txt: `pip install -r requirements.txt`."
+    from pipelines.lookup import _full_rasters_present
+    from pipelines.lookup_pack import INDEX
+    if not INDEX.exists() and not _full_rasters_present():
+        return ("The lookup pack (data/lookup_pack/) is missing. Build it once with "
+                "`python -m pipelines lookup_pack` and commit the folder.")
     return None
 
 
+class _NotCached(Exception):
+    """Carries a lookup result that must not be cached (st.cache_data never caches an exception)."""
+
+    def __init__(self, result: dict):
+        super().__init__("partial lookup")
+        self.result = result
+
+
 @st.cache_data(show_spinner=False)
-def run_lookup(lat: float, lon: float, name: str, city: str | None) -> dict:
+def _run_lookup_cached(lat: float, lon: float, name: str, city: str | None) -> dict:
     from pipelines.lookup import lookup
-    return lookup(lat, lon, name, city)
+    r = lookup(lat, lon, name, city)
+    if r.get("errors") or r.get("approx"):
+        raise _NotCached(r)
+    return r
+
+
+def run_lookup(lat: float, lon: float, name: str, city: str | None) -> dict:
+    """Complete results are cached; partial or approximate ones (routing server busy) are not, so
+    pressing Get statistics again retries the server instead of replaying the failure."""
+    try:
+        return _run_lookup_cached(lat, lon, name, city)
+    except _NotCached as e:
+        return e.result
 
 
 @st.cache_data(show_spinner=False)
@@ -3043,7 +3072,7 @@ def score_point(lat: float, lon: float, name: str, city: str, mkt_sig: float) ->
     ref = base[base["city"] == city]
     if ref.empty:
         ref = base
-    rings = ring_stats(_sources()[0].pop, lat, lon)
+    rings = ring_stats(_sources(lat, lon)[0].pop, lat, lon)
     state, tier = CITY_META.get(city, ("Unknown", "Tier 2"))
     row = {"hub_id": f"{city} · {name}", "city": city, "state": state, "tier": tier, "hub_name": name,
            "lat": lat, "lon": lon, **rings,
@@ -3081,7 +3110,8 @@ def _save_candidate(name: str, city: str, lat: float, lon: float) -> None:
 def render_lookup_section() -> None:
     st.title("Location lookup: statistics for any point")
     st.caption("Click the map or type coordinates, then **Get statistics**. Drive-time areas come from the free "
-               "Valhalla server; population, affluence and competitors come from the pipeline files on this machine.")
+               "Valhalla server. Population (WorldPop 2026) and affluence (Meta wealth index, GHSL building "
+               "volume) come from the lookup pack, cut to the cities we cover; competitors from the pipeline files.")
     problem = _lookup_ready()
     if problem:
         st.error(problem)
@@ -3117,10 +3147,19 @@ def render_lookup_section() -> None:
         st.info("Pick a point, then press **Get statistics**. The first lookup takes about 15 seconds while the "
                 "population and affluence files load; later ones take a few seconds.")
         return
+    from pipelines.lookup import OutsideCoverage
     with st.spinner("Computing drive-time areas, population, affluence and competitors…"):
-        r = run_lookup(*q)
+        try:
+            r = run_lookup(*q)
+        except OutsideCoverage as e:
+            st.warning(str(e))
+            return
     if r.get("errors"):
         st.warning("Some parts failed: " + "; ".join(r["errors"]))
+    if r.get("approx"):
+        st.info("**Approximate:** the free routing server did not answer, so "
+                + "; ".join(r["approx"]) + ". Population and rival counts below use those areas. "
+                "Press **Get statistics** again in a minute for exact drive-time areas.")
     lat, lon, name, _ = q
     city = r["city"]
 

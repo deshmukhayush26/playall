@@ -24,6 +24,7 @@ PIPELINES = {
     "rivals": "pipelines.rivals",
     "pois": "pipelines.pois",
     "metro": "pipelines.metro",
+    "lookup_pack": "pipelines.lookup_pack",
 }
 ALL = ["locations", "drive_time", "population", "competitors", "affluence", "neighbourhoods"]
 

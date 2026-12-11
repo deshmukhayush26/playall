@@ -2,9 +2,10 @@
 
     python -m pipelines lookup --lat 28.5355 --lon 77.3910 [--name "Sector 18"] [--city Noida]
 
-Calls the free Valhalla server for the drive-time areas and the drive time to PlayAll venues,
-and reads everything else from local files (WorldPop and affluence rasters, the competitor table).
-Needs the downloads from `python -m pipelines population` and `affluence` (about 1.3 GB, once).
+Calls the free Valhalla server for the drive-time areas and the drive time to PlayAll venues (if it
+refuses or times out, typical-size circles and a distance-based drive time stand in, flagged in
+"approx"), and reads everything else from local files: the lookup pack (data/lookup_pack/, the cities
+we cover) or, anywhere else, the full downloads from `python -m pipelines population` and `affluence`.
 """
 
 from __future__ import annotations
@@ -16,23 +17,77 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
-from .common import FEATURES, haversine_km, log, read_feature
+from .common import FEATURES, RAW, haversine_km, log, read_feature
 from . import affluence as af
+from . import lookup_pack as lp
 from . import competitors as cp
 from . import drive_time as dt
 from . import population as pop
 
 LOOKUP_POLYGONS = [("car", 5), ("car", 10), ("car", 15), ("walk", 15)]
 
+# Fallbacks for when the public Valhalla server refuses or times out (it rate-limits shared cloud IPs,
+# which is what the hosted dashboard runs on). Both are fitted on our own Valhalla results:
+# - radius of a circle with the median area of the 182 measured drive-time areas (drive_time.csv);
+# - drive minutes ≈ a × straight-line km + b over 1,854 measured venue pairs (drive_matrix.csv:
+#   mean miss 7.9 min, rank correlation 0.90).
+FALLBACK_RADIUS_KM = {("car", 5): 0.53, ("car", 10): 1.33, ("car", 15): 2.31, ("walk", 15): 0.85}
+FALLBACK_MIN_PER_KM, FALLBACK_MIN_BASE = 2.88, 17.4
 
-@lru_cache(maxsize=1)
-def _sources():
-    """Open rasters and tables once per process (the dashboard keeps the process alive)."""
-    A = af.Affluence(af.fetch(), pop.fetch())
+
+def _circle(lat: float, lon: float, radius_km: float):
+    """A true circle on the ground (buffered in the local UTM zone), returned in lon/lat."""
+    from pyproj import Transformer
+    from shapely.geometry import Point
+    from shapely.ops import transform
+
+    from .common import utm_epsg
+
+    epsg = utm_epsg(lon, lat)
+    fwd = Transformer.from_crs(4326, epsg, always_xy=True)
+    back = Transformer.from_crs(epsg, 4326, always_xy=True)
+    x, y = fwd.transform(lon, lat)
+    return transform(back.transform, Point(x, y).buffer(radius_km * 1000, 64))
+
+
+class OutsideCoverage(Exception):
+    """The point is outside the lookup pack and the full rasters are not on this machine."""
+
+
+def _full_rasters_present() -> bool:
+    """The full downloads in data/raw/ (checked without touching the network)."""
+    d = RAW / "worldpop"
+    return (d / pop.POP_100M.rsplit("/", 1)[1]).exists() and (RAW / "affluence").exists() and \
+        any((RAW / "affluence").glob("*.zip"))
+
+
+@lru_cache(maxsize=6)
+def _open(region: str | None):
+    """Rasters and tables for one pack region (None = the full rasters), opened once per process."""
+    if region is None:
+        A = af.Affluence(af.fetch(), pop.fetch())
+    else:
+        r = next(b for b in json.loads(lp.INDEX.read_text(encoding="utf-8"))["regions"] if b["name"] == region)
+        paths = {k: lp.PACK / region / f for k, f in r["files"].items()}
+        wp = {k: v for k, v in paths.items() if k not in ("rwi", "ghsl_total", "ghsl_nres")}
+        A = af.Affluence({k: paths[k] for k in ("rwi", "ghsl_total", "ghsl_nres")}, wp)
     comp = pd.read_csv(FEATURES / "competitors.csv") if (FEATURES / "competitors.csv").exists() else pd.DataFrame()
     aff = pd.read_csv(FEATURES / "affluence.csv") if (FEATURES / "affluence.csv").exists() else pd.DataFrame()
     locs = read_feature("locations")
     return A, comp, aff, locs
+
+
+def _sources(lat: float, lon: float):
+    """The lookup pack's cut-outs when the point is inside a covered city (same numbers, works on the
+    hosted dashboard); else the full rasters if this machine has them; else OutsideCoverage."""
+    region = lp.region_for(lat, lon)
+    if region is not None:
+        return _open(region["name"])
+    if _full_rasters_present():
+        return _open(None)
+    raise OutsideCoverage("This point is outside the cities the hosted lookup covers ("
+                          + ", ".join(lp.covered_cities()) + "). Run the dashboard locally with the full "
+                          "rasters (`python -m pipelines population` and `affluence`) to look up anywhere in India.")
 
 
 def lookup(lat: float, lon: float, name: str = "Custom point", city: str | None = None) -> dict:
@@ -41,28 +96,37 @@ def lookup(lat: float, lon: float, name: str = "Custom point", city: str | None 
 
     from .common import area_km2
 
-    A, comp, aff, locs = _sources()
+    A, comp, aff, locs = _sources(lat, lon)
     R = A.pop
     venues = locs[locs["kind"] == "existing"]
     if city is None:
         d = haversine_km(lat, lon, locs["lat"].to_numpy(), locs["lon"].to_numpy())
         city = locs["city"].iat[int(np.argmin(d))] if d.min() < 40 else "Unknown"
-    out = {"name": name, "city": city, "lat": lat, "lon": lon, "errors": []}
+    out = {"name": name, "city": city, "lat": lat, "lon": lon, "errors": [], "approx": []}
 
-    # 1. Drive-time areas (Valhalla, free-flow)
+    # 1. Drive-time areas (Valhalla, free-flow); circles of the typical area if the server fails
     polys, feats = {}, []
+    unreachable = False     # after a network failure, skip the server for the rest of this lookup
     for prof in ("car", "walk"):
         costing, minutes = dt.PROFILES[prof]
-        res = dt._isochrone(lat, lon, costing, minutes, dt.SNAP_MIN_ROAD_CLASS, False)
-        if "_error" in res:
-            out["errors"].append(f"isochrone {prof}: {res['_error']}")
-            continue
+        res = ({"_error": "network"} if unreachable else
+               dt._isochrone(lat, lon, costing, minutes, dt.SNAP_MIN_ROAD_CLASS, False, quick=True))
+        unreachable = unreachable or res.get("_error") == "network"
+        if "_error" in res or not res.get("features"):
+            why = res.get("_error", "no area returned")
+            out["approx"].append(f"{prof} areas are circles of the typical size (routing server: {why})")
+            res = {"features": [{"geometry": mapping(_circle(lat, lon, FALLBACK_RADIUS_KM[(prof, m)])),
+                                 "properties": {"contour": m}} for m in minutes]}
+            approx = True
+        else:
+            approx = False
         for f in res["features"]:
             g = make_valid(shape(f["geometry"]))
             m = int(f["properties"]["contour"])
             polys[(prof, m)] = g
             feats.append({"type": "Feature", "geometry": mapping(g),
-                          "properties": {"profile": prof, "minutes": m, "area_km2": round(area_km2(g), 2)}})
+                          "properties": {"profile": prof, "minutes": m, "area_km2": round(area_km2(g), 2),
+                                         "approximate": approx}})
     out["isochrones"] = {"type": "FeatureCollection", "features": feats}
 
     # 2. Population, ages, households
@@ -120,17 +184,20 @@ def lookup(lat: float, lon: float, name: str = "Custom point", city: str | None 
     near = venues[d <= dt.MATRIX_RADIUS_KM].copy()
     if len(near):
         near = near.iloc[np.argsort(d[d <= dt.MATRIX_RADIUS_KM])[:dt.MATRIX_MAX_PAIRS]]
-        res = dt._matrix(pd.DataFrame({"lat": [lat], "lon": [lon]}), near, False)
-        if "_error" in res:
-            out["errors"].append(f"matrix: {res['_error']}")
+        res = ({"_error": "network"} if unreachable else
+               dt._matrix(pd.DataFrame({"lat": [lat], "lon": [lon]}), near, False, quick=True))
+        if "_error" in res or not res.get("sources_to_targets"):
+            out["approx"].append(f"drive times to PlayAll venues are estimated from distance "
+                                 f"(routing server: {res.get('_error', 'no answer')})")
+            mins = FALLBACK_MIN_PER_KM * np.sort(d[d <= dt.MATRIX_RADIUS_KM])[:len(near)] + FALLBACK_MIN_BASE
         else:
             mins = [c["time"] / 60 if c.get("time") is not None else np.nan for c in res["sources_to_targets"][0]]
-            near["drive_min"] = np.round(mins, 1)
-            near = near.sort_values("drive_min")
-            out["playall_nearby"] = near[["loc_id", "name", "city", "drive_min"]]
-            out["nearest_playall"] = near["name"].iat[0]
-            out["nearest_playall_min"] = float(near["drive_min"].iat[0])
-            out["playall_within_15min"] = int((near["drive_min"] <= 15).sum())
+        near["drive_min"] = np.round(mins, 1)
+        near = near.sort_values("drive_min")
+        out["playall_nearby"] = near[["loc_id", "name", "city", "drive_min"]]
+        out["nearest_playall"] = near["name"].iat[0]
+        out["nearest_playall_min"] = float(near["drive_min"].iat[0])
+        out["playall_within_15min"] = int((near["drive_min"] <= 15).sum())
     out.setdefault("playall_nearby", pd.DataFrame())
     return out
 

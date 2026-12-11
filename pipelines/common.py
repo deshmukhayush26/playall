@@ -35,14 +35,14 @@ def slug(s: str) -> str:
 
 # ── HTTP ────────────────────────────────────────────────────────────────────
 
-def session():
+def session(total: int = 4, backoff: float = 2.0):
     import requests
     from requests.adapters import HTTPAdapter
     from urllib3.util.retry import Retry
 
     s = requests.Session()
     s.headers["User-Agent"] = USER_AGENT
-    retry = Retry(total=4, backoff_factor=2.0, status_forcelist=(429, 500, 502, 503, 504),
+    retry = Retry(total=total, backoff_factor=backoff, status_forcelist=(429, 500, 502, 503, 504),
                   allowed_methods=("GET", "POST"))
     s.mount("https://", HTTPAdapter(max_retries=retry))
     s.mount("http://", HTTPAdapter(max_retries=retry))
@@ -50,6 +50,8 @@ def session():
 
 
 _SESSION = None
+_QUICK_SESSION = None   # one retry, short timeout: for interactive use (the dashboard's lookup)
+QUICK_TIMEOUT_S = 20
 
 
 def _throttle(host: str) -> None:
@@ -77,20 +79,26 @@ def env(name: str) -> str | None:
 
 def cached_request(namespace: str, method: str, url: str, *, payload: dict | None = None,
                    params: dict | None = None, form: dict | None = None, refresh: bool = False,
-                   timeout: float = 120, headers: dict | None = None) -> dict:
+                   timeout: float = 120, headers: dict | None = None, quick: bool = False) -> dict:
     """JSON request with a disk cache keyed by (method, url, payload, params).
 
     Errors are returned as {"_error": status, "_body": text} and cached too, so a bad
-    location does not hammer the server on every re-run (use refresh=True to retry)."""
-    global _SESSION
+    location does not hammer the server on every re-run (use refresh=True to retry).
+    quick=True gives up fast (one retry, 20 s timeout), for a person waiting on the dashboard."""
+    global _SESSION, _QUICK_SESSION
     key = json.dumps({"m": method, "u": url, "p": payload, "q": params, "f": form}, sort_keys=True)
     path = CACHE / namespace / (hashlib.sha1(key.encode()).hexdigest() + ".json")
     if path.exists() and not refresh:
         return json.loads(path.read_text(encoding="utf-8"))
-    _SESSION = _SESSION or session()
+    if quick:
+        _QUICK_SESSION = _QUICK_SESSION or session(total=1, backoff=1.0)
+        sess, timeout = _QUICK_SESSION, (5, min(timeout, QUICK_TIMEOUT_S))   # (connect, read) seconds
+    else:
+        _SESSION = _SESSION or session()
+        sess = _SESSION
     _throttle(url.split("/")[2])
     try:
-        r = _SESSION.request(method, url, json=payload, params=params, data=form, timeout=timeout,
+        r = sess.request(method, url, json=payload, params=params, data=form, timeout=timeout,
                              headers=headers)   # headers (e.g. API keys) are not part of the cache key
     except Exception as e:  # noqa: BLE001 — network errors are returned, not cached
         return {"_error": "network", "_body": str(e)[:300]}
