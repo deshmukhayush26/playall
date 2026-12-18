@@ -29,9 +29,28 @@ INDEX = PACK / "index.json"
 PAD_DEG = 0.30          # ≈ 30 km around a city's outermost location: more than a 15-min drive plus 6 km rings
 RWI_PAD_DEG = 0.10      # wealth-index points just outside the box still inform cells at its edge
 
+# Major Indian Tier-1 & Tier-2 expansion cities (centre lat, lon) added to the hosted lookup pack
+EXTRA_CITIES: dict[str, tuple[float, float]] = {
+    "Mumbai": (19.0760, 72.8777),
+    "Bengaluru": (12.9716, 77.5946),
+    "Hyderabad": (17.3850, 78.4867),
+    "Pune": (18.5204, 73.8567),
+    "Kolkata": (22.5726, 88.3639),
+    "Ahmedabad": (23.0225, 72.5714),
+    "Vadodara": (22.3072, 73.1812),
+    "Bhopal": (23.2599, 77.4126),
+    "Patna": (25.5941, 85.1376),
+    "Thiruvananthapuram": (8.5241, 76.9366),
+    "Ludhiana": (30.9010, 75.8573),
+    "Amritsar": (31.6340, 74.8723),
+    "Kanpur": (26.4499, 80.3319),
+    "Agra": (27.1767, 78.0081),
+    "Varanasi": (25.3176, 82.9739),
+}
+
 
 def _boxes() -> list[dict]:
-    """One padded box per city (its locations and any discovery region), merged where boxes overlap."""
+    """One padded box per city (its locations, discovery regions, and EXTRA_CITIES), merged where overlapping."""
     from .discovery import REGIONS
     locs = read_feature("locations")
     boxes = []
@@ -40,6 +59,8 @@ def _boxes() -> list[dict]:
                                                  g["lon"].max() + PAD_DEG, g["lat"].max() + PAD_DEG]})
     for w, s, e, n, cities in REGIONS.values():
         boxes.append({"cities": set(cities), "bbox": [w - PAD_DEG, s - PAD_DEG, e + PAD_DEG, n + PAD_DEG]})
+    for city, (lat, lon) in EXTRA_CITIES.items():
+        boxes.append({"cities": {city}, "bbox": [lon - PAD_DEG, lat - PAD_DEG, lon + PAD_DEG, lat + PAD_DEG]})
     merged = True
     while merged:                      # merge until no two boxes overlap
         merged = False

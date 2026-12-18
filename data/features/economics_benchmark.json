@@ -1,0 +1,219 @@
+{
+  "generated_date": "2026-12-18",
+  "zero_forward_playall_used": true,
+  "assumptions": {
+    "sqft_per_surface": 2200.0,
+    "fixed_opex_inr_mo": 75000.0,
+    "school_rent_factor": 0.35,
+    "affluence_metric": "Meta RWI (rwi_car15) * 100 \u2014 0% missing across 542 Hudle + 33 PlayAll venues"
+  },
+  "hudle_542_cv_benchmark": {
+    "n_hudle_all": 542,
+    "n_hudle_active": 285,
+    "n_playo": 222,
+    "methods": [
+      {
+        "id": "current_demand",
+        "name": "Current: RidgeRivalsOnly (14 features)",
+        "oos_rho_all": 0.435,
+        "p_value_all": 2.1070423213479996e-26,
+        "oos_rho_active": 0.472,
+        "p_value_active": 3.511214062768678e-17,
+        "hudle_only_train_rho_all": 0.461,
+        "hudle_only_train_p_all": 7.327827402016948e-30,
+        "hudle_only_train_rho_active": 0.441,
+        "role": "Predicts location demand / slot occupancy from catchment + rival supply"
+      },
+      {
+        "id": "teammate_affluence_rent",
+        "name": "Keshav's Method: Affluence / Cost Ratio (vs. Noida 73)",
+        "oos_rho_all": 0.212,
+        "p_value_all": 6.22422584717943e-07,
+        "oos_rho_active": 0.185,
+        "p_value_active": 0.0016728181522361041,
+        "market_rent_only_rho_all": -0.045,
+        "market_rent_only_rho_active": -0.058,
+        "role": "Measures pricing-power vs. site cost; captures unit-economics angle but needs catchment & competition controls"
+      },
+      {
+        "id": "improved_breakeven_demand",
+        "name": "Combined Build: Break-Even Occupancy + Rivals Demand (building on Keshav's insight)",
+        "demand_oos_rho_all": 0.435,
+        "demand_oos_rho_active": 0.472,
+        "breakeven_only_rho_all": -0.161,
+        "breakeven_only_rho_active": -0.325,
+        "oos_rho_all": -0.046,
+        "p_value_all": 0.2822745228261895,
+        "oos_rho_active": -0.199,
+        "p_value_active": 0.0007492196814645392,
+        "role": "Separates Layer 1 (Demand rho) from Layer 2 (Exact Break-Even % safety margin)"
+      }
+    ]
+  },
+  "sport_cv_benchmark": [
+    {
+      "sport_key": "badminton",
+      "label": "Badminton",
+      "n_hudle": 159,
+      "n_playo": 82,
+      "n_hudle_active": 107,
+      "oos_rho_all": 0.442,
+      "p_value_all": 5.298082665771287e-09,
+      "oos_rho_active": 0.508,
+      "mae_pts": 15.9
+    },
+    {
+      "sport_key": "turf",
+      "label": "Turfs (Box Cricket / Futsal)",
+      "n_hudle": 294,
+      "n_playo": 96,
+      "n_hudle_active": 155,
+      "oos_rho_all": 0.513,
+      "p_value_all": 3.9323304004001695e-21,
+      "oos_rho_active": 0.506,
+      "mae_pts": 7.2
+    },
+    {
+      "sport_key": "pickleball",
+      "label": "Pickleball",
+      "n_hudle": 219,
+      "n_playo": 61,
+      "n_hudle_active": 114,
+      "oos_rho_all": 0.411,
+      "p_value_all": 2.4399320914485663e-10,
+      "oos_rho_active": 0.421,
+      "mae_pts": 6.7
+    }
+  ],
+  "playall_noida73_check": {
+    "loc_id": "S30",
+    "venue": "PlayAll Noida 73",
+    "active_surfaces": 9,
+    "actual_365d_util_pct": 40.8,
+    "sport_actuals_pct": {
+      "overall_365d": 40.8,
+      "badminton_365d": 70.2,
+      "box_cricket_365d": 44.3,
+      "pickleball_242d": 9.4
+    },
+    "method_1_demand_pctile": 62.0,
+    "method_1_rank_of_32": 22,
+    "method_1_hudle_active_exp_pct": 20.0,
+    "method_2_rwi_car15": 1.072,
+    "method_2_rent_sqft": 65.0,
+    "method_2_affluence_rent_ratio": 1.649,
+    "method_2_vs_noida73": 1.0,
+    "method_2_rank_of_33": 29,
+    "method_3_est_monthly_cost_inr": 1362000.0,
+    "method_3_fullday_ratecard_inr_mo": 2946065.0,
+    "method_3_breakeven_util_pct": 46.2,
+    "method_3_actual_minus_breakeven_pts": -5.4,
+    "method_3_margin_vs_hudle_floor_pts": -26.3,
+    "method_3_rank_of_32": 28
+  },
+  "playall_rank_correlations": {
+    "n_registry_venues": 32,
+    "rho_current_vs_teammate_eff": 0.264,
+    "rho_current_vs_teammate_mkt": -0.395,
+    "rho_current_vs_improved_margin": 0.739,
+    "rho_teammate_vs_improved_margin": 0.458
+  },
+  "top5_by_method": {
+    "current_demand": [
+      {
+        "venue": "PlayAll SVIS Dwarka",
+        "city": "Delhi",
+        "demand_pctile": 97.0
+      },
+      {
+        "venue": "PlayAll MGR Mogappair East",
+        "city": "Chennai",
+        "demand_pctile": 97.0
+      },
+      {
+        "venue": "PlayAll Hindusthan College Coimbatore",
+        "city": "Coimbatore",
+        "demand_pctile": 96.0
+      },
+      {
+        "venue": "PlayAll AHS Rohini",
+        "city": "Delhi",
+        "demand_pctile": 96.0
+      },
+      {
+        "venue": "PlayAll JIS Pitampura",
+        "city": "Delhi",
+        "demand_pctile": 95.0
+      }
+    ],
+    "teammate_affluence_rent": [
+      {
+        "venue": "PlayAll Hindusthan College Coimbatore",
+        "city": "Coimbatore",
+        "host_type": "college",
+        "affluence_rent_vs_noida73": 5.6
+      },
+      {
+        "venue": "PlayAll JKG Vijay Nagar Ghaziabad",
+        "city": "Ghaziabad",
+        "host_type": "school",
+        "affluence_rent_vs_noida73": 4.77
+      },
+      {
+        "venue": "PlayAll Faridabad 82",
+        "city": "Faridabad",
+        "host_type": "school",
+        "affluence_rent_vs_noida73": 4.2
+      },
+      {
+        "venue": "PlayAll Modern School Greater Noida",
+        "city": "Greater Noida",
+        "host_type": "school",
+        "affluence_rent_vs_noida73": 4.05
+      },
+      {
+        "venue": "PlayAll SWS Greater Noida",
+        "city": "Greater Noida",
+        "host_type": "school",
+        "affluence_rent_vs_noida73": 3.79
+      }
+    ],
+    "improved_breakeven": [
+      {
+        "venue": "PlayAll Hindusthan College Coimbatore",
+        "city": "Coimbatore",
+        "host_type": "college",
+        "breakeven_util_pct": 23.4,
+        "viability_margin_pts": 6.6
+      },
+      {
+        "venue": "PlayAll JIS Pitampura",
+        "city": "Delhi",
+        "host_type": "school",
+        "breakeven_util_pct": 22.8,
+        "viability_margin_pts": 6.6
+      },
+      {
+        "venue": "PlayAll NGF Alaknanda",
+        "city": "Delhi",
+        "host_type": "school",
+        "breakeven_util_pct": 21.1,
+        "viability_margin_pts": 6.1
+      },
+      {
+        "venue": "PlayAll Noida 105",
+        "city": "Noida",
+        "host_type": "school",
+        "breakeven_util_pct": 21.1,
+        "viability_margin_pts": 6.0
+      },
+      {
+        "venue": "PlayAll KPS Alaknanda",
+        "city": "Delhi",
+        "host_type": "school",
+        "breakeven_util_pct": 23.4,
+        "viability_margin_pts": 5.9
+      }
+    ]
+  }
+}

@@ -1,10 +1,13 @@
 {
-  "generated_utc": "2026-12-04T07:22:19+00:00",
+  "generated_utc": "2026-12-16T12:47:18+00:00",
   "source": "price_points_all.csv",
   "rows": 33,
   "window": "2026-12-03 to 2027-01-01",
   "price_unit": "price of the slot (30-min or 60-min)",
-  "shared_grounds": "one physical court-slot counted once; raw sum in booked_inr_raw",
+  "surface_deduplication": "pattern-aware cross-sport deduplication (API shared_ground flag OR >=98% booked agreement & >=85% one-off Jaccard; guarded against merging same major sport; 9v9 composite turfs excluded). Audit log: surface_dedup_audit.csv",
+  "prime_window": "Mon-Sat 6:00 PM - 12:00 AM + Sunday All Day (primary metric across all venues)",
+  "block_removal": "3-tier non-customer block removal: (1) dead surfaces >= 90% booked; (2) multi-sport venue-wide simultaneous blocks (>=3 active surfaces, >=2 sports, standing or >=6 contiguous 30-min slots); (3) school & college weekday 05:00-15:59 standing blocks (used in full-day cleaned comparison). Primary metrics use the prime window excluding dead/closure blocks.",
+  "revenue_series": "booked_inr_month / booked_inr_ceiling_month (prime-window cleaned ceiling), booked_inr_floor_month (prime-window one-off at cheapest listing price), booked_inr_per_surface_month (prime ceiling / active surfaces), fullday_booked_inr_month (full-day cleaned ceiling), booked_inr_raw_month (uncleaned raw sum), days_1_3_oneoff_runrate_month (prime Days 1-3 one-off scaled to 30d).",
   "standing_block": "booked on every same weekday in the window (>= 4 occurrences)",
   "day1": "partly elapsed at scrape time; kept (flag day1_partial in the slot table)"
 }

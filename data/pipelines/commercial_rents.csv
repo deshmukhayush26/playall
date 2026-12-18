@@ -1,0 +1,15 @@
+city,tier,default_rent_inr_sqft_mo,ultra_prime_rent_inr_sqft_mo,max_viable_rent_pct_rev,source,notes
+Mumbai,Tier 1 Metro,160,450,35,editable_guardrail_band,Editable benchmark; South Mumbai / Malabar Hill / Bandra West use ultra-prime band (override in UI with broker quote)
+Delhi,Tier 1 Metro,110,300,35,editable_guardrail_band,Editable benchmark; Lutyens / South Delhi prime use ultra-prime band
+Gurugram,Tier 1 Metro,85,180,35,editable_guardrail_band,Editable benchmark; Golf Course Rd / DLF Phase 1-4 higher
+Noida,Tier 1 Metro,65,130,35,editable_guardrail_band,Editable benchmark; Sectors 18/44/62 higher
+Greater Noida,Tier 1 Metro,40,80,35,editable_guardrail_band,Editable benchmark
+Faridabad,Tier 1 Metro,45,85,35,editable_guardrail_band,Editable benchmark
+Ghaziabad,Tier 1 Metro,45,85,35,editable_guardrail_band,Editable benchmark
+Bengaluru,Tier 1 Metro,95,220,35,editable_guardrail_band,Editable benchmark; Indiranagar / Koramangala / CBD higher
+Hyderabad,Tier 1 Metro,75,175,35,editable_guardrail_band,Editable benchmark; Jubilee Hills / Banjara Hills higher
+Chennai,Tier 1 Metro,70,160,35,editable_guardrail_band,Editable benchmark; Boat Club / Poes Garden higher
+Pune,Tier 1 Metro,75,165,35,editable_guardrail_band,Editable benchmark; Koregaon Park / Kalyani Nagar higher
+Kolkata,Tier 1 Metro,65,150,35,editable_guardrail_band,Editable benchmark; Ballygunge / Park Street higher
+Ahmedabad,Tier 1 Metro,60,130,35,editable_guardrail_band,Editable benchmark; SG Highway / Sindhu Bhavan higher
+_tier2_default,Tier 2,40,85,35,editable_guardrail_band,Default editable guardrail for Tier-2 cities (Jaipur/Coimbatore/Indore/Lucknow/Surat/Kochi/Chandigarh/etc.); always override with broker quote

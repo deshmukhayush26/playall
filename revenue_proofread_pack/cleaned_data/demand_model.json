@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-16",
+  "chosen": "Ridge, rival venues only (PlayAll sets the % scale only)",
+  "feature_set": "new: 10 location + host type + age",
+  "rivals": "Playo + Hudle",
+  "production_rule": "set by PRODUCTION (decision 8 Dec 2026: rivals-only training, PlayAll as the test set)",
+  "grid_pick": [
+    "Schema scorecard (weights from the Excel, no fitting)",
+    "previous 8 location features",
+    "Playo"
+  ],
+  "rival_rows": {
+    "playo": 222,
+    "hudle": 542
+  },
+  "label": "forward 30 days (previous label)",
+  "previous_run": {
+    "rho": 0.47,
+    "mae": 9.8,
+    "model": "Ridge, 31 PlayAll venues, shrunk toward the schema weights",
+    "label": "forward 30 days",
+    "date": "2026-12-08"
+  },
+  "features": {
+    "f_population": {
+      "excel_variable": "Catchment population",
+      "schema_weight": 0.1419
+    },
+    "f_households": {
+      "excel_variable": "Household density",
+      "schema_weight": 0.1135
+    },
+    "f_young": {
+      "excel_variable": "Young population share (14–30)",
+      "schema_weight": 0.1014
+    },
+    "f_working": {
+      "excel_variable": "Working-age population",
+      "schema_weight": 0.0676
+    },
+    "f_unmet": {
+      "excel_variable": "Competitor peak-slot availability (rival booking rate)",
+      "schema_weight": 0.0811
+    },
+    "f_comp_venues": {
+      "excel_variable": "Competitor venue count",
+      "schema_weight": -0.1338
+    },
+    "f_comp_capacity": {
+      "excel_variable": "Competitor court/turf capacity per young resident",
+      "schema_weight": -0.0811
+    },
+    "f_overlap": {
+      "excel_variable": "Existing PlayAll catchment overlap",
+      "schema_weight": -0.1014
+    },
+    "f_schools": {
+      "excel_variable": "Schools and colleges (OSM, 10-min drive)",
+      "schema_weight": 0.1027
+    },
+    "f_offices": {
+      "excel_variable": "Offices and co-working (OSM, 10-min drive)",
+      "schema_weight": 0.0757
+    },
+    "f_host_school": {
+      "excel_variable": "Host: school or college campus",
+      "schema_weight": 0.0
+    },
+    "f_host_mall": {
+      "excel_variable": "Host: mall",
+      "schema_weight": 0.0
+    },
+    "f_age": {
+      "excel_variable": "Venue age (log months since first booking)",
+      "schema_weight": 0.0
+    },
+    "f_inventory": {
+      "excel_variable": "Venue inventory (log active physical courts/surfaces)",
+      "schema_weight": 0.0
+    }
+  },
+  "schema_weight_rule": "tier points (Critical 4, High 3, Medium 2, Low 1) x confidence / 5, signed, sum |w| = 1; venue attributes (host type, age) 0",
+  "predict_candidates_as": {
+    "host_type": "standalone",
+    "venue_age_months": 24.0,
+    "active_surfaces": 4.0
+  },
+  "not_scored": {
+    "Drive-time accessibility (High, 4.0)": "defines the catchment (15-min car isochrone) rather than a scored term",
+    "Affluence proxy (High, 3.0)": "schema: 'positive to price ceiling; not necessarily utilization' → price index",
+    "Competitor peak-hour price (High, 3.0)": "price ceiling → price index",
+    "Public transport access (Medium, 4.0)": "not yet measured per isochrone"
+  },
+  "scaling": {
+    "mean": {
+      "f_population": 12.482018082958636,
+      "f_households": 8.364635989358582,
+      "f_young": 0.30781250000000004,
+      "f_working": 0.4768074530962578,
+      "f_unmet": 0.15890043735047849,
+      "f_comp_venues": 2.8493863605750076,
+      "f_comp_capacity": 0.8661699791673191,
+      "f_overlap": 0.18963829963262846,
+      "f_schools": 1.767115887176352,
+      "f_offices": 1.6668026024273943,
+      "f_host_school": 0.6875,
+      "f_host_mall": 0.0625,
+      "f_age": 3.1949239771290885,
+      "f_inventory": 1.6225336371277677
+    },
+    "sd": {
+      "f_population": 0.6330180977414909,
+      "f_households": 0.534916080264598,
+      "f_young": 0.011876204886343469,
+      "f_working": 0.04313295486777065,
+      "f_unmet": 0.19264173203623353,
+      "f_comp_venues": 0.9970816597354962,
+      "f_comp_capacity": 0.7030098988359904,
+      "f_overlap": 0.3704664733404808,
+      "f_schools": 1.0679104056948219,
+      "f_offices": 1.0957330331825577,
+      "f_host_school": 0.46351240644347896,
+      "f_host_mall": 0.24206146013796356,
+      "f_age": 0.7496582405118853,
+      "f_inventory": 0.6101274428661198
+    }
+  },
+  "fitted_coefficients": {
+    "f_population": -0.07750651616556746,
+    "f_households": 0.2960042980187315,
+    "f_young": -0.15412561521798418,
+    "f_working": 0.07272681876998766,
+    "f_unmet": -0.022763547699145886,
+    "f_comp_venues": -0.007912406820370949,
+    "f_comp_capacity": 0.0871727756527966,
+    "f_overlap": -0.04123091186381107,
+    "f_schools": 0.02352316608625877,
+    "f_offices": 0.1218075535619517,
+    "f_host_school": 0.16655276328936539,
+    "f_host_mall": 0.03032975065427189,
+    "f_age": 0.1788493414205339,
+    "f_inventory": -0.11173097231315768
+  },
+  "benchmark": {
+    "table": [],
+    "production_pick": {
+      "lovo": 0.12939882697947214,
+      "city": 0.12939882697947214
+    },
+    "rule": "challenger beats its setup's Ridge baseline and the production pick on LOVO and city-out rho",
+    "decision": [
+      "benchmark skipped (--skip-benchmark)"
+    ],
+    "winner": null,
+    "spatial_blocks": 15,
+    "lightgbm": {
+      "max_depth": 3,
+      "num_leaves": 7,
+      "min_child_samples": 25,
+      "reg_lambda": 10.0,
+      "learning_rate": 0.03,
+      "n_estimators": 150,
+      "random_state": 0
+    },
+    "ebm": {
+      "interactions": 5,
+      "max_bins": 64,
+      "random_state": 0
+    },
+    "interactions": [
+      "f_aff x f_metro",
+      "f_population x f_comp_venues"
+    ]
+  },
+  "oos_residual_p10_p90": [
+    -0.1062025774248435,
+    0.15117434467520136
+  ],
+  "summary": [
+    {
+      "label": "forward 30 days (previous label)",
+      "features": "previous 8 location features",
+      "rivals": "Playo",
+      "n": 32,
+      "best model": "Ridge, rival venues only (PlayAll sets the % scale only)",
+      "rho": -0.018,
+      "ci90": "-0.33 to +0.30",
+      "MAE pts": 6.898,
+      "baseline MAE": 7.243,
+      "city-out rho": -0.018
+    },
+    {
+      "label": "forward 30 days (previous label)",
+      "features": "previous 8 location features",
+      "rivals": "Playo + Hudle",
+      "n": 32,
+      "best model": "Ridge, rival venues only (PlayAll sets the % scale only)",
+      "rho": 0.145,
+      "ci90": "-0.18 to +0.44",
+      "MAE pts": 7.438,
+      "baseline MAE": 7.243,
+      "city-out rho": 0.145
+    },
+    {
+      "label": "forward 30 days (previous label)",
+      "features": "new: 10 location + host type + age",
+      "rivals": "Playo",
+      "n": 32,
+      "best model": "Ridge, rival venues only (PlayAll sets the % scale only)",
+      "rho": 0.169,
+      "ci90": "-0.09 to +0.41",
+      "MAE pts": 7.372,
+      "baseline MAE": 7.243,
+      "city-out rho": 0.169
+    },
+    {
+      "label": "forward 30 days (previous label)",
+      "features": "new: 10 location + host type + age",
+      "rivals": "Playo + Hudle",
+      "n": 32,
+      "best model": "Ridge, rival venues only (PlayAll sets the % scale only)",
+      "rho": 0.129,
+      "ci90": "-0.20 to +0.44",
+      "MAE pts": 7.451,
+      "baseline MAE": 7.243,
+      "city-out rho": 0.129
+    }
+  ]
+}

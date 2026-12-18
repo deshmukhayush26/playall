@@ -1,0 +1,24 @@
+{
+  "generated_utc": "2026-12-16T14:36:19+00:00",
+  "rows": 37,
+  "columns": [
+    "city",
+    "tier",
+    "lat",
+    "lon",
+    "status",
+    "osm_schools_core",
+    "osm_offices_core",
+    "osm_metro_stations_core",
+    "osm_sports_facilities_core",
+    "osm_badminton_tagged",
+    "osm_cricket_tagged",
+    "osm_football_tagged",
+    "source"
+  ],
+  "pipeline": "city_osm_37",
+  "source": "OpenStreetMap Overpass API",
+  "box_half_deg": 0.09,
+  "cities": 37,
+  "cities_ok": 37
+}

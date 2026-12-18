@@ -1860,7 +1860,60 @@ def render_overlap(view: pd.DataFrame, venues: pd.DataFrame, p: dict) -> None:
 
 
 def render_sport_mix(view: pd.DataFrame, p: dict) -> None:
-    """Which sports are under- or over-supplied, from rival rate cards and Playo slot bookings."""
+    """Sports Mix Decision Engine (IRR input) + rival yield by sport."""
+    import sports_mix as smx
+
+    st.subheader("Sports Mix Decision Engine (Site Recommendation)")
+    st.caption(
+        "Hierarchy: **1. Badminton** (FAR + ≥4 courts) → **2. Box Cricket / Futsal Turfs** (rectangular ground) → "
+        "**3. Pickleball** (multi-sport add-on only, ideally on existing basketball courts). "
+        "Principle: high local competition validates demand."
+    )
+    c1, c2, c3, c4 = st.columns(4)
+    area = c1.number_input("Usable area (sq.ft)", min_value=2000, max_value=100000, value=14000, step=1000, key="smx_area")
+    host = c2.selectbox("Host type", ["standalone", "school", "college", "mall"], key="smx_host")
+    cities = sorted(view["city"].dropna().unique().tolist()) or ["Delhi"]
+    city = c3.selectbox("City", cities, key="smx_city")
+    far_ok = c4.checkbox("Construction / FAR permitted", value=(host == "standalone"), key="smx_far")
+    c5, c6, c7, c8 = st.columns(4)
+    rect_ok = c5.checkbox("Rectangular ground", value=True, key="smx_rect")
+    has_bb = c6.checkbox("Existing basketball court", value=(host in ("school", "college")), key="smx_bb")
+    multi_ok = c7.checkbox("Balance multi-sport mix", value=True, key="smx_multi")
+    rivals_5km = c8.number_input("Rival venues (5 km)", min_value=0, max_value=100, value=12, step=1, key="smx_riv")
+
+    rec = smx.recommend_sports_mix(
+        smx.SiteConstraints(
+            usable_area_sqft=float(area), construction_permitted=far_ok, is_rectangular=rect_ok,
+            has_existing_basketball_court=has_bb, host_type=host, target_multi_sport=multi_ok,
+        ),
+        smx.LocalMarketSignals(city=city, rival_venues_5km=int(rivals_5km)),
+    )
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Recommended Surfaces", rec.total_surfaces)
+    m2.metric("Space Used", f"{rec.sqft_used:,} / {area:,} sq.ft")
+    m3.metric("Demand Signal", rec.demand_signal_tier)
+    m4.metric("Est. Prime Rate-Card", f"₹{rec.irr_inputs['est_prime_ratecard_inr_month'] / 1e5:.2f}L / mo")
+    if rec.allocations:
+        st.dataframe(
+            pd.DataFrame([a.__dict__ for a in rec.allocations])[
+                ["sport", "courts", "role", "capex_tier", "est_rate_inr_hr", "sqft_allocated", "rationale"]
+            ],
+            hide_index=True, width="stretch",
+            column_config={
+                "sport": "Sport", "courts": "Courts / Turfs", "role": "Role",
+                "capex_tier": "CapEx", "est_rate_inr_hr": st.column_config.NumberColumn("Est. ₹/hr", format="₹%d"),
+                "sqft_allocated": st.column_config.NumberColumn("Area (sq.ft)", format="%d"),
+                "rationale": "Rationale",
+            },
+        )
+    for w in rec.warnings:
+        st.warning(w)
+    with st.expander("Decision log & IRR engine inputs", expanded=False):
+        for line in rec.constraints_log:
+            st.markdown(f"- {line}")
+        st.json(rec.irr_inputs)
+    st.divider()
+
     mkt = p.get("mkt")
     if not mkt or "yield_box_cricket" not in view.columns:
         st.info("Needs the scraped market data in data/pilot/scraped_data.")
@@ -2206,14 +2259,21 @@ SM_GROUPS = ["People nearby", "Schools & offices", "Rival booking rate", "Compet
              "Other PlayAll (penalty)", "Affluence"]
 SM_LABEL = {f: lbl for f, _, lbl, _ in SM_SIGNALS}
 EX_DEFAULTS = {
-    "ex_rank_by": "revenue", "ex_cities": [], "ex_catch_min": sm.CATCH_MIN,
+    "ex_rank_by": "location", "ex_cities": [], "ex_catch_min": sm.CATCH_MIN,
     "ex_radius": float(mk.SCRAPE_RADIUS_KM), "ex_ignore_poi": True, "ex_booking_city": False,
     "ex_map_focus": NCR_FOCUS, "ex_basemap": DEFAULT_BASEMAP, "ex_show_iso": True, "ex_show_rivals": False,
     **{f"ex_w_{f}": int(round(abs(sm.SCHEMA_WEIGHTS.get(f, 0.0)) * 100)) for f, *_ in SM_SIGNALS},
 }
 EX_FROZEN = {f"ex_w_{f}": int(round(abs(sm.ALL_WEIGHTS.get(f, 0.0)) * 100)) for f, *_ in SM_SIGNALS}
-RANK_BY = {"revenue": "Revenue (booked ₹, playall.in scrape)", "location": "Location (demand per court)",
-           "volume": "Volume (modelled revenue)"}
+# Forward-looking scraped revenue is intentionally excluded from the UI (only completed rival-based models & physical inventory)
+RANK_BY = {
+    "location": "Location strength (Current: Rivals-Only Demand)",
+    "volume": "Capacity-weighted volume (courts × location)",
+    "affluence_rent": "Keshav's method: Affluence / Cost (vs. Noida 73)",
+    "breakeven": "Combined build: Break-Even Occupancy + Demand",
+}
+ECON_METHODS_CSV = Path(__file__).parent / "data" / "features" / "venue_economics_methods.csv"
+ECON_BENCHMARK_JSON = Path(__file__).parent / "data" / "features" / "economics_benchmark.json"
 VENUE_PERF = Path(__file__).parent / "data" / "features" / "venue_performance.csv"
 VENUE_PERF_HIST = Path(__file__).parent / "data" / "features" / "venue_performance_hist.csv"
 # Every candidate demand model's out-of-fold expectation per venue (demand_model.py → export_options)
@@ -2279,10 +2339,13 @@ def load_revenue(sig: tuple) -> pd.DataFrame | None:
                   "revenue_pct_of_expected"):
             if c in r:
                 v[c] = v["site_id"].map(r[c])
-    keep = ["site_id", "revenue_basis", "booked_inr_month", "booked_inr_month_fwd", "ratecard_inr_month",
-            "utilisation", "utilisation_prime", "utilisation_oneoff", "yield", "booked_inr_per_court_hour",
-            "host_type", "launch_date", "venue_age_months", "expected_utilisation_oos",
-            "utilisation_vs_expected_pts", "verdict", "expected_booked_inr_month", "revenue_pct_of_expected", "status"]
+    keep = ["site_id", "revenue_basis", "booked_inr_floor_month", "booked_inr_month", "booked_inr_per_surface_month",
+            "fullday_booked_inr_month", "booked_inr_raw_month", "days_1_3_oneoff_runrate_month",
+            "booked_inr_month_fwd", "ratecard_inr_month", "active_surfaces", "physical_surfaces",
+            "blocked_hours_share", "utilisation", "fullday_utilisation", "utilisation_prime",
+            "utilisation_oneoff", "yield", "booked_inr_per_court_hour", "host_type", "launch_date",
+            "venue_age_months", "expected_utilisation_oos", "utilisation_vs_expected_pts", "verdict",
+            "expected_booked_inr_month", "revenue_pct_of_expected", "status"]
     return v[[c for c in keep if c in v.columns]]
 
 
@@ -2401,16 +2464,22 @@ def load_outcomes(sig: tuple) -> tuple[str, pd.DataFrame | None]:
 
 def existing_sidebar(mkt: dict) -> dict:
     _ex_restore()
+    if st.session_state.get("ex_rank_by") not in RANK_BY:
+        st.session_state["ex_rank_by"] = "location"
     sb = st.sidebar
     cities = sorted(mkt["sites"]["city"].unique())
     sb.subheader("Ranking")
     rank_by = sb.radio("Rank venues by", list(RANK_BY), key="ex_rank_by", format_func=RANK_BY.get,
-                       help="Revenue: booked ₹ over the next 30 days at list price, from the playall.in slot "
-                            "scrape (revenue.py). Location: how strong the surroundings are, whatever the venue's "
-                            "size. Volume: courts × location strength (0.5× weakest location, 1.5× strongest), "
-                            "the model's revenue estimate before any bookings were seen.")
+                       help="Forward-looking scraped revenue is hidden until completed historical bookings are loaded. "
+                            "Location: catchment demand strength learned from 542 completed 28-day Hudle + 222 Playo "
+                            "rivals. Volume: physical court inventory × location strength.")
     sel = sb.multiselect("Cities in the ranking", cities, key="ex_cities", placeholder="All cities",
                          help="Venues are ranked against each other within this selection.")
+    view_mode = sb.radio("View mode", ["Executive (clean)", "Analyst (all columns & controls)"],
+                         horizontal=True, key="ex_view_mode",
+                         help="Executive shows 10 crisp decision columns and hides raw model sliders; "
+                              "Analyst exposes all 25+ metrics and weight sliders.")
+    is_analyst = view_mode.startswith("Analyst")
     dm = load_model_options(_files_sig([DM_OPTIONS, DM_OPTIONS_META]))
     dm_key = None
     if dm is not None and rank_by == "revenue":
@@ -2419,46 +2488,49 @@ def existing_sidebar(mkt: dict) -> dict:
             kept = st.session_state.get("_keep_ex_demand_model")
             st.session_state["ex_demand_model"] = kept if kept in keys else keys[0]
         labels = {r["key"]: _dm_label(r) for _, r in dm[0].iterrows()}
-        dm_key = sb.selectbox("Demand model (Expected and Verdict columns)", keys, key="ex_demand_model",
-                              format_func=labels.get,
-                              help="★ = production model. ρ = rank correlation between each venue's expected and "
-                                   "actual utilisation, predicted without seeing that venue (higher is better). "
-                                   "Changes the Expected, vs expected and Verdict columns only.")
+        if is_analyst:
+            dm_key = sb.selectbox("Demand model (Expected and Verdict columns)", keys, key="ex_demand_model",
+                                  format_func=labels.get,
+                                  help="★ = production model. ρ = rank correlation between each venue's expected and "
+                                       "actual utilisation, predicted without seeing that venue (higher is better). "
+                                       "Changes the Expected, vs expected and Verdict columns only.")
+        else:
+            dm_key = st.session_state["ex_demand_model"]
         st.session_state["_keep_ex_demand_model"] = dm_key
 
-    sb.subheader("Signal weights")
     raw = {}
-    for f, label, _, sign in SM_SIGNALS:
-        raw[f] = sign * sb.slider(label, 0, 50, step=1, key=f"ex_w_{f}")
-    total = sum(abs(v) for v in raw.values())
-    if total == 0:
-        sb.error("All weights are 0 — using the schema weights.")
-        raw = {f: sm.SCHEMA_WEIGHTS.get(f, 0.0) * 100 for f in raw}
-        total = 100.0
-    weights = {f: v / total for f, v in raw.items()}
-    c1, c2 = sb.columns(2)
-    c1.button("Schema weights", on_click=_ex_reset_weights, width="stretch",
-              help="Defaults: the Excel Master Data Schema, tier points × confidence ÷ 5 (see site_model.py).")
-    c2.button("Frozen weights", on_click=_ex_reset_weights, kwargs={"frozen": True}, width="stretch",
-              help="The 27 Nov 2026 frozen ranking: schools 20 · offices 10 · housing 20 · rival bookings 30 · "
-                   "rival courts −10 · other PlayAll −10.")
-    sb.caption("Defaults follow the Excel schema: residents 14 · household density 11 · young share 10 · "
-               "working-age 7 · schools 10 · offices 8 · rival booking rate 8 · rival venues −13 · rival courts −8 "
-               "· other PlayAll −10. Affluence is 0 (the schema gives it a price role, not a demand role).")
+    with sb.expander("Signal weights (Analyst)", expanded=is_analyst):
+        for f, label, _, sign in SM_SIGNALS:
+            raw[f] = sign * st.slider(label, 0, 50, step=1, key=f"ex_w_{f}")
+        total = sum(abs(v) for v in raw.values())
+        if total == 0:
+            st.error("All weights are 0 — using the schema weights.")
+            raw = {f: sm.SCHEMA_WEIGHTS.get(f, 0.0) * 100 for f in raw}
+            total = 100.0
+        weights = {f: v / total for f, v in raw.items()}
+        c1, c2 = st.columns(2)
+        c1.button("Schema weights", on_click=_ex_reset_weights, width="stretch",
+                  help="Defaults: the Excel Master Data Schema, tier points × confidence ÷ 5 (see site_model.py).")
+        c2.button("Frozen weights", on_click=_ex_reset_weights, kwargs={"frozen": True}, width="stretch",
+                  help="The 27 Nov 2026 frozen ranking: schools 20 · offices 10 · housing 20 · rival bookings 30 · "
+                       "rival courts −10 · other PlayAll −10.")
+        st.caption("Defaults follow the Excel schema: residents 14 · household density 11 · young share 10 · "
+                   "working-age 7 · schools 10 · offices 8 · rival booking rate 8 · rival venues −13 · rival courts −8 "
+                   "· other PlayAll −10. Affluence is 0 (the schema gives it a price role, not a demand role).")
 
-    sb.subheader("Signal definitions")
-    catch_min = sb.select_slider("Drive time for schools, offices, housing", options=[5, 10, 15],
-                                 key="ex_catch_min", format_func=lambda m: f"{m} min",
-                                 help="Counts inside the venue's Valhalla drive-time area (free-flow).")
-    radius = sb.slider("Radius for rivals and other PlayAll venues (km)", 1.0, 5.0, step=0.5, key="ex_radius",
-                       help="Rivals were scraped up to 5 km from each venue, so 5 km is the maximum.")
-    ignore_poi = sb.toggle("Treat implausible map counts as unknown", key="ex_ignore_poi",
-                           help="Six Noida / Greater Noida venues show 0–4 schools within a 15-min drive: "
-                                "OpenStreetMap gaps or pins snapped inside a campus. On: they count as average. "
-                                "Off: they count as zero.")
-    booking_city = sb.toggle("Rival booking rate relative to its city", key="ex_booking_city",
-                             help="Playo use differs by city (Delhi 6% of evening slots booked, Noida 17%, Chennai "
-                                  "31%). On: compare each venue's surroundings with its own city's average.")
+    with sb.expander("Signal definitions (Analyst)", expanded=is_analyst):
+        catch_min = st.select_slider("Drive time for schools, offices, housing", options=[5, 10, 15],
+                                     key="ex_catch_min", format_func=lambda m: f"{m} min",
+                                     help="Counts inside the venue's Valhalla drive-time area (free-flow).")
+        radius = st.slider("Radius for rivals and other PlayAll venues (km)", 1.0, 5.0, step=0.5, key="ex_radius",
+                           help="Rivals were scraped up to 5 km from each venue, so 5 km is the maximum.")
+        ignore_poi = st.toggle("Treat implausible map counts as unknown", key="ex_ignore_poi",
+                               help="Six Noida / Greater Noida venues show 0–4 schools within a 15-min drive: "
+                                    "OpenStreetMap gaps or pins snapped inside a campus. On: they count as average. "
+                                    "Off: they count as zero.")
+        booking_city = st.toggle("Rival booking rate relative to its city", key="ex_booking_city",
+                                 help="Playo use differs by city (Delhi 6% of evening slots booked, Noida 17%, Chennai "
+                                      "31%). On: compare each venue's surroundings with its own city's average.")
 
     sb.subheader("Map")
     focus_opts = [NCR_FOCUS] + [c for c in cities if c not in PILOT_CITIES]
@@ -2472,24 +2544,29 @@ def existing_sidebar(mkt: dict) -> dict:
     _ex_remember()
     return dict(rank_by=rank_by, cities=sel, raw=raw, weights=weights, catch_min=catch_min, radius=radius,
                 ignore_poi=ignore_poi, booking_city=booking_city, focus=focus, basemap=basemap,
-                show_iso=show_iso, show_rivals=show_rivals, dm_key=dm_key,
+                show_iso=show_iso, show_rivals=show_rivals, dm_key=dm_key, is_analyst=is_analyst,
                 dm_meta=dm[0] if dm is not None else None, dm=dm)
 
 
 def rank_stability(sub: pd.DataFrame, weights: dict, rank_by: str,
                    n: int = STABILITY_DRAWS) -> tuple[pd.DataFrame, int]:
     """Rank range when every weight is redrawn anywhere between 0 and twice its setting."""
+    m = len(sub)
+    top = max(1, min(10, m // 3))
+    if rank_by in ("affluence_rent", "breakeven"):
+        rk_col, _ = _rank_col(rank_by)
+        fixed = sub[rk_col].to_numpy(float) if rk_col in sub else np.arange(1, m + 1, dtype=float)
+        return pd.DataFrame({"rank_p10": fixed, "rank_p50": fixed, "rank_p90": fixed,
+                             "top_share": (fixed <= top).astype(float)}, index=sub.index), top
     feats = list(weights)
     Z = sub[feats].to_numpy(float)
     w = np.array([weights[f] for f in feats])
     rng = np.random.default_rng(7)
     S = Z @ (w[:, None] * rng.uniform(0.0, 2.0, size=(len(feats), n)))
-    m = len(sub)
     if rank_by == "volume":
         r = S.argsort(axis=0).argsort(axis=0)
         S = sub["turf_eq"].to_numpy(float)[:, None] * (0.5 + r / max(m - 1, 1))
     ranks = (-S).argsort(axis=0).argsort(axis=0) + 1
-    top = max(1, min(10, m // 3))
     return pd.DataFrame({"rank_p10": np.percentile(ranks, 10, axis=1), "rank_p50": np.median(ranks, axis=1),
                          "rank_p90": np.percentile(ranks, 90, axis=1), "top_share": (ranks <= top).mean(axis=1)},
                         index=sub.index), top
@@ -2498,6 +2575,10 @@ def rank_stability(sub: pd.DataFrame, weights: dict, rank_by: str,
 def _rank_col(rank_by: str) -> tuple[str, str]:
     if rank_by == "revenue":
         return "rank_revenue", "booked_inr_month"
+    if rank_by == "affluence_rent":
+        return "rank_affluence_rent", "affluence_rent_vs_noida73"
+    if rank_by == "breakeven":
+        return "rank_breakeven", "viability_margin_pts"
     return ("rank_location", "location_score") if rank_by == "location" else ("rank_volume", "volume_index")
 
 
@@ -2570,31 +2651,152 @@ def build_existing_map(sub: pd.DataFrame, q: dict, mkt: dict) -> folium.Map:
 
 
 def render_ex_ranking(sub: pd.DataFrame, q: dict, frozen_name: str | None) -> None:
+    st.info(
+        "**No forward-looking or synthetic revenue shown:** Venues are ranked strictly on **real completed rival "
+        "demand** (542 Hudle 28-day historical actuals + 222 Playo rivals) and **verified physical court inventory**. "
+        "Actual PlayAll revenue will be enabled once completed 7-day / nightly bookings are loaded."
+    )
+    sp_opts = {
+        "All sports (venue total)": None,
+        "Badminton (rivals-only model)": ("badminton", ("badminton",)),
+        "Turfs: Box Cricket / Futsal (rivals-only model)": ("turf", ("box cricket", "futsal")),
+        "Pickleball (rivals-only model)": ("pickleball", ("pickleball",)),
+        "Basketball": (None, ("basketball",)),
+        "Table Tennis": (None, ("table tennis",)),
+    }
+    sp_choice = st.selectbox("Sport view", list(sp_opts), key="ex_sport_view",
+                             help="Rank venues for a single sport using physical surface listings and "
+                                  "sport-specific Rivals-Only Demand Percentiles (zero forward PlayAll data).")
+    dp_sp_path = VENUE_PERF.parent / "demand_prediction_sport.csv"
+    dp_path = VENUE_PERF.parent / "demand_prediction.csv"
+    if sp_opts[sp_choice] is not None:
+        mkey, kws = sp_opts[sp_choice]
+        vs_path = VENUE_PERF.parent / "venue_sport_performance.csv"
+        if vs_path.exists():
+            vs = pd.read_csv(vs_path)
+            s_low = vs["sport"].fillna("").str.lower()
+            mask = pd.Series(False, index=vs.index)
+            for kw in kws:
+                mask |= s_low.str.contains(kw, regex=False)
+            vs = vs[mask & vs["site_id"].notna() & (vs["site_id"] != "")].copy()
+            vs["num_id"] = vs["site_id"].str[1:].astype(int)
+            vs = vs[vs["num_id"].isin(sub["site_id"])]
+            g = vs.groupby(["site_id", "num_id", "venue"]).agg(
+                listings=("sport", lambda s: ", ".join(sorted(set(s)))),
+            ).reset_index()
+            smap = sub.set_index("site_id")
+            g["city"] = g["num_id"].map(smap["city"])
+            g["host_type"] = g["num_id"].map(smap["host_type"]) if "host_type" in smap else ""
+            g["location_score"] = g["num_id"].map(smap["location_score"])
+            if mkey and dp_sp_path.exists():
+                dp_sp = pd.read_csv(dp_sp_path).set_index("loc_id")
+                if f"{mkey}_pctile" in dp_sp.columns:
+                    g["sport_demand_pctile"] = g["site_id"].map(dp_sp[f"{mkey}_pctile"])
+                if f"{mkey}_raw_score" in dp_sp.columns:
+                    g["sport_demand_score"] = g["site_id"].map(dp_sp[f"{mkey}_raw_score"])
+            sort_c = "sport_demand_pctile" if "sport_demand_pctile" in g.columns else "location_score"
+            g = g.sort_values(sort_c, ascending=False).reset_index(drop=True)
+            g.insert(0, "sport_rank", np.arange(1, len(g) + 1))
+            scols = ["sport_rank", "venue", "city", "host_type", "listings", "location_score"]
+            for ec in ("sport_demand_pctile", "sport_demand_score"):
+                if ec in g.columns:
+                    scols.append(ec)
+            st.dataframe(g[scols], hide_index=True, width="stretch", column_config={
+                "sport_rank": st.column_config.NumberColumn("Rank", format="%d"),
+                "venue": "Venue", "city": "City", "host_type": "Host", "listings": "Physical surface(s)",
+                "location_score": st.column_config.NumberColumn("Location score", format="%+.2f"),
+                "sport_demand_pctile": st.column_config.ProgressColumn(
+                    "Rivals-Only Demand Pctile", min_value=0, max_value=100, format="%.0fth"),
+                "sport_demand_score": st.column_config.NumberColumn("Raw demand score", format="%+.2f"),
+            })
+            st.caption(f"Showing {len(g)} PlayAll venues offering {sp_choice.split(' (')[0]} — ranked strictly by completed rival demand (zero forward PlayAll data).")
+
+            # Compare this sport against PlayAll Noida 73's real historical reading
+            sp_label_short = sp_choice.split(" (")[0]
+            n73_row = g[g["site_id"] == "S30"]
+            n73_rank_txt = (f"#{int(n73_row['sport_rank'].iloc[0])} of {len(g)}"
+                            if len(n73_row) else "not in filtered table")
+            n73_hist = {
+                "badminton": {
+                    "actual": "70.2%",
+                    "window": "365d (19,471 / 27,740 slots · 4 courts; 730d: 68.2%)",
+                    "pctile": "41st",
+                    "exp_active": "23.0%",
+                    "exp_all": "16.8%",
+                    "gap": "+47.2 pts vs. Hudle-active",
+                    "verdict": "**Under-predicted:** Noida 73's actual Badminton utilisation (70.2%) is much stronger than its 41st-percentile model rank (and ~3× the Hudle-active baseline of 23.0%). This reflects strong local badminton academy/repeat demand plus PlayAll capturing 100% of bookings vs. Hudle's aggregator share.",
+                },
+                "turf": {
+                    "actual": "44.3%",
+                    "window": "365d Box Cricket (6,461 / 14,600 slots · 1 turf; 730d: 39.9%; Futsal has only a 1-day stub)",
+                    "pctile": "48th",
+                    "exp_active": "13.6%",
+                    "exp_all": "9.2%",
+                    "gap": "+30.7 pts vs. Hudle-active",
+                    "verdict": "**Rank reasonable, % under-predicted (channel scale):** The model places Noida 73 mid-pack (48th percentile), consistent with solid 44.3% Box Cricket utilisation on 1 turf. The +30.7 pt gap in raw % comes from Hudle only seeing aggregator bookings (14.9% active mean) vs. PlayAll seeing 100% of bookings.",
+                },
+                "pickleball": {
+                    "actual": "9.4%",
+                    "window": "242d since Apr 2026 launch (2,599 / 27,588 slots · 3 courts)",
+                    "pctile": "64th",
+                    "exp_active": "14.2%",
+                    "exp_all": "9.4%",
+                    "gap": "-4.8 pts vs. Hudle-active (0.0 pts vs. Hudle-all)",
+                    "verdict": "**Close on %, slightly over-predicted on rank:** Actual 9.4% matches the Hudle-all expected rate (9.4%) and sits within 4.8 pts of Hudle-active (14.2%), though a 64th-percentile location would normally perform higher once past its Year-1 ramp-up.",
+                },
+            }
+            st.markdown(f"#### Noida 73 Historical Ground-Truth Check — {sp_label_short}")
+            if mkey in n73_hist:
+                h = n73_hist[mkey]
+                st.dataframe(pd.DataFrame([{
+                    "Noida 73 Rank in Table": n73_rank_txt,
+                    "Model Demand Pctile": h["pctile"],
+                    "Noida 73 Actual Util": h["actual"],
+                    "Expected (Hudle Active / All)": f"{h['exp_active']} / {h['exp_all']}",
+                    "Gap": h["gap"],
+                    "Historical Sample": h["window"],
+                }]), hide_index=True, width="stretch")
+                st.markdown(h["verdict"])
+            else:
+                st.warning(
+                    f"**No historical data present for {sp_label_short} in PlayAll Noida 73.** "
+                    "Our past-date scrape for Noida 73 only covers **Badminton**, **Box Cricket**, and **Pickleball**, "
+                    f"so we cannot compare the model's {sp_label_short} prediction against Noida 73's actuals yet."
+                )
+            return
+
     rank_col, score_col = _rank_col(q["rank_by"])
     t = sub.sort_values(rank_col).copy()
+    # Attach pure Rivals-Only Demand Percentiles (overall + sport-specific)
+    t["loc_key"] = t["site_id"].map(lambda x: f"S{int(x):02d}")
+    if dp_path.exists():
+        dp = pd.read_csv(dp_path).set_index("loc_id")
+        if "pctile_all" in dp.columns:
+            t["rivals_demand_pctile"] = t["loc_key"].map(dp["pctile_all"])
+    if dp_sp_path.exists():
+        dp_sp = pd.read_csv(dp_sp_path).set_index("loc_id")
+        for sk in ("badminton", "turf", "pickleball"):
+            if f"{sk}_pctile" in dp_sp.columns:
+                t[f"{sk}_pctile"] = t["loc_key"].map(dp_sp[f"{sk}_pctile"])
     t["vs_frozen"] = [("—" if pd.isna(f) else "=" if f == r else f"▲ {f - r:.0f}" if f > r else f"▼ {r - f:.0f}")
                       for f, r in zip(t["frozen_rank"], t[rank_col])]
     t["rival_booked_pct"] = t["rival_booked_shrunk"] * 100
-    cols = [rank_col, "vs_frozen", "venue", "city"]
-    if q["rank_by"] == "revenue":
-        t["utilisation_pct"] = t["utilisation"] * 100
-        t["oneoff_pct"] = t["utilisation_oneoff"] * 100
-        t["yield_pct"] = t["yield"] * 100
-        t["expected_pct"] = t["expected_utilisation_oos"] * 100
-        if "utilisation_prime" in t:
-            t["prime_pct"] = t["utilisation_prime"] * 100
-        cols += ["booked_inr_month", "booked_inr_month_fwd", "utilisation_pct", "prime_pct", "oneoff_pct", "yield_pct",
-                 "booked_inr_per_court_hour", "expected_pct", "utilisation_vs_expected_pts", "verdict",
-                 "expected_booked_inr_month", "revenue_pct_of_expected", "host_type",
-                 "venue_age_months", "status"]
-    cols += ["location_score"]
+    is_analyst = bool(q.get("is_analyst", False))
+    cols = [rank_col, "venue", "city", "host_type", "active_surfaces", "turf_eq", "location_score",
+            "rivals_demand_pctile", "badminton_pctile", "turf_pctile", "pickleball_pctile"]
     if q["rank_by"] == "volume":
-        cols += ["turf_eq", "location_multiplier", "volume_index"]
-    else:
-        cols += ["turf_eq"]
-    cols += ["rival_booked_pct", "students_10", "offices_10", "apartments_10", "rival_turf_eq_5km",
-             "sister_venues_5km", "relative_affluence", "sale_price_sqft", "pop_catchment",
-             "own_playo_rating_count", "data_flags"]
+        cols += ["location_multiplier", "volume_index"]
+    elif q["rank_by"] == "affluence_rent":
+        cols = [rank_col, "venue", "city", "host_type", "affluence_rent_vs_noida73", "affluence_rent_ratio",
+                "rwi_car15", "effective_rent_sqft", "rent_sqft", "rivals_demand_pctile"]
+    elif q["rank_by"] == "breakeven":
+        cols = [rank_col, "venue", "city", "host_type", "active_surfaces", "breakeven_util_pct",
+                "hudle_floor_util_pct", "viability_margin_pts", "est_monthly_cost_inr", "est_ratecard_inr_mo",
+                "rivals_demand_pctile"]
+    if is_analyst:
+        cols += [c for c in ("vs_frozen", "rival_booked_pct", "students_10", "offices_10", "apartments_10",
+                             "rival_turf_eq_5km", "sister_venues_5km", "relative_affluence", "sale_price_sqft",
+                             "pop_catchment", "own_playo_rating_count", "data_flags") if c not in cols]
     cols = [c for c in cols if c in t.columns]
     m, km = q["catch_min"], f"{q['radius']:g} km"
     hist = t.get("revenue_basis", pd.Series(dtype=str)).eq("history").any()
@@ -2608,10 +2810,35 @@ def render_ex_ranking(sub: pd.DataFrame, q: dict, frozen_name: str | None) -> No
             "vs frozen", help=f"Change against the ranking frozen in {frozen_name or '—'} (▲ = moved up). "
                               "In revenue mode: against the frozen volume ranking, the revenue guess made before "
                               "any bookings were seen."),
+        "active_surfaces": st.column_config.NumberColumn(
+            "Active surfaces", format="%d",
+            help="Deduplicated physical playing surfaces excluding permanently locked (>=90%) dead courts."),
+        "booked_inr_floor_month": st.column_config.NumberColumn(
+            "Prime Floor ₹ / mo", format="₹%d",
+            help="Prime-hours (Mon–Sat 6 PM–12 AM + Sun All Day) one-off bookings at cheapest listing price."),
         "booked_inr_month": st.column_config.NumberColumn(
-            "Booked ₹ / month", format="₹%d",
-            help=f"Σ list price of court-slots marked booked, per 30 days: {basis}. Shared turfs counted once. "
-                 "Booked is not necessarily paid: standing blocks (e.g. school hours) count as booked."),
+            "Prime ₹ / mo (cleaned)", format="₹%d",
+            help=f"Primary metric ({basis}): Mon–Sat 6 PM–12 AM + Sun All Day booked ₹ on deduplicated active "
+                 "surfaces (excludes dead courts, 9v9 composite dupes, and venue closures)."),
+        "booked_inr_per_surface_month": st.column_config.NumberColumn(
+            "Prime ₹ / surface", format="₹%d",
+            help="Prime ₹ / mo divided by active physical surfaces — normalises revenue by venue inventory."),
+        "fullday_booked_inr_month": st.column_config.NumberColumn(
+            "Full-Day Cleaned ₹ / mo", format="₹%d",
+            help="Full-day cleaned ceiling ₹ / mo (deduplicated surfaces, dead courts + school/college weekday "
+                 "05–16 standing blocks removed), shown alongside Prime ₹ for comparison."),
+        "booked_inr_raw_month": st.column_config.NumberColumn(
+            "Raw ₹ / mo (uncleaned)", format="₹%d",
+            help="Uncleaned raw sum of every slot flagged booked across all sport listings (for reference only)."),
+        "days_1_3_oneoff_runrate_month": st.column_config.NumberColumn(
+            "Prime D1–3 run-rate ₹", format="₹%d",
+            help="Prime-window one-off bookings on Days 1–3 ahead scaled to 30 days (short-lead proxy)."),
+        "fullday_util_pct": st.column_config.NumberColumn(
+            "Full-Day Util", format="%.0f%%",
+            help="Full-day cleaned utilisation (excluding dead courts, closures, and school/college daytime blocks)."),
+        "blocked_pct": st.column_config.NumberColumn(
+            "Blocked hrs %", format="%.0f%%",
+            help="Share of listed physical surface hours removed as non-customer blocks."),
         "booked_inr_month_fwd": st.column_config.NumberColumn(
             "Booked ₹ (next 30 days)", format="₹%d",
             help="The forward view from the 3 Dec 2026 scrape, for comparison; it misses late bookings."),
@@ -2651,6 +2878,12 @@ def render_ex_ranking(sub: pd.DataFrame, q: dict, frozen_name: str | None) -> No
         "venue": "Venue", "city": "City",
         "location_score": st.column_config.NumberColumn(
             "Location score", format="%+.2f", help="Weighted sum of the standardised signals (0 = average venue)."),
+        "rivals_demand_pctile": st.column_config.ProgressColumn(
+            "Overall Demand Pctile", min_value=0, max_value=100, format="%.0fth",
+            help="0–100 percentile from the Rivals-Only Ridge model (trained strictly on 542 completed 28-day Hudle + 222 Playo rivals)."),
+        "badminton_pctile": st.column_config.NumberColumn("Badminton Pctile", format="%.0fth"),
+        "turf_pctile": st.column_config.NumberColumn("Turf Pctile", format="%.0fth"),
+        "pickleball_pctile": st.column_config.NumberColumn("Pickleball Pctile", format="%.0fth"),
         "turf_eq": st.column_config.NumberColumn("Turf-eq courts", format="%.1f"),
         "location_multiplier": st.column_config.NumberColumn("Location ×", format="%.2f"),
         "volume_index": st.column_config.NumberColumn("Volume index", format="%.1f",
@@ -2670,6 +2903,30 @@ def render_ex_ranking(sub: pd.DataFrame, q: dict, frozen_name: str | None) -> No
             help="Locality residential sale ₹/sq ft ÷ the city's benchmark (team research, Housing.com)."),
         "sale_price_sqft": st.column_config.NumberColumn("Sale ₹/sq ft", format="₹%d"),
         "pop_catchment": st.column_config.NumberColumn(f"Residents ({m} min drive)", format="localized"),
+        "affluence_rent_vs_noida73": st.column_config.NumberColumn(
+            "Affluence / Cost (× Noida 73)", format="%.2f×",
+            help="Keshav's method: Meta RWI ÷ effective rent, indexed so PlayAll Noida 73 = 1.00×."),
+        "affluence_rent_ratio": st.column_config.NumberColumn(
+            "Affluence / Rent ratio", format="%.2f",
+            help="(Meta RWI × 100) ÷ effective rent (₹/sq.ft/mo)."),
+        "rwi_car15": st.column_config.NumberColumn("Meta RWI (15-min)", format="%.2f"),
+        "effective_rent_sqft": st.column_config.NumberColumn(
+            "Eff. rent ₹/sq ft", format="₹%.0f",
+            help="Market rent guardrail × 0.35 for school/college institutional ties; 1.0× for standalone/mall."),
+        "rent_sqft": st.column_config.NumberColumn("Market rent ₹/sq ft", format="₹%.0f"),
+        "breakeven_util_pct": st.column_config.NumberColumn(
+            "Break-Even Util %", format="%.1f%%",
+            help="(Est. monthly rent + ₹75k fixed opex) ÷ Full-day list rate-card. Lower is safer."),
+        "hudle_floor_util_pct": st.column_config.NumberColumn(
+            "Hudle Active Exp %", format="%.1f%%",
+            help="Expected 28d occupancy calibrated strictly on active completed Hudle venues (aggregator-only floor)."),
+        "viability_margin_pts": st.column_config.NumberColumn(
+            "Safety Margin (pts)", format="%+.1f",
+            help="Hudle Active Exp % minus Break-Even Util %. Higher = stronger economic buffer over rent."),
+        "est_monthly_cost_inr": st.column_config.NumberColumn("Est. Cost / mo", format="₹%d"),
+        "est_ratecard_inr_mo": st.column_config.NumberColumn(
+            "Full-Day Rate-Card / mo", format="₹%d",
+            help="Physical bookable court-hours × list rate (zero forward bookings used)."),
         "data_flags": "Data flags",
     })
     st.download_button("Download this ranking (CSV)", t[cols].to_csv(index=False).encode("utf-8"),
@@ -2784,7 +3041,7 @@ def render_ex_validation(sub: pd.DataFrame, q: dict, outcomes: tuple, frozen: tu
             df = df[~(df["months_open_at_start"] < sm.MIN_MONTHS_OPEN)]
         loc_t = sm._first(df, ["occupancy", "revenue_per_turf_eq", "busy_tier"], min_n=5)
         vol_t = sm._first(df, ["monthly_revenue", "overall_tier"], min_n=5)
-        target = loc_t if q["rank_by"] == "location" else vol_t
+        target = loc_t if q["rank_by"] in ("location", "affluence_rent", "breakeven") else vol_t
         if target is None:
             st.warning(f"{src} has fewer than 5 usable venues for this ranking yet.")
             return
@@ -2962,6 +3219,15 @@ def render_existing_section() -> None:
     elif q["rank_by"] == "revenue":
         st.warning("No scraped revenue yet (run revenue.py). Ranking by volume instead.")
         q["rank_by"] = "volume"
+    if ECON_METHODS_CSV.exists():
+        econ = pd.read_csv(ECON_METHODS_CSV)
+        drop_dup = [c for c in econ.columns if c in sub.columns and c != "site_id"]
+        sub = sub.merge(econ.drop(columns=drop_dup), on="site_id", how="left")
+    for rk_col, sc_col in (("rank_affluence_rent", "affluence_rent_vs_noida73"), ("rank_breakeven", "viability_margin_pts")):
+        if sc_col in sub.columns:
+            sub[rk_col] = sub[sc_col].rank(ascending=False, method="min", na_option="bottom").astype(int)
+        else:
+            sub[rk_col] = sub["rank_location"] if "rank_location" in sub else np.arange(1, len(sub) + 1)
     rank_col, score_col = _rank_col(q["rank_by"])
 
     frozen = load_frozen(_files_sig(sorted(sm.PRED_DIR.glob("site_predictions_*.csv"))))
@@ -2976,21 +3242,99 @@ def render_existing_section() -> None:
     outcomes = load_outcomes(_files_sig([sm.ACTUALS, sm.CEO_RATINGS]))
 
     n = len(sub)
-    st.caption(f"{n} venues ranked by **{RANK_BY[q['rank_by']].lower()}** from the team's scrape only. Then "
-               "checked against PlayAll's own results.")
-    top = sub.loc[sub[rank_col].idxmin()]
-    moved = int((sub["frozen_rank"] != sub[rank_col]).sum()) if frozen else 0
-    if outcomes[1] is not None:
-        val_kpi = ("Validation", "Results loaded", outcomes[0])
-    else:
-        val_kpi = ("Validation", "Awaiting CEO", "figures or 1–5 ratings")
-    kpi_cards([
-        ("Venues ranked", str(n), f"{sub['city'].nunique()} cities · {int((sub['data_flags'] != '').sum())} with map gaps"),
-        ("Top venue", _short(top["venue"]), f"{top['city']} · score {top['location_score']:+.2f}"),
-        ("Frozen ranking", frozen[0].removeprefix("site_predictions_").removesuffix(".csv") if frozen else "—",
-         f"{moved} of {n} venues moved by your settings" if frozen else "run site_model.py predict"),
-        val_kpi,
-    ])
+    st.markdown(
+        "**Model & Training Dataset:** Venues are ranked by **RidgeRivalsOnly** (L2-regularised Ridge regression, "
+        "fitted overall and separately for **Badminton**, **Turfs**, and **Pickleball**) across **14 location & venue "
+        "features** — 15-min drive catchment population, household density, young share (14–30), working-age share, "
+        "rival peak booking rate, competitor venue count & court capacity, PlayAll overlap, 10-min OSM schools & "
+        "offices, host type, venue age, and deduplicated physical court inventory. The model is trained **100% on "
+        "completed rival bookings** (**542 Hudle Delhi NCR venues with 28 completed past days** of actual slot "
+        "occupancy + **222 Playo rivals**, 764 rivals total) with **zero forward-looking PlayAll data and zero "
+        "synthetic data**. Verified **5-fold out-of-sample CV** strictly on the 542 completed 28-day Hudle venues: "
+        "**Overall ρ = +0.435** (+0.472 on active venues ≥ 1 hr/day, *p* = 2.1×10⁻²⁶), **Turfs ρ = +0.513** (*n*=294), "
+        "**Badminton ρ = +0.442** (+0.508 active, *n*=159), and **Pickleball ρ = +0.411** (*n*=219)."
+    )
+
+    with st.expander("Historical ground-truth check — PlayAll Noida 73 (only live trading site with past scrapes)", expanded=True):
+        val_rows = pd.DataFrame([
+            {
+                "PlayAll Noida 73 (Past Scrape)": "Combined — All Active Sports (365d)",
+                "Model Demand Pctile": "62nd",
+                "Actual Util (Past)": "40.8%",
+                "Expected (Hudle Active Scale)": "20.0%",
+                "Gap (Actual − Expected)": "+20.8 pts",
+                "Assessment": "Directionally right (above-avg venue); ~2× higher % due to channel scale",
+            },
+            {
+                "PlayAll Noida 73 (Past Scrape)": "↳ Badminton (4 courts, 365d)",
+                "Model Demand Pctile": "41st",
+                "Actual Util (Past)": "70.2%",
+                "Expected (Hudle Active Scale)": "23.0%",
+                "Gap (Actual − Expected)": "+47.2 pts",
+                "Assessment": "Under-predicted — strong local academy/repeat demand + 100% channel capture",
+            },
+            {
+                "PlayAll Noida 73 (Past Scrape)": "↳ Box Cricket (1 turf, 365d)",
+                "Model Demand Pctile": "48th",
+                "Actual Util (Past)": "44.3%",
+                "Expected (Hudle Active Scale)": "13.6%",
+                "Gap (Actual − Expected)": "+30.7 pts",
+                "Assessment": "Mid-pack rank is reasonable; absolute % higher due to 100% channel capture",
+            },
+            {
+                "PlayAll Noida 73 (Past Scrape)": "↳ Pickleball (3 courts, 242d)",
+                "Model Demand Pctile": "64th",
+                "Actual Util (Past)": "9.4%",
+                "Expected (Hudle Active Scale)": "14.2%",
+                "Gap (Actual − Expected)": "-4.8 pts",
+                "Assessment": "Close on % (matches 9.4% Hudle-all); still ramping up since Apr 2026",
+            },
+        ])
+        st.dataframe(val_rows, hide_index=True, width="stretch")
+        st.markdown(
+            "**Is the result correct or not?** **Partially — right on overall direction, off on absolute % scale and Badminton rank.** "
+            "The model correctly flags Noida 73 as an above-average venue overall (62nd percentile vs. 40.8% actual utilisation) and lands within 4.8 pts on Pickleball (9.4% actual vs. 14.2% Hudle-active / 9.4% Hudle-all). "
+            "However, it **under-predicts Badminton** (41st pctile vs. 70.2% actual) and **under-states absolute utilisation by ~2×–3×** on mature sports because Hudle's 28-day baseline only sees bookings placed via the Hudle aggregator (19.3% active mean), whereas PlayAll's API sees 100% of bookings (app + walk-ins + academies). "
+            "*Note: FPGS Gurugram 64 was excluded from validation because it had 0 / 3,192 bookings over 21 days (not trading yet).*"
+        )
+
+    if ECON_BENCHMARK_JSON.exists():
+        import json as _json
+        bm = _json.loads(ECON_BENCHMARK_JSON.read_text(encoding="utf-8"))
+        cv_m = {m["id"]: m for m in bm.get("hudle_542_cv_benchmark", {}).get("methods", [])}
+        n73_bm = bm.get("playall_noida73_check", {})
+        with st.expander("3-Method Benchmark (542 Completed Hudle Venues + Noida 73 Ground Truth)", expanded=False):
+            m1 = cv_m.get("current_demand", {})
+            m2 = cv_m.get("teammate_affluence_rent", {})
+            m3 = cv_m.get("improved_breakeven_demand", {})
+            bm_df = pd.DataFrame([
+                {
+                    "Method": "1. Current: RidgeRivalsOnly (14 features)",
+                    "542-Hudle OOS ρ": f"{m1.get('oos_rho_all', 0):+.3f}",
+                    "Active-285 OOS ρ": f"{m1.get('oos_rho_active', 0):+.3f}",
+                    "Noida 73 Score & Rank": f"62nd pct (#{n73_bm.get('method_1_rank_of_32', '—')} of 32) · Hudle exp 20.0%",
+                    "Verdict": "Best pure demand/occupancy predictor; separates Noida 73 clearly.",
+                },
+                {
+                    "Method": "2. Keshav's Method: Affluence / Cost (vs. Noida 73)",
+                    "542-Hudle OOS ρ": f"{m2.get('oos_rho_all', 0):+.3f} (mkt-only {m2.get('market_rent_only_rho_all', 0):+.3f})",
+                    "Active-285 OOS ρ": f"{m2.get('oos_rho_active', 0):+.3f} (mkt-only {m2.get('market_rent_only_rho_active', 0):+.3f})",
+                    "Noida 73 Score & Rank": f"{n73_bm.get('method_2_vs_noida73', 1.0):.2f}× (#{n73_bm.get('method_2_rank_of_33', '—')} of 33)",
+                    "Verdict": "Good price-vs-rent intuition, but needs catchment & competition controls when used standalone.",
+                },
+                {
+                    "Method": "3. Combined Build: Break-Even % + Rivals Demand",
+                    "542-Hudle OOS ρ": f"Demand {m3.get('demand_oos_rho_all', 0):+.3f} (Margin {m3.get('oos_rho_all', 0):+.3f})",
+                    "Active-285 OOS ρ": f"Demand {m3.get('demand_oos_rho_active', 0):+.3f}",
+                    "Noida 73 Score & Rank": f"Break-even {n73_bm.get('method_3_breakeven_util_pct', 0):.1f}% vs. Actual {n73_bm.get('actual_365d_util_pct', 40.8):.1f}%",
+                    "Verdict": "Builds on Keshav's insight: preserves +0.435/+0.472 demand accuracy & adds real rent hurdle (46.2% BE vs. 40.8% Noida 73 actual).",
+                },
+            ])
+            st.dataframe(bm_df, hide_index=True, width="stretch")
+            st.caption(
+                "Switch **Rank venues by** in the left sidebar to test any of the 3 methods across all 32 venues."
+            )
+
     if n < 3:
         st.warning("Pick at least 3 venues to rank.")
         _ex_remember()
@@ -3182,20 +3526,37 @@ def render_lookup_section() -> None:
     st.subheader(f"{name} · {city}")
     kpi_cards([
         ("Residents, 15-min drive", g("pop_car15"), f"{g('area_km2_car15', '{:.1f}')} km² · 10 min: {g('pop_car10')}"),
-        ("Ages 14–30, 15-min drive", g("young_14_30_car15"), f"12–20: {g('young_12_20_car15')} (district-level share)"),
-        ("Households, 15-min drive", g("households_car15"), "population ÷ 4.4 (national placeholder)"),
-        ("Residents, 15-min walk", g("pop_walk15"), f"{g('area_km2_walk15', '{:.1f}')} km²"),
+        ("Ages 14–30 / 25–59 (15-min)", f"{g('young_14_30_car15')} / {g('working_25_59_car15')}",
+         f"young {g('young_14_30_share_car15', '{:.0%}')} · working {g('working_25_59_share_car15', '{:.0%}')}"),
+        ("Households, 15-min drive", g("households_car15"),
+         f"10-min density: {g('hh_density_car10')} hh/km² (Census {r.get('household_size_used', 4.45)}/hh)"),
+        ("OSM Schools / Offices (10-min)", f"{g('osm_schools_car10')} / {g('osm_offices_car10')}",
+         f"Nearest metro: {g('metro_km', '{:.1f}')} km ({r.get('metro_station', '—')})"),
         (("Property price", g("property_inr_per_sqft", "₹{:,.0f}/sq ft"),
           f"residential sale, nearest priced locality {g('price_nearest_km', '{:.1f}')} km away")
          if r.get("property_inr_per_sqft") else
-         ("Affluence (satellite)", g("affluence_city_pct_car15", "{:.0f}th pct"),
-          "within city · weak; no priced locality within 2 km")),
-        ("Playo rivals, 15-min drive", g("playo_venues_car15"),
-         f"{g('playo_booked_share_car15', '{:.0%}')} of evening slots booked · "
-         f"scrape covers {g('playo_coverage_car15', '{:.0%}')}"),
+         ("Affluence (satellite)", g("affluence_index_car15", "{:.0f}th pct (natl)"),
+          f"RWI {g('rwi_car15', '{:.2f}')} · GHSL {g('res_m3_per_cap_car15', '{:.1f}')} m³/cap")),
+        ("Rivals (Playo 15m / Hudle city)", f"{g('playo_venues_car15')} / {g('hudle_tier1_city_venues', '{:,.0f}')}",
+         f"{g('playo_booked_share_car15', '{:.0%}')} Playo booked · Hudle median start: {g('hudle_tier1_median_price_inr', '₹{:,.0f}')}"),
+        ("Climate (2025 Open-Meteo)", r.get("climate_indoor_bias", "—"),
+         f"{g('annual_rain_mm', '{:,.0f}')} mm rain ({g('rainy_days_5mm')}d) · {g('hot_days_38c')}d ≥38°C"),
         ("Nearest PlayAll venue", g("nearest_playall_min", "{:.0f} min"),
          f"{r.get('nearest_playall', '—')} · {r.get('playall_within_15min', 0)} within 15 min"),
     ])
+    if pd.notna(r.get("dm_demand_pctile")):
+        sp_bits = []
+        if pd.notna(r.get("dm_badminton_pctile")):
+            sp_bits.append(f"Badminton **{r['dm_badminton_pctile']:.0f}th pct**")
+        if pd.notna(r.get("dm_turf_pctile")):
+            sp_bits.append(f"Turfs **{r['dm_turf_pctile']:.0f}th pct**")
+        if pd.notna(r.get("dm_pickleball_pctile")):
+            sp_bits.append(f"Pickleball **{r['dm_pickleball_pctile']:.0f}th pct**")
+        sp_line = (" · Sport models: " + " | ".join(sp_bits)) if sp_bits else ""
+        st.success(
+            f"**Unified Rivals-Only Demand Model (542 completed 28d Hudle + 222 Playo rivals · zero forward PlayAll data):** "
+            f"**{r['dm_demand_pctile']:.0f}th percentile** overall{sp_line}"
+        )
     if (r.get("playo_coverage_car15") or 0) < 0.9:
         st.caption("⚠️ The team's Playo scrape covers only part of this catchment, so rival counts are a floor. "
                    "Add the point to the scrape list (data/pipelines/playo_scrape_centres.csv) for full numbers.")
@@ -3205,11 +3566,16 @@ def render_lookup_section() -> None:
         me = sc[sc["hub_name"] == name].iloc[0]
         peers = sc[sc["city"] == city]
         better = int((peers["demand_score"] > me["demand_score"]).sum())
-        st.markdown(
-            f"**Predicted demand score: {fnum(me['demand_score'])} ({me['recommendation']})** · ranks "
-            f"{better + 1} of {len(peers)} in {city} under section ②'s default model "
-            f"(blended catchment, WorldPop population). Affluence and metro access for a new point are unknown: "
-            f"affluence takes the city median and metro counts as none.")
+        if pd.notna(r.get("dm_demand_pctile")):
+            with st.expander("Legacy Section ② neighbourhood score (for comparison)", expanded=False):
+                st.caption(
+                    f"Legacy hand-weighted score: **{fnum(me['demand_score'])} ({me['recommendation']})** · ranks "
+                    f"{better + 1} of {len(peers)} in {city} (blended catchment, WorldPop; metro=none, city-median affluence)."
+                )
+        else:
+            st.markdown(
+                f"**Predicted demand score: {fnum(me['demand_score'])} ({me['recommendation']})** · ranks "
+                f"{better + 1} of {len(peers)} in {city} under section ②'s default model.")
 
     m = make_base_map([lat, lon], 12, basemap)
     if r.get("isochrones", {}).get("features"):
@@ -3245,7 +3611,7 @@ def render_lookup_section() -> None:
                    + f"{_swatch('#9e9e9e')}OpenStreetMap facility (often school / park grounds)<br>★ PlayAll venue"))
     st_folium(m, key=f"lk_result_{lat}_{lon}", height=520, use_container_width=True, returned_objects=[])
 
-    t1, t2, t3 = st.tabs(["Competitors by sport", "PlayAll venues nearby", "All numbers"])
+    t1, t2, t3, t4 = st.tabs(["Competitors by sport", "PlayAll venues nearby", "Sports Mix & Revenue Estimate", "All numbers"])
     with t1:
         sports = ["box_cricket", "futsal", "badminton", "pickleball", "basketball", "table_tennis"]
         st.dataframe(pd.DataFrame({
@@ -3259,6 +3625,162 @@ def render_lookup_section() -> None:
         st.dataframe(r.get("playall_nearby", pd.DataFrame()), hide_index=True, width="stretch",
                      column_config={"drive_min": st.column_config.NumberColumn("Drive (min, free-flow)", format="%.0f")})
     with t3:
+        import sports_mix as smx
+        st.caption(
+            "Site-specific sports mix recommendation using this point's live catchment signals "
+            "(WorldPop young share, Meta affluence, and Playo rivals). Adjust site constraints below:"
+        )
+        lc1, lc2, lc3, lc4 = st.columns(4)
+        lk_area = lc1.number_input("Usable area (sq.ft)", 2000, 100000, 14000, 1000, key=f"lk_area_{lat}_{lon}")
+        lk_host = lc2.selectbox("Host type", ["standalone", "school", "college", "mall"], key=f"lk_host_{lat}_{lon}")
+        lk_far = lc3.checkbox("Construction / FAR allowed", value=(lk_host == "standalone"), key=f"lk_far_{lat}_{lon}")
+        lk_rect = lc4.checkbox("Rectangular ground", value=True, key=f"lk_rect_{lat}_{lon}")
+        lc5, lc6, lc7 = st.columns(3)
+        lk_bb = lc5.checkbox("Existing basketball court (for Pickleball overlay)", value=(lk_host in ("school", "college")),
+                             key=f"lk_bb_{lat}_{lon}")
+        ultra_prime = lc6.checkbox("Ultra-prime micro-market (e.g. South Mumbai / Lutyens)", value=False,
+                                   key=f"lk_up_{lat}_{lon}")
+        def_rent = float(r.get("rent_ultra_prime_inr_sqft_mo" if ultra_prime else "rent_benchmark_inr_sqft_mo") or 60.0)
+        if lk_host in ("school", "college"):
+            def_rent = 0.0
+        rent_sqft = lc7.number_input("Est. rent (₹/sq.ft/mo, editable)", 0.0, 1500.0, def_rent, 10.0,
+                                     key=f"lk_rent_{lat}_{lon}_{ultra_prime}_{lk_host}",
+                                     help="Editable guardrail from data/pipelines/commercial_rents.csv; override with actual broker quote.")
+        pop15 = float(r.get("pop_car15") or 1)
+        y15 = float(r.get("young_14_30_car15") or 0)
+        y_share = (y15 / pop15) if pop15 > 0 else 0.30
+        rec = smx.recommend_sports_mix(
+            smx.SiteConstraints(
+                usable_area_sqft=float(lk_area), construction_permitted=lk_far,
+                is_rectangular=lk_rect, has_existing_basketball_court=lk_bb, host_type=lk_host,
+            ),
+            smx.LocalMarketSignals(
+                city=str(city or "Delhi"),
+                affluence_rwi=float(r.get("rwi_car15") or 1.0),
+                young_share=y_share,
+                schools_10min=int(r.get("osm_schools_car10") or 0),
+                offices_10min=int(r.get("osm_offices_car10") or 0),
+                rival_venues_5km=int(r.get("playo_venues_car15") or 0) + int(r.get("hudle_tier1_city_venues") or 0),
+                rival_booked_share=float(r.get("playo_booked_share_car15") or 0.15),
+            ),
+        )
+        est_rc = rec.irr_inputs["est_prime_ratecard_inr_month"]
+        eval_method = st.radio(
+            "Evaluation method",
+            [
+                "Combined Build: Break-Even Occupancy + Rivals Demand (Recommended)",
+                "Keshav's Method: Affluence / Cost Ratio (vs. Noida 73)",
+                "Current: Scenario Utilisation Stress-Test",
+            ],
+            horizontal=True,
+            key=f"lk_eval_method_{lat}_{lon}",
+        )
+        opex_col, _ = st.columns([1, 2])
+        fixed_opex_mo = opex_col.number_input(
+            "Monthly fixed opex (₹, staff + utilities)",
+            0, 500000, 75000, 5000,
+            key=f"lk_opex_{lat}_{lon}",
+            help="Added to monthly rent when computing Break-Even Occupancy %.",
+        )
+        est_rent_mo = float(lk_area) * float(rent_sqft)
+        total_cost_mo = est_rent_mo + float(fixed_opex_mo)
+
+        if eval_method.startswith("Combined"):
+            # Note: est_rc is ~116h prime/mo; full-day bookable commercial ratecard is roughly 1.8x prime ratecard
+            est_fullday_rc = est_rc * 1.8
+            be_prime_pct = (total_cost_mo / est_rc * 100.0) if est_rc > 0 else np.nan
+            be_fullday_pct = (total_cost_mo / est_fullday_rc * 100.0) if est_fullday_rc > 0 else np.nan
+            dm_pct = r.get("dm_demand_pctile")
+            # Interpolate Hudle-active expected floor from 542-Hudle active range (~6% at p10, ~20% at p62, ~31% at p97)
+            hudle_floor = float(np.clip(6.0 + (float(dm_pct) / 100.0) * 26.0, 5.0, 35.0)) if pd.notna(dm_pct) else np.nan
+            rm1, rm2, rm3, rm4, rm5 = st.columns(5)
+            rm1.metric("Recommended Surfaces", rec.total_surfaces)
+            rm2.metric("Space Used", f"{rec.sqft_used:,} sq.ft")
+            rm3.metric("Total Monthly Cost", f"₹{total_cost_mo / 1e5:.2f}L / mo",
+                       delta=f"Rent ₹{est_rent_mo/1e5:.2f}L + Opex ₹{fixed_opex_mo/1e5:.2f}L")
+            rm4.metric("Break-Even Util (Full-Day)", f"{be_fullday_pct:.1f}%" if np.isfinite(be_fullday_pct) else "—",
+                       delta=f"Prime-only BE: {be_prime_pct:.1f}%" if np.isfinite(be_prime_pct) else None)
+            rm5.metric("Noida 73 Actual Benchmark", "40.8% (365d)",
+                       delta=f"{40.8 - be_fullday_pct:+.1f} pts vs. Noida 73 actual" if np.isfinite(be_fullday_pct) else None)
+            pct_str = f"**{dm_pct:.0f}th percentile**" if pd.notna(dm_pct) else "**N/A**"
+            floor_str = f" (Hudle aggregator floor ~{hudle_floor:.0f}%)" if np.isfinite(hudle_floor) else ""
+            if np.isfinite(be_fullday_pct):
+                if be_fullday_pct <= 25.0:
+                    st.success(
+                        f"**Strong Unit Economics ({be_fullday_pct:.1f}% full-day break-even)** · Catchment demand ranks at "
+                        f"{pct_str}{floor_str}. Even modest occupancy covers rent + ₹{fixed_opex_mo:,.0f} opex."
+                    )
+                elif be_fullday_pct <= 45.0:
+                    st.info(
+                        f"**Moderate Hurdle ({be_fullday_pct:.1f}% full-day break-even)** · Close to Noida 73's 40.8% "
+                        f"proven actuals. Catchment demand is {pct_str}{floor_str}; verify peak anchor demand before signing."
+                    )
+                else:
+                    st.error(
+                        f"**High Rent Trap ({be_fullday_pct:.1f}% full-day break-even > 45%)** · Requires above-Noida-73 "
+                        f"occupancy just to cover rent + opex. Negotiate rent down or switch to a school rev-share deal."
+                    )
+        elif eval_method.startswith("Keshav"):
+            rwi_pt = float(r.get("rwi_car15") or 1.0)
+            aff_val_pt = max(rwi_pt, 0.05) * 100.0
+            eff_rent_pt = float(rent_sqft) * (0.35 if lk_host in ("school", "college") else 1.0)
+            if eff_rent_pt > 0:
+                ratio_pt = aff_val_pt / eff_rent_pt
+                n73_mult = ratio_pt / 1.649   # Noida 73 baseline ratio (107.2 / 65.0 = 1.649)
+            else:
+                ratio_pt, n73_mult = np.nan, np.nan
+            rm1, rm2, rm3, rm4, rm5 = st.columns(5)
+            rm1.metric("Meta RWI (15-min)", f"{rwi_pt:.2f}")
+            rm2.metric("Effective Rent", f"₹{eff_rent_pt:.0f} / sq.ft",
+                       delta="0.35× institutional" if lk_host in ("school", "college") else "1.0× commercial")
+            rm3.metric("Affluence / Cost Ratio", f"{ratio_pt:.2f}" if np.isfinite(ratio_pt) else "∞ (₹0 rent)")
+            rm4.metric("vs. Noida 73 (1.00×)", f"{n73_mult:.2f}×" if np.isfinite(n73_mult) else "—")
+            rm5.metric("Rivals Demand Pctile", f"{r['dm_demand_pctile']:.0f}th" if pd.notna(r.get("dm_demand_pctile")) else "—")
+            st.info(
+                "**542-Hudle Benchmark Note:** Keshav's `Affluence / Cost` captures rent sensitivity cleanly, "
+                "but on its own has ρ = −0.045 (market rent) / +0.212 (host-adjusted) against real occupancy — "
+                "use the Combined Build tab alongside `RidgeRivalsOnly` (ρ = +0.435 / +0.472) for catchment demand."
+            )
+        else:
+            scen_u = st.slider(
+                "Scenario prime utilisation assumption (for rent feasibility stress-test)",
+                min_value=10, max_value=85, value=45, step=5, format="%d%%",
+                key=f"lk_scen_u_{lat}_{lon}",
+                help="Explicit user scenario input (no forward PlayAll data used). Adjust to test break-even rent.",
+            ) / 100.0
+            est_rev_mo = est_rc * scen_u
+            rent_pct = (est_rent_mo / est_rev_mo * 100.0) if est_rev_mo > 0 else np.nan
+            max_rent_pct = float(r.get("max_viable_rent_pct_rev") or 35.0)
+
+            rm1, rm2, rm3, rm4, rm5 = st.columns(5)
+            rm1.metric("Recommended Surfaces", rec.total_surfaces)
+            rm2.metric("Space Used", f"{rec.sqft_used:,} sq.ft")
+            rm3.metric("Demand Signal", rec.demand_signal_tier)
+            rm4.metric("Est. Prime Rate-Card", f"₹{est_rc / 1e5:.2f}L / mo")
+            rm5.metric("Est. Monthly Rent", f"₹{est_rent_mo / 1e5:.2f}L / mo",
+                       delta=f"{rent_pct:.0f}% of est. rev" if np.isfinite(rent_pct) and est_rent_mo > 0 else "Rev-share / ₹0 rent",
+                       delta_color="inverse" if (np.isfinite(rent_pct) and rent_pct > max_rent_pct) else "normal")
+            if est_rent_mo > 0 and np.isfinite(rent_pct):
+                if rent_pct > max_rent_pct:
+                    st.error(
+                        f"**Rent Guardrail FAILED ({rent_pct:.0f}% > {max_rent_pct:.0f}% max):** "
+                        f"Est. rent (₹{est_rent_mo / 1e5:.2f}L/mo at ₹{rent_sqft:.0f}/sq.ft) is too high relative to "
+                        f"estimated sports revenue (~₹{est_rev_mo / 1e5:.2f}L/mo). Standalone lease is unfeasible here — "
+                        f"pursue a zero-rent revenue-share school/club/rooftop partnership instead."
+                    )
+                else:
+                    st.success(f"**Rent Guardrail PASSED ({rent_pct:.0f}% ≤ {max_rent_pct:.0f}% max)** at ₹{rent_sqft:.0f}/sq.ft/mo.")
+        if rec.allocations:
+            st.dataframe(
+                pd.DataFrame([a.__dict__ for a in rec.allocations])[
+                    ["sport", "courts", "role", "capex_tier", "est_rate_inr_hr", "sqft_allocated", "rationale"]
+                ],
+                hide_index=True, width="stretch",
+                column_config={"est_rate_inr_hr": st.column_config.NumberColumn("Est. ₹/hr", format="₹%d")},
+            )
+        for w in rec.warnings:
+            st.warning(w)
+    with t4:
         flat = {k: v for k, v in r.items() if not isinstance(v, (pd.DataFrame, dict, list))}
         st.dataframe(pd.DataFrame({"Statistic": list(flat), "Value": [str(v) for v in flat.values()]}),
                      hide_index=True, width="stretch", height=480)

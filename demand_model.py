@@ -83,8 +83,9 @@ VENUE_VARS = [
     ("f_host_school", "Host: school or college campus"),
     ("f_host_mall", "Host: mall"),
     ("f_age", "Venue age (log months since first booking)"),
+    ("f_inventory", "Venue inventory (log active physical courts/surfaces)"),
 ]
-PREDICT_AS = {"host_type": "standalone", "venue_age_months": 24.0}   # scenario for candidate sites
+PREDICT_AS = {"host_type": "standalone", "venue_age_months": 24.0, "active_surfaces": 4.0}   # scenario for candidate sites
 # In the schema but not in the utilisation score, and why
 SCHEMA_NOT_SCORED = {
     "Drive-time accessibility (High, 4.0)": "defines the catchment (15-min car isochrone) rather than a scored term",
@@ -185,6 +186,7 @@ def _raw_features(df: pd.DataFrame) -> pd.DataFrame:
     out["f_host_school"] = host.isin(["school", "college"]).astype(float)
     out["f_host_mall"] = (host == "mall").astype(float)
     out["f_age"] = np.log1p(df["venue_age_months"].fillna(PREDICT_AS["venue_age_months"]))
+    out["f_inventory"] = np.log1p(df["venue_inventory"].fillna(PREDICT_AS["active_surfaces"]).clip(lower=0))
     out["f_hudle_excl"] = df["is_hudle_exclusive"].astype(float).fillna(0.0)
     out["f_metro"] = -np.log1p(df["metro_km"])
     out["f_aff"] = df["rwi_car15"]
@@ -249,6 +251,10 @@ def load_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
     ex = reg["kind"] == "existing"
     reg.loc[ex, "host_type"] = reg.loc[ex, "host_type"].fillna(reg.loc[ex, "loc_id"].map(_playall_host()))
     reg.loc[ex, "venue_age_months"] = reg.loc[ex, "venue_age_months"].fillna(reg.loc[ex, "loc_id"].map(_playall_listing_age()))
+    perf_inv = pd.read_csv(FEAT / "venue_performance.csv").dropna(subset=["site_id"]).set_index("site_id")
+    inv_col = "active_surfaces" if "active_surfaces" in perf_inv else "courts"
+    reg["venue_inventory"] = np.nan
+    reg.loc[ex, "venue_inventory"] = reg.loc[ex, "loc_id"].map(perf_inv[inv_col]).astype(float)
     reg["is_hudle_exclusive"] = 1.0       # PlayAll's label is its own platform: every booking is seen (candidates too)
 
     rl = pd.read_csv(FEAT / "rival_locations.csv")
@@ -259,6 +265,7 @@ def load_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
     riv["source"] = "playo"
     riv["is_hudle_exclusive"] = 0.0       # unknown for Playo: treated as not exclusive
     riv["venue_age_months"] = np.nan      # unknown for Playo
+    riv["venue_inventory"] = (riv["turf_eq"].fillna(2.0) * 1.5).clip(lower=1.0, upper=20.0)
     hl, hf = FEAT / "hudle_rival_locations.csv", FEAT / "hudle_rival_features.csv"
     if hl.exists() and hf.exists():
         h = pd.read_csv(hl).merge(pd.read_csv(hf), on="loc_id")
@@ -269,6 +276,8 @@ def load_tables() -> tuple[pd.DataFrame, pd.DataFrame]:
         hv = pd.read_csv(HUDLE_VENUES).set_index("venue_uuid")
         h["is_hudle_exclusive"] = h["hudle_venue_uuid"].map(hv["is_hudle_exclusive"]).astype(float)
         h["venue_age_months"] = _months_since(h["created_at"])
+        rel = h["released_share"].fillna(1.0).clip(lower=0.25)
+        h["venue_inventory"] = (h["bookable_hours"] / (28.0 * 16.0 * rel)).clip(lower=1.0, upper=20.0)
         riv = pd.concat([riv, h], ignore_index=True)
     if "host_type" not in riv:
         riv["host_type"] = np.nan
@@ -300,6 +309,12 @@ def labels(reg: pd.DataFrame, riv: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataF
     for c in ["utilisation", "utilisation_oneoff", "booked_inr", "ratecard_inr", "court_hours_available",
               "booked_inr_month", "yield", "booked_inr_per_court_hour", "rank_revenue", "venue"]:
         pa[c] = pa["loc_id"].map(perf[c])
+    # Use Full-Day Cleaned utilisation as the forward model target (prime-only forward is too truncated: rho 0.13 vs 0.48)
+    if "fullday_utilisation" in perf.columns:
+        pa["utilisation"] = pa["loc_id"].map(perf["fullday_utilisation"])
+        pa["ratecard_inr"] = pa["loc_id"].map(perf["fullday_ratecard_inr"])
+        pa["booked_inr"] = pa["loc_id"].map(perf["fullday_booked_inr"])
+        pa["court_hours_available"] = pa["loc_id"].map(perf["court_hours_available_fullday"])
     pa["w"] = 1.0
     hist = FEAT / "venue_performance_hist.csv"
     if hist.exists():
@@ -624,10 +639,12 @@ class EBM(Model):
         return out
 
 
-MODELS = [OverallMean, CityMean, Scorecard, Analogs, RidgePlayAll, RidgePlayAllPrior, RidgePooled, RidgePooledPrior,
-          RidgeRivalsOnly]
-BENCH_MODELS = [RidgePooledPrior, RidgeInteract, LGBMShallow, EBM, RidgeRivalsOnly]
-CHALLENGERS = {RidgeInteract.name, LGBMShallow.name, EBM.name}
+# Only models that NEVER train on forward-looking PlayAll data:
+# - Scorecard: Excel Master Data Schema weights (no fitting)
+# - RidgeRivalsOnly: trained 100% on completed 28-day Hudle + Playo rival bookings
+MODELS = [Scorecard, RidgeRivalsOnly]
+BENCH_MODELS = [RidgeRivalsOnly]
+CHALLENGERS: set[str] = set()
 BASELINES = {OverallMean.name, CityMean.name}
 
 
@@ -646,7 +663,7 @@ def boot_ci(a, b, n=2000, seed=0) -> tuple[float, float]:
 
 
 LABELS = {   # target column → (description, rate-card ₹ column, booked ₹ column)
-    "utilisation": ("forward 30 days (previous label)", "ratecard_inr", "booked_inr"),
+    "utilisation": ("forward 30 days (full-day cleaned)", "ratecard_inr", "booked_inr"),
     "util_hist": ("historical: steady-state last 12 months", "ratecard_hist", "booked_hist"),
     "util_hist_oneoff": ("historical: one-off bookings, last 8 weeks", "ratecard_hist", "booked_hist"),
 }
@@ -869,11 +886,12 @@ def export_options(pa: pd.DataFrame, cv: pd.DataFrame, oofs: dict, bm: pd.DataFr
     g = cv[(cv["label"] == target) & (cv["folds"] == FOLDS_MAIN) & ~cv["model"].isin(BASELINES)]
     for _, r in g.iterrows():
         add(r, oofs[(target, r["features"], r["rivals"])][1][r["model"]], city_rho(cv, r), np.nan, "grid")
-    sp = bm[bm["folds"] == f"spatial blocks ({N_BLOCKS})"]
-    for _, r in bm[bm["folds"] == FOLDS_MAIN].iterrows():
-        s = sp.loc[(sp["rivals"] == r["rivals"]) & (sp["model"] == r["model"]), "rho_utilisation"]
-        add(r, bm_oofs[(r["rivals"], FOLDS_MAIN)][r["model"]], city_rho(bm, r),
-            float(s.iat[0]) if len(s) else np.nan, "benchmark")
+    if bm is not None and len(bm):
+        sp = bm[bm["folds"] == f"spatial blocks ({N_BLOCKS})"]
+        for _, r in bm[bm["folds"] == FOLDS_MAIN].iterrows():
+            s = sp.loc[(sp["rivals"] == r["rivals"]) & (sp["model"] == r["model"]), "rho_utilisation"]
+            add(r, bm_oofs[(r["rivals"], FOLDS_MAIN)][r["model"]], city_rho(bm, r),
+                float(s.iat[0]) if len(s) else np.nan, "benchmark")
     wide.to_csv(PRED / "demand_model_options.csv", index=False)
     pd.DataFrame(meta).round(3).to_csv(PRED / "demand_model_options_meta.csv", index=False)
 
@@ -887,7 +905,7 @@ PREVIOUS_RUN = {"rho": 0.47, "mae": 9.8, "model": "Ridge, 31 PlayAll venues, shr
 PRODUCTION = (RidgeRivalsOnly.name, "new: 10 location + host type + age", "Playo + Hudle")
 
 
-def main() -> None:
+def main(skip_benchmark: bool = False) -> None:
     reg, riv0 = load_tables()
     pa_all, riv = labels(reg, riv0)
     has_hist = "util_hist" in pa_all
@@ -901,7 +919,7 @@ def main() -> None:
     if (riv["source"] == "hudle").any():
         rival_sets["Playo + Hudle"] = ["playo", "hudle"]
     print("Rivals: " + ", ".join(f"{k} {int((riv['source'] == k).sum())}" for k in riv["source"].unique()))
-    pooled = [RidgePooled, RidgePooledPrior, RidgeRivalsOnly]   # the models that use rival rows
+    pooled = [RidgeRivalsOnly]   # strictly rivals-only (zero forward PlayAll training)
     cvs, oofs = [], {}
     for target in targets:
         pa = pa_all.dropna(subset=[target]).reset_index(drop=True)
@@ -946,7 +964,7 @@ def main() -> None:
                      "best model": b["model"],
                      "rho": b["rho_utilisation"], "ci90": f"{b['rho_ci90_low']:+.2f} to {b['rho_ci90_high']:+.2f}",
                      "MAE pts": b["mae_util_pts"],
-                     "baseline MAE": base_mae[t],
+                     "baseline MAE": float(base_mae[t]) if t in base_mae.index else np.nan,
                      "city-out rho": city["rho_utilisation"].iat[0] if len(city) else np.nan})
     head = pd.DataFrame(head)
     with pd.option_context("display.width", 250, "display.max_colwidth", 60):
@@ -960,27 +978,31 @@ def main() -> None:
 
     # Benchmark: Ridge vs challengers, identical splits, scored on the PlayAll venues only
     pa = pa_all.dropna(subset=[main_target]).reset_index(drop=True)
-    bm, bm_oofs = benchmark(pa, riv, main_target)
-    bm.round(3).to_csv(PRED / f"demand_benchmark_{stamp}.csv", index=False)
-    tab = bench_table(bm)
     c_main = cv[(cv["label"] == main_target) & (cv["model"] == chosen) & (cv["features"] == chosen_fs)
                 & (cv["rivals"] == chosen_rs)]
     prod = {"lovo": float(c_main.loc[c_main["folds"] == FOLDS_MAIN, "rho_utilisation"].iat[0]),
             "city": float(c_main.loc[c_main["folds"] == "leave one city out", "rho_utilisation"].iat[0])}
-    winner, dlog = bench_decision(tab, prod)
-    if winner and fixed:
-        dlog.append(f"{winner['model']} met the rule, but PRODUCTION fixes the model: logged, not adopted")
-        winner = None
-    with pd.option_context("display.width", 260, "display.max_colwidth", 62):
-        print(f"\nBenchmark · label = {LABELS[main_target][0]} · n = {len(pa)} PlayAll venues (all scores on these only) "
-              f"· features: {len(FEATURES_BENCH)} (13 + exclusivity + metro + affluence)")
-        print(tab.round(2).to_string(index=False))
-        print(f"\nProduction pick ({chosen} · {chosen_fs} · {chosen_rs}): LOVO rho {prod['lovo']:+.2f}, "
-              f"city-out rho {prod['city']:+.2f}")
-        print("Replacement rule: a challenger must beat its setup's Ridge baseline AND the production pick "
-              "on both LOVO and city-out rho")
-        for line in dlog:
-            print("  " + line)
+    if skip_benchmark:
+        bm, bm_oofs, tab, winner, dlog = pd.DataFrame(), {}, pd.DataFrame(), None, ["benchmark skipped (--skip-benchmark)"]
+        print("\nSkipping slow EBM/LightGBM benchmark (--skip-benchmark).")
+    else:
+        bm, bm_oofs = benchmark(pa, riv, main_target)
+        bm.round(3).to_csv(PRED / f"demand_benchmark_{stamp}.csv", index=False)
+        tab = bench_table(bm)
+        winner, dlog = bench_decision(tab, prod)
+        if winner and fixed:
+            dlog.append(f"{winner['model']} met the rule, but PRODUCTION fixes the model: logged, not adopted")
+            winner = None
+        with pd.option_context("display.width", 260, "display.max_colwidth", 62):
+            print(f"\nBenchmark · label = {LABELS[main_target][0]} · n = {len(pa)} PlayAll venues (all scores on these only) "
+                  f"· features: {len(FEATURES_BENCH)} (13 + exclusivity + metro + affluence)")
+            print(tab.round(2).to_string(index=False))
+            print(f"\nProduction pick ({chosen} · {chosen_fs} · {chosen_rs}): LOVO rho {prod['lovo']:+.2f}, "
+                  f"city-out rho {prod['city']:+.2f}")
+            print("Replacement rule: a challenger must beat its setup's Ridge baseline AND the production pick "
+                  "on both LOVO and city-out rho")
+            for line in dlog:
+                print("  " + line)
 
     # Final fit and predictions
     if winner:
@@ -1008,13 +1030,22 @@ def main() -> None:
     pred_reg.loc[cand, "f_host_school"] = 0.0
     pred_reg.loc[cand, "f_host_mall"] = 0.0
     pred_reg.loc[cand, "f_age"] = np.log1p(PREDICT_AS["venue_age_months"])
+    pred_reg.loc[cand, "f_inventory"] = np.log1p(PREDICT_AS["active_surfaces"])
     out = pred_reg[["loc_id", "kind", "name", "city", "lat", "lon"]].copy()
-    out["pred_utilisation"] = final.predict(pred_reg).round(3)
-    out["pred_low_p10"] = np.clip(out["pred_utilisation"] + lo_q, 0, 1).round(3)
-    out["pred_high_p90"] = np.clip(out["pred_utilisation"] + hi_q, 0, 1).round(3)
+    raw_scores = final.score(pred_reg)
+    out["demand_score"] = np.round(raw_scores, 3)
+    out["pctile_all"] = (pd.Series(raw_scores).rank(pct=True).to_numpy() * 100).round(0)
+    out["pctile_city"] = (pd.Series(raw_scores).groupby(pred_reg["city"].to_numpy()).rank(pct=True).to_numpy() * 100).round(0)
+    if has_hist:
+        out["pred_utilisation"] = final.predict(pred_reg).round(3)
+        out["pred_low_p10"] = np.clip(out["pred_utilisation"] + lo_q, 0, 1).round(3)
+        out["pred_high_p90"] = np.clip(out["pred_utilisation"] + hi_q, 0, 1).round(3)
+    else:
+        # Never publish forward-calibrated % utilisation when completed PlayAll actuals are absent
+        out["pred_utilisation"] = np.nan
+        out["pred_low_p10"] = np.nan
+        out["pred_high_p90"] = np.nan
     out["schema_score"] = sc.score(pred_reg).round(3)
-    out["pctile_all"] = (out["pred_utilisation"].rank(pct=True) * 100).round(0)
-    out["pctile_city"] = (out.groupby("city")["pred_utilisation"].rank(pct=True) * 100).round(0)
     out["ratecard_inr_per_court_hour"] = price_index(pred_reg, pa_all.dropna(subset=["utilisation"])).round(0)
     out["pred_inr_per_court_hour"] = (out["pred_utilisation"] * out["ratecard_inr_per_court_hour"]).round(0)
     out["drivers"] = drivers(final if hasattr(final, "sd") else sc, pred_reg)
@@ -1044,7 +1075,10 @@ def main() -> None:
         actual, rate_col, booked_col = ("utilisation_12m_steady", "ratecard_inr_month_12m_steady",
                                         "booked_inr_month_12m_steady")
     else:
-        actual, rate_col, booked_col = "utilisation", "ratecard_inr_month", "booked_inr_month"
+        if "fullday_utilisation" in rr.columns:
+            actual, rate_col, booked_col = "fullday_utilisation", "fullday_ratecard_inr_month", "fullday_booked_inr_month"
+        else:
+            actual, rate_col, booked_col = "utilisation", "ratecard_inr_month", "booked_inr_month"
     rr["expected_utilisation_oos"] = rr["site_id"].map(exp).round(3)
     rr["utilisation_vs_expected_pts"] = ((rr[actual] - rr["expected_utilisation_oos"]) * 100).round(1)
     rr["expected_booked_inr_month"] = (rr[rate_col] * rr["expected_utilisation_oos"]).round(0)
@@ -1063,6 +1097,8 @@ def main() -> None:
 
     model_json = {
         "date": stamp, "chosen": chosen, "feature_set": chosen_fs, "rivals": chosen_rs,
+        "calibrated_on_actuals": bool(has_hist),
+        "training_data_note": "Trained 100% on completed rival bookings (542 Hudle 28-day history + 222 Playo). Zero forward PlayAll data used in training.",
         "production_rule": ("set by PRODUCTION (decision 8 Dec 2026: rivals-only training, PlayAll as the test set)"
                             if fixed else "choose()"),
         "grid_pick": list(grid_pick),
@@ -1093,4 +1129,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(skip_benchmark="--skip-benchmark" in sys.argv)

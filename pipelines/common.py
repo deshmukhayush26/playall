@@ -117,12 +117,19 @@ def cached_request(namespace: str, method: str, url: str, *, payload: dict | Non
 
 
 def download(url: str, dest: Path, refresh: bool = False) -> Path:
-    """Stream a large file to disk (skips if already complete). Shows progress every 5%."""
+    """Stream a large file to disk (skips if already present locally). Shows progress every 5%."""
     global _SESSION
     dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists() and dest.stat().st_size > 0 and not refresh:
+        return dest
     _SESSION = _SESSION or session()
-    head = _SESSION.head(url, allow_redirects=True, timeout=60)
-    size = int(head.headers.get("Content-Length", 0))
+    try:
+        head = _SESSION.head(url, allow_redirects=True, timeout=60)
+        size = int(head.headers.get("Content-Length", 0))
+    except Exception:
+        if dest.exists() and dest.stat().st_size > 0:
+            return dest
+        size = 0
     if dest.exists() and not refresh and (size == 0 or dest.stat().st_size == size):
         return dest
     tmp = dest.with_suffix(dest.suffix + ".part")

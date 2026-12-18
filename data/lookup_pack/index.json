@@ -3,6 +3,201 @@
  "regions": [
   {
    "cities": [
+    "Agra"
+   ],
+   "bbox": [
+    77.7081,
+    26.8767,
+    78.3081,
+    27.4767
+   ],
+   "name": "agra",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
+    "Ahmedabad"
+   ],
+   "bbox": [
+    72.2714,
+    22.7225,
+    72.8714,
+    23.3225
+   ],
+   "name": "ahmedabad",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
+    "Amritsar"
+   ],
+   "bbox": [
+    74.5723,
+    31.334,
+    75.1723,
+    31.934
+   ],
+   "name": "amritsar",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
+    "Bengaluru"
+   ],
+   "bbox": [
+    77.2946,
+    12.6716,
+    77.8946,
+    13.2716
+   ],
+   "name": "bengaluru",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
+    "Bhopal"
+   ],
+   "bbox": [
+    77.1126,
+    22.9599,
+    77.7126,
+    23.5599
+   ],
+   "name": "bhopal",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
     "Bhubaneswar"
    ],
    "bbox": [
@@ -198,6 +393,45 @@
   },
   {
    "cities": [
+    "Hyderabad"
+   ],
+   "bbox": [
+    78.1867,
+    17.085,
+    78.7867,
+    17.685
+   ],
+   "name": "hyderabad",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
     "Indore"
    ],
    "bbox": [
@@ -276,6 +510,45 @@
   },
   {
    "cities": [
+    "Kanpur"
+   ],
+   "bbox": [
+    80.0319,
+    26.1499,
+    80.6319,
+    26.7499
+   ],
+   "name": "kanpur",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
     "Kochi"
    ],
    "bbox": [
@@ -285,6 +558,45 @@
     10.3261
    ],
    "name": "kochi",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
+    "Kolkata"
+   ],
+   "bbox": [
+    88.0639,
+    22.2726,
+    88.6639,
+    22.8726
+   ],
+   "name": "kolkata",
    "files": {
     "pop100": "pop100.tif",
     "pop1k": "pop1k.tif",
@@ -354,6 +666,45 @@
   },
   {
    "cities": [
+    "Ludhiana"
+   ],
+   "bbox": [
+    75.5573,
+    30.601,
+    76.1573,
+    31.201
+   ],
+   "name": "ludhiana",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
     "Madurai"
    ],
    "bbox": [
@@ -363,6 +714,45 @@
     10.24
    ],
    "name": "madurai",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
+    "Mumbai"
+   ],
+   "bbox": [
+    72.5777,
+    18.776,
+    73.1777,
+    19.376
+   ],
+   "name": "mumbai",
    "files": {
     "pop100": "pop100.tif",
     "pop1k": "pop1k.tif",
@@ -554,6 +944,84 @@
   },
   {
    "cities": [
+    "Patna"
+   ],
+   "bbox": [
+    84.8376,
+    25.2941,
+    85.4376,
+    25.8941
+   ],
+   "name": "patna",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
+    "Pune"
+   ],
+   "bbox": [
+    73.5567,
+    18.2204,
+    74.1567,
+    18.8204
+   ],
+   "name": "pune",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
     "Raipur"
    ],
    "bbox": [
@@ -602,6 +1070,123 @@
     21.51
    ],
    "name": "surat",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
+    "Thiruvananthapuram"
+   ],
+   "bbox": [
+    76.6366,
+    8.2241,
+    77.2366,
+    8.8241
+   ],
+   "name": "thiruvananthapuram",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
+    "Vadodara"
+   ],
+   "bbox": [
+    72.8812,
+    22.0072,
+    73.4812,
+    22.6072
+   ],
+   "name": "vadodara",
+   "files": {
+    "pop100": "pop100.tif",
+    "pop1k": "pop1k.tif",
+    "f10": "f10.tif",
+    "f15": "f15.tif",
+    "f20": "f20.tif",
+    "f25": "f25.tif",
+    "f30": "f30.tif",
+    "f35": "f35.tif",
+    "f40": "f40.tif",
+    "f45": "f45.tif",
+    "f50": "f50.tif",
+    "f55": "f55.tif",
+    "m10": "m10.tif",
+    "m15": "m15.tif",
+    "m20": "m20.tif",
+    "m25": "m25.tif",
+    "m30": "m30.tif",
+    "m35": "m35.tif",
+    "m40": "m40.tif",
+    "m45": "m45.tif",
+    "m50": "m50.tif",
+    "m55": "m55.tif",
+    "ghsl_total": "ghsl_total.tif",
+    "ghsl_nres": "ghsl_nres.tif",
+    "rwi": "rwi.csv"
+   }
+  },
+  {
+   "cities": [
+    "Varanasi"
+   ],
+   "bbox": [
+    82.6739,
+    25.0176,
+    83.2739,
+    25.6176
+   ],
+   "name": "varanasi",
    "files": {
     "pop100": "pop100.tif",
     "pop1k": "pop1k.tif",

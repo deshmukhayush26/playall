@@ -7,13 +7,48 @@ Run from `e:\playall v1`; the dashboard opens at <http://localhost:8501>.
 # PlayAll Sports — Demand Catchment Explorer
 
 Streamlit + Folium dashboard that scores micro-markets (sub-areas of Indian cities) for
-multi-sport venue expansion using a distance-decay catchment model.
+multi-sport venue expansion using completed rival booking data (`RidgeRivalsOnly`, 542 Hudle + 222 Playo venues) and site unit-economics guardrails.
 
-## Run
+## Repository Structure
+
+```text
+app.py                      # Streamlit dashboard entrypoint
+demand_model.py             # Core 14-feature Rivals-Only demand model
+demand_model_sport.py       # Sport-specific models (Badminton, Turfs, Pickleball)
+economics_methods.py        # 3-method benchmark (Current vs. Keshav's Method vs. Break-Even + Demand)
+sports_mix.py               # Sports mix decision engine (FAR / turf / pickleball rules)
+site_model.py               # Existing-venue location scoring helpers
+market.py                   # Rival market data loader
+revenue.py                  # Surface deduplication & slot audit pipeline
+pilot_predictions.py        # Frozen prediction helper
+pipelines/                  # Geospatial, climate, OSM, WorldPop & lookup-pack pipelines
+data/                       # Processed features, lookup packs & pilot inputs
+scrapers/                   # Data collection & nightly snapshot scrapers (PlayAll, Hudle)
+reports/
+  ├── generators/           # Reproducible HTML -> PDF & Excel template builders
+  ├── pdf/                  # Audited executive & technical PDF reports
+  └── templates/            # Excel booking export templates & master schema
+docs/                       # Design plans, math specs & data audit notes
+tests/                      # Automated verification suite (`unittest` / `pytest`)
+```
+
+### Extending Modularly
+- **New tests:** drop `tests/test_*.py` and run `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`.
+- **New data pipelines / scrapers:** add scrapers under `scrapers/` and derived outputs under `data/features/` or `data/pipelines/`.
+- **New reports:** place generator scripts in `reports/generators/`, output PDFs in `reports/pdf/`, and templates in `reports/templates/`.
+
+## Run & Verify
 
 From the project folder (`e:\playall v1`):
 
-**PowerShell**
+**Run tests (zero network / zero forward leakage checks)**
+
+```powershell
+$env:OPENBLAS_NUM_THREADS=1; $env:OMP_NUM_THREADS=1
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+**PowerShell (Dashboard)**
 
 ```powershell
 .\.venv\Scripts\Activate.ps1

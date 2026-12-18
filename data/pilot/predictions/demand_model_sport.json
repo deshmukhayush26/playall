@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-17",
+  "model": "Ridge, rival venues only (PlayAll sets the % scale only)",
+  "features": [
+    "f_population",
+    "f_households",
+    "f_young",
+    "f_working",
+    "f_unmet",
+    "f_comp_venues",
+    "f_comp_capacity",
+    "f_overlap",
+    "f_schools",
+    "f_offices",
+    "f_host_school",
+    "f_host_mall",
+    "f_age",
+    "f_inventory"
+  ],
+  "target": "fullday_utilisation (sport-level, from venue_sport_performance.csv)",
+  "sports": {
+    "badminton": {
+      "label": "Badminton",
+      "n_rivals_playo": 82,
+      "n_rivals_hudle": 159,
+      "n_playall_venues": 12,
+      "calibrate_pct": false,
+      "lovo_rho": 0.503,
+      "lovo_ci90": [
+        0.093,
+        0.735
+      ],
+      "lovo_mae_pts": 7.6,
+      "baseline_mae_pts": 7.84,
+      "revenue_rho": 0.559,
+      "scaling": {
+        "mean": {
+          "f_population": 12.065448975065825,
+          "f_households": 8.030079123640638,
+          "f_young": 0.30544232365145224,
+          "f_working": 0.4851855373199742,
+          "f_unmet": 0.12951194657854437,
+          "f_comp_venues": 2.430501041031109,
+          "f_comp_capacity": 0.8788853643894056,
+          "f_overlap": 0.2171758823608508,
+          "f_schools": 1.4738700589671578,
+          "f_offices": 1.1992095965620426,
+          "f_host_school": 0.23651452282157676,
+          "f_host_mall": 0.008298755186721992,
+          "f_age": 3.0905846071956287,
+          "f_inventory": 1.3457264782890406
+        },
+        "sd": {
+          "f_population": 0.9933535935759183,
+          "f_households": 0.7611151606798279,
+          "f_young": 0.014891058816669668,
+          "f_working": 0.04174445823528113,
+          "f_unmet": 0.15384542582398344,
+          "f_comp_venues": 1.0945052988687516,
+          "f_comp_capacity": 0.8801553262841805,
+          "f_overlap": 0.3611206869101928,
+          "f_schools": 1.0800606046168142,
+          "f_offices": 1.1192335050652735,
+          "f_host_school": 0.4249416479540949,
+          "f_host_mall": 0.09071871929491887,
+          "f_age": 0.8544277070963741,
+          "f_inventory": 0.5334356369252089
+        }
+      },
+      "fitted_coefficients": {
+        "f_population": 0.0031426177165835775,
+        "f_households": 0.1474498243457938,
+        "f_young": -0.12996649364658855,
+        "f_working": -0.08321401529418292,
+        "f_unmet": -0.0390624364246137,
+        "f_comp_venues": 0.09493529660224337,
+        "f_comp_capacity": -0.006838889951696873,
+        "f_overlap": 0.009753081363904332,
+        "f_schools": 0.05484834755771487,
+        "f_offices": 0.07341230942058703,
+        "f_host_school": 0.1388906801063548,
+        "f_host_mall": 0.006635597039557545,
+        "f_age": 0.12083193513541832,
+        "f_inventory": -0.18646024327509877
+      },
+      "calibration_line": {
+        "slope": 0.0,
+        "intercept": 0.24782065364697034
+      },
+      "registry_score_quantiles": {
+        "p10": -0.3575165023677109,
+        "p50": -0.01893849553372939,
+        "p90": 0.35116187255250386
+      }
+    },
+    "turf": {
+      "label": "Turfs (Box Cricket / Futsal)",
+      "n_rivals_playo": 96,
+      "n_rivals_hudle": 294,
+      "n_playall_venues": 28,
+      "calibrate_pct": false,
+      "lovo_rho": 0.783,
+      "lovo_ci90": [
+        0.6,
+        0.882
+      ],
+      "lovo_mae_pts": 8.04,
+      "baseline_mae_pts": 10.88,
+      "revenue_rho": 0.791,
+      "scaling": {
+        "mean": {
+          "f_population": 11.912010174197153,
+          "f_households": 7.920432467027353,
+          "f_young": 0.3081417948717948,
+          "f_working": 0.4784939263736992,
+          "f_unmet": 0.1039044073941913,
+          "f_comp_venues": 2.227163483587062,
+          "f_comp_capacity": 0.8453382150186087,
+          "f_overlap": 0.20841453896330092,
+          "f_schools": 1.2775137505589444,
+          "f_offices": 1.048672304434166,
+          "f_host_school": 0.26666666666666666,
+          "f_host_mall": 0.015384615384615385,
+          "f_age": 2.8015237674595856,
+          "f_inventory": 1.5338180483767392
+        },
+        "sd": {
+          "f_population": 1.0645957182799342,
+          "f_households": 0.8377121393098225,
+          "f_young": 0.011746669785135035,
+          "f_working": 0.040270186261036685,
+          "f_unmet": 0.15068417225437128,
+          "f_comp_venues": 1.2223543888875685,
+          "f_comp_capacity": 0.9411673201274531,
+          "f_overlap": 0.36196106805066536,
+          "f_schools": 1.098081582777476,
+          "f_offices": 1.1679866633778926,
+          "f_host_school": 0.4422166397140534,
+          "f_host_mall": 0.12307692407692308,
+          "f_age": 0.939348874804661,
+          "f_inventory": 0.5441269888524187
+        }
+      },
+      "fitted_coefficients": {
+        "f_population": -0.09364083276916933,
+        "f_households": 0.35250677509955436,
+        "f_young": -0.0626721367268997,
+        "f_working": 0.11499607568224263,
+        "f_unmet": -0.0003076418102938433,
+        "f_comp_venues": -0.11224002153176121,
+        "f_comp_capacity": 0.19880561813280084,
+        "f_overlap": -0.02941785165875399,
+        "f_schools": 0.0663705498956403,
+        "f_offices": 0.1843507293737412,
+        "f_host_school": 0.17670619953131284,
+        "f_host_mall": 0.049926641368380716,
+        "f_age": 0.13812643092683985,
+        "f_inventory": -0.039857422680421896
+      },
+      "calibration_line": {
+        "slope": 0.0,
+        "intercept": 0.25445175525176567
+      },
+      "registry_score_quantiles": {
+        "p10": -0.20362810104554208,
+        "p50": 0.08154569560235003,
+        "p90": 0.6435538991464823
+      }
+    },
+    "pickleball": {
+      "label": "Pickleball",
+      "n_rivals_playo": 61,
+      "n_rivals_hudle": 219,
+      "n_playall_venues": 20,
+      "calibrate_pct": false,
+      "lovo_rho": 0.444,
+      "lovo_ci90": [
+        0.053,
+        0.74
+      ],
+      "lovo_mae_pts": 13.2,
+      "baseline_mae_pts": 12.91,
+      "revenue_rho": 0.138,
+      "scaling": {
+        "mean": {
+          "f_population": 12.204410942212908,
+          "f_households": 8.079129555398929,
+          "f_young": 0.3104646428571428,
+          "f_working": 0.48457715607459306,
+          "f_unmet": 0.09502125517482199,
+          "f_comp_venues": 2.7927162693283445,
+          "f_comp_capacity": 0.8309749818778731,
+          "f_overlap": 0.246759653635929,
+          "f_schools": 1.7038565224513997,
+          "f_offices": 1.561766781544418,
+          "f_host_school": 0.2892857142857143,
+          "f_host_mall": 0.02142857142857143,
+          "f_age": 2.6811078028423467,
+          "f_inventory": 1.5562055356590991
+        },
+        "sd": {
+          "f_population": 1.0759686317386794,
+          "f_households": 0.8543465932239733,
+          "f_young": 0.010678664634336737,
+          "f_working": 0.03802635034778904,
+          "f_unmet": 0.1382262316705925,
+          "f_comp_venues": 1.0764065086528098,
+          "f_comp_capacity": 0.9470962300756646,
+          "f_overlap": 0.37877221203613176,
+          "f_schools": 1.150165312761828,
+          "f_offices": 1.374497053950485,
+          "f_host_school": 0.45343080034640343,
+          "f_host_mall": 0.14480810766223778,
+          "f_age": 0.7689635587011227,
+          "f_inventory": 0.5183620235784048
+        }
+      },
+      "fitted_coefficients": {
+        "f_population": -0.11605179316645062,
+        "f_households": 0.4134190265447683,
+        "f_young": -0.2238169506721171,
+        "f_working": 0.04179294703233977,
+        "f_unmet": -0.09106216119669554,
+        "f_comp_venues": 0.08267057332816216,
+        "f_comp_capacity": 0.05354300705212738,
+        "f_overlap": 0.04954564095185508,
+        "f_schools": -0.13895755408022734,
+        "f_offices": 0.2685031424825348,
+        "f_host_school": 0.10257648218513714,
+        "f_host_mall": -0.009810983224367239,
+        "f_age": 0.07982306905452172,
+        "f_inventory": -0.04118905380490996
+      },
+      "calibration_line": {
+        "slope": 0.0,
+        "intercept": 0.17050097441787065
+      },
+      "registry_score_quantiles": {
+        "p10": -0.4672472228983034,
+        "p50": 0.12317290531782585,
+        "p90": 0.5917717784713419
+      }
+    }
+  }
+}

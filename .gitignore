@@ -14,3 +14,6 @@ hudle_scrape_output/
 
 # Not project data (course marks file that landed in scraped_data)
 data/pilot/scraped_data/DE250_Grades*.xlsx
+
+# Duplicate large raw scrapes inside proofread archive (>35 MB CSV kept locally)
+revenue_proofread_pack/raw_scrapes/
